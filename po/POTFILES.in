@@ -7,7 +7,6 @@ src/fileselection.c
 src/forms.c
 src/main.c
 src/msg.c
-src/notification.c
 src/option.c
 src/password.c
 src/progress.c

@@ -1,11 +1,11 @@
-# translation of zenity.gnome-2-20.ne.po to Nepali
+# translation of xenity.gnome-2-20.ne.po to Nepali
 # Jyotshna Shrestha <shresthajyo@hotmail.com>, 2005.
 # Shyam Krishna Bal <balshyam24@yahoo.com>, 2007.
 msgid ""
 msgstr ""
-"Project-Id-Version: zenity.gnome-2-20.ne\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/zenity/issues\n"
-"POT-Creation-Date: 2021-03-11 20:09+0000\n"
+"Project-Id-Version: xenity\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 13:05+0100\n"
 "PO-Revision-Date: 2021-04-29 19:25+0545\n"
 "Last-Translator: Pawan Chitrakar <chautari@gmail.com>\n"
 "Language-Team: Nepali <info@mpp.org.np>\n"
@@ -16,38 +16,6 @@ msgstr ""
 "X-Generator: Poedit 2.4.2\n"
 "Plural-Forms: nplurals=2; plural=n !=1;\n"
 
-#: src/about.c:60
-msgid ""
-"This program is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as "
-"published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.\n"
-msgstr ""
-"यो कार्यक्रम निःशुल्क सफ्टवेयर हो; तपाईँले यसलाई नि:शुल्क सफ्टवेयर संस्थाद्वारा प्रकाशित GNU सानो साधारण सार्वजनिक इजाजतपत्रको शर्त अन्तर्गत पुन: वितरण र/"
-"वा परिमार्जन गर्न सक्नुहुन्छ; या इजाजतपत्रको संस्करण २, वा (तपाईँको विकल्पमा) कुनै पछिल्लो संस्करण ।\n"
-
-#: src/about.c:65
-msgid ""
-"This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of "
-"MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.\n"
-msgstr ""
-"जिनोम टर्मिनल उपयोगी हुनेछ भन्ने आशामा, तर कुनै प्रत्याभूति बिना; व्यापारीकरण वा एउटा निश्चित उद्देश्यका लागि मिलानको सूचीत प्रत्याभूति बिना नै वितरण "
-"गरिएको छ ।  अरू विस्तृत विवरणका लागि जीएनयू साधारण सार्वजनिक इजाजतपत्र हेर्नुहोस् ।\n"
-
-#: src/about.c:69
-msgid ""
-"You should have received a copy of the GNU Lesser General Public License along with this program; if not, write to the Free Software "
-"Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
-msgstr ""
-"तपाईँले यो कार्यक्रमको साथसाथै जीएनयू साधरण सार्वजनिक इजाजतपत्रको प्रतिलिपि प्राप्त गर्नुपर्नेछ; यदि छैन भने, स्वतन्त्र सफ्टवेयर संघ, संस्था., ५१ फ्राङ्कलिन "
-"गल्ली, पाँचौ तल्ला, बोस्टोन, एमए ०२११०-१३०१, अमेरिका लाई लेख्नुहोस् ।."
-
-#: src/about.c:260
-msgid "translator-credits"
-msgstr "श्यामकृष्ण बल <balshyam24@yahoo.com>"
-
-#: src/about.c:277
-msgid "Display dialog boxes from shell scripts"
-msgstr "शेल स्क्रिप्टबाट संवाद बाकस प्रदर्शन गर्नुहोस्"
-
 #: src/fileselection.c:62 src/fileselection.c:76 src/password.c:60
 msgid "_OK"
 msgstr "_हो"
@@ -56,9 +24,11 @@ msgstr "_हो"
 msgid "_Cancel"
 msgstr "_रद्द गर्नुहोस्"
 
-#: src/main.c:105
-msgid "You must specify a dialog type. See 'zenity --help' for details\n"
-msgstr "तपाईँले संवाद प्रकार निर्दिष्ट गर्नुपर्छ । विस्तृतका लागि 'zenity --help' हेर्नुहोस्\n"
+#: src/main.c:97
+#, c-format
+msgid "You must specify a dialog type. See 'xenity --help' for details\n"
+msgstr ""
+"तपाईँले संवाद प्रकार निर्दिष्ट गर्नुपर्छ । विस्तृतका लागि 'xenity --help' हेर्नुहोस्\n"
 
 #: src/msg.c:38
 msgid "_No"
@@ -68,661 +38,601 @@ msgstr "होईन"
 msgid "_Yes"
 msgstr "हो"
 
-#: src/notification.c:50
-msgid "Could not parse message\n"
-msgstr ""
-"सन्देश पद वर्णन गर्न सकेन \n"
-"\n"
-
-#: src/notification.c:132
-msgid ""
-"Invalid value for a boolean typed hint.\n"
-"Supported values are 'true' or 'false'.\n"
-msgstr ""
-"बूलियन टाइप गरिएको सङ्केतका लागि अवैध मान ।\n"
-"समर्थित मानहरू 'ठीक' वा 'गलत' हुन् ।\n"
-
-#. (iibiiay)
-#: src/notification.c:149
-msgid "Unsupported hint. Skipping.\n"
-msgstr "असमर्थित सङ्केत । फड्काउदैछ ।\n"
-
-#. unknown hints
-#: src/notification.c:166
-msgid "Unknown hint name. Skipping.\n"
-msgstr "अज्ञात सङ्केत नाम । फड्काउदैछ ।\n"
-
-#: src/notification.c:218
-msgid "Could not parse command from stdin\n"
-msgstr "रङ छनौट विकल्प\n"
-
-#: src/notification.c:318
-msgid "Zenity notification"
-msgstr "जेनिटि सूचना"
-
-#: src/option.c:164
+#: src/option.c:152
 msgid "Set the dialog title"
 msgstr "संवाद शीर्षक सेट गर्नुहोस्"
 
-#: src/option.c:165
+#: src/option.c:153
 msgid "TITLE"
 msgstr "शीर्षक"
 
-#: src/option.c:171
+#: src/option.c:159
 msgid "Set the window icon"
 msgstr "सञ्झ्याल प्रतिमा सेट गर्नुहोस्"
 
-#: src/option.c:172
+#: src/option.c:160
 msgid "ICONPATH"
 msgstr "ICONPATH"
 
-#: src/option.c:178
+#: src/option.c:166
 msgid "Set the width"
 msgstr "चौडाइ सेट गर्नुहोस्"
 
-#: src/option.c:179
+#: src/option.c:167
 msgid "WIDTH"
 msgstr "चौडाइ"
 
-#: src/option.c:185
+#: src/option.c:173
 msgid "Set the height"
 msgstr "उचाइ सेट गर्नुहोस्"
 
-#: src/option.c:186
+#: src/option.c:174
 msgid "HEIGHT"
 msgstr "उचाइ"
 
-#: src/option.c:192
+#: src/option.c:180
 msgid "Set dialog timeout in seconds"
 msgstr "सेकेन्डमा संवाद समाप्ति सेट गर्नुहोस्"
 
 #. Timeout for closing the dialog
-#: src/option.c:194
+#: src/option.c:182
 msgid "TIMEOUT"
 msgstr "TIMEOUT"
 
 # src/main.c:528
-#: src/option.c:200
+#: src/option.c:188
 msgid "Set the label of the OK button"
 msgstr "'ठीक छ' बटनको लेबुल सेट गर्नुहोस्"
 
-#: src/option.c:201 src/option.c:208 src/option.c:215 src/option.c:245 src/option.c:289 src/option.c:296 src/option.c:319
-#: src/option.c:362 src/option.c:468 src/option.c:565 src/option.c:579 src/option.c:598 src/option.c:658 src/option.c:730
-#: src/option.c:737 src/option.c:786 src/option.c:829 src/option.c:960
+#: src/option.c:189 src/option.c:196 src/option.c:203 src/option.c:233
+#: src/option.c:277 src/option.c:284 src/option.c:307 src/option.c:350
+#: src/option.c:456 src/option.c:554 src/option.c:614 src/option.c:686
+#: src/option.c:693 src/option.c:717 src/option.c:760 src/option.c:891
 msgid "TEXT"
 msgstr "पाठ"
 
-#: src/option.c:207
+#: src/option.c:195
 msgid "Set the label of the Cancel button"
 msgstr "रद्द गर्नुहोस् बटनको लेबुल सेट गर्नुहोस्"
 
-#: src/option.c:214
+#: src/option.c:202
 msgid "Add an extra button"
 msgstr "एउटा अतिरिक्त बटन थप्नुहोस्"
 
-#: src/option.c:221
+#: src/option.c:209
 msgid "Set the modal hint"
 msgstr "मोडल सङ्केत सेट गर्नुहोस्"
 
-#: src/option.c:228
+#: src/option.c:216
 msgid "Set the parent window to attach to"
 msgstr "संलग्न गर्न प्रमूल सञ्झ्याल सेट गर्नुहोस्"
 
-#: src/option.c:229
+#: src/option.c:217
 msgid "WINDOW"
 msgstr "सन्झ्याल"
 
-#: src/option.c:237
+#: src/option.c:225
 msgid "Display calendar dialog"
 msgstr "पात्रो संवाद प्रदर्शन गर्नुहोस्"
 
 # src/main.c:528
-#: src/option.c:244 src/option.c:288 src/option.c:318 src/option.c:361 src/option.c:467 src/option.c:597 src/option.c:657
-#: src/option.c:785 src/option.c:828 src/option.c:959
+#: src/option.c:232 src/option.c:276 src/option.c:306 src/option.c:349
+#: src/option.c:455 src/option.c:553 src/option.c:613 src/option.c:716
+#: src/option.c:759 src/option.c:890
 msgid "Set the dialog text"
 msgstr "संवाद पाठ सेट गर्नुहोस्"
 
-#: src/option.c:251
+#: src/option.c:239
 msgid "Set the calendar day"
 msgstr "पात्रो दिन सेट गर्नुहोस्"
 
-#: src/option.c:252
+#: src/option.c:240
 msgid "DAY"
 msgstr "दिन"
 
-#: src/option.c:258
+#: src/option.c:246
 msgid "Set the calendar month"
 msgstr "पात्रो महिना सेट गर्नुहोस्"
 
-#: src/option.c:259
+#: src/option.c:247
 msgid "MONTH"
 msgstr "महिना"
 
-#: src/option.c:265
+#: src/option.c:253
 msgid "Set the calendar year"
 msgstr "पात्रो वर्ष सेट गर्नुहोस्"
 
-#: src/option.c:266
+#: src/option.c:254
 msgid "YEAR"
 msgstr "वर्ष"
 
-#: src/option.c:272 src/option.c:973
+#: src/option.c:260 src/option.c:904
 msgid "Set the format for the returned date"
 msgstr "फर्काइएको मितिका लागि ढाँचा सेट गर्नुहोस्"
 
-#: src/option.c:273 src/option.c:974
+#: src/option.c:261 src/option.c:905
 msgid "PATTERN"
 msgstr "बाँन्की"
 
-#: src/option.c:281
+#: src/option.c:269
 msgid "Display text entry dialog"
 msgstr "पाठ प्रविष्ट संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:295
+#: src/option.c:283
 msgid "Set the entry text"
 msgstr "प्रविष्टि पाठ सेट गर्नुहोस्"
 
-#: src/option.c:302
+#: src/option.c:290
 msgid "Hide the entry text"
 msgstr "प्रविष्टि पाठ लुकाउनुहोस्"
 
-#: src/option.c:311
+#: src/option.c:299
 msgid "Display error dialog"
 msgstr "त्रुटि संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:325 src/option.c:368 src/option.c:664 src/option.c:792
+#: src/option.c:313 src/option.c:356 src/option.c:620 src/option.c:723
 msgid "Set the dialog icon"
 msgstr "संवाद प्रतिमा सेट गर्नुहोस्"
 
-#: src/option.c:326 src/option.c:369 src/option.c:665 src/option.c:793
+#: src/option.c:314 src/option.c:357 src/option.c:621 src/option.c:724
 msgid "ICON-NAME"
 msgstr "प्रतिमाको नाम"
 
-#: src/option.c:332 src/option.c:375 src/option.c:671 src/option.c:799
+#: src/option.c:320 src/option.c:363 src/option.c:627 src/option.c:730
 msgid "Do not enable text wrapping"
 msgstr "पाठ बेराइ सक्षम नपार्नुहोस्"
 
-#: src/option.c:339 src/option.c:382 src/option.c:678 src/option.c:806
+#: src/option.c:327 src/option.c:370 src/option.c:634 src/option.c:737
 msgid "Do not enable Pango markup"
 msgstr "प्याङ्गो मार्कअप सक्षम नपार्नुहोस्"
 
-#: src/option.c:345 src/option.c:388 src/option.c:691 src/option.c:812
-msgid "Enable ellipsizing in the dialog text. This fixes the high window size with long texts"
-msgstr "संवाद पाठमा दीर्घवृतीकरण सक्षम पार्नुहोस् । यसले लामो पाठहरूसँग उच्च सञ्झ्याल साइज निश्चित गर्दछ"
+#: src/option.c:333 src/option.c:376 src/option.c:647 src/option.c:743
+msgid ""
+"Enable ellipsizing in the dialog text. This fixes the high window size with "
+"long texts"
+msgstr ""
+"संवाद पाठमा दीर्घवृतीकरण सक्षम पार्नुहोस् । यसले लामो पाठहरूसँग उच्च सञ्झ्याल साइज निश्चित "
+"गर्दछ"
 
-#: src/option.c:354
+#: src/option.c:342
 msgid "Display info dialog"
 msgstr "सूचना संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:398
+#: src/option.c:386
 msgid "Display file selection dialog"
 msgstr "फाइल चयन संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:405
+#: src/option.c:393
 msgid "Set the filename"
 msgstr "फाइलनाम सेट गर्नुहोस्"
 
-#: src/option.c:406 src/option.c:716
+#: src/option.c:394 src/option.c:672
 msgid "FILENAME"
 msgstr "फाइलनाम"
 
-#: src/option.c:412
+#: src/option.c:400
 msgid "Allow multiple files to be selected"
 msgstr "चयन गर्नका लागि बहुँविध फाइलहरूलाई अनुमति दिनुहोस्"
 
-#: src/option.c:419
+#: src/option.c:407
 msgid "Activate directory-only selection"
 msgstr "चयन निर्दिशिका मात्र सक्रिय पार्नुहोस्"
 
-#: src/option.c:426
+#: src/option.c:414
 msgid "Activate save mode"
 msgstr "बचत मोड सक्रिय पार्नुहोस्"
 
-#: src/option.c:433 src/option.c:502 src/option.c:966
+#: src/option.c:421 src/option.c:490 src/option.c:897
 msgid "Set output separator character"
 msgstr "निर्गत विभाजक क्यारेक्टर सेट गर्नुहोस्"
 
-#: src/option.c:434 src/option.c:503 src/option.c:967
+#: src/option.c:422 src/option.c:491 src/option.c:898
 msgid "SEPARATOR"
 msgstr "विभाजक"
 
-#: src/option.c:440
+#: src/option.c:428
 msgid "Confirm file selection if filename already exists"
 msgstr "यदि फाइलनाम पहिल्यै अवस्थित छ भने फाइल चयन यकिन गर्नुहोस्"
 
-#: src/option.c:448
+#: src/option.c:436
 msgid "Set a filename filter"
 msgstr "फाइलनाम फिल्टर सेट गर्नुहोस्"
 
 #. Help for file-filter argument (name and patterns for file
 #. selection)
-#: src/option.c:451
+#: src/option.c:439
 msgid "NAME | PATTERN1 PATTERN2 ..."
 msgstr "NAME | PATTERN1 PATTERN2 ..."
 
-#: src/option.c:460
+#: src/option.c:448
 msgid "Display list dialog"
 msgstr "सूची संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:474
+#: src/option.c:462
 msgid "Set the column header"
 msgstr "स्तम्भ हेडर सेट गर्नुहोस्"
 
-#: src/option.c:475
+#: src/option.c:463
 msgid "COLUMN"
 msgstr "स्तम्भ"
 
-#: src/option.c:481
+#: src/option.c:469
 msgid "Use check boxes for the first column"
 msgstr "पहिलो स्तम्भका लागि जाँच बाकस प्रयोग गर्नुहोस्"
 
-#: src/option.c:488
+#: src/option.c:476
 msgid "Use radio buttons for the first column"
 msgstr "पहिलो स्तम्भका लागि रेडियो बटन प्रयोग गर्नुहोस्"
 
-#: src/option.c:495
+#: src/option.c:483
 msgid "Use an image for the first column"
 msgstr "पहिलो स्तम्भका लागि एउटा छवि प्रयोग गर्नुहोस्"
 
-#: src/option.c:509
+#: src/option.c:497
 msgid "Allow multiple rows to be selected"
 msgstr "चयनका लागि बहुँविध फाइलहरूलाई अनुमति दिनुहोस्"
 
-#: src/option.c:516 src/option.c:722
+#: src/option.c:504 src/option.c:678
 msgid "Allow changes to text"
 msgstr "पाठमा परिवर्तनहरूलाई अनुमति दिनुहोस्"
 
-#: src/option.c:523
-msgid "Print a specific column (Default is 1. 'ALL' can be used to print all columns)"
-msgstr "विशिष्ट स्तम्भ मुद्रण गर्नुहोस् (पूर्वनिर्धारित १ हो । 'सबै' सबै स्तम्भ मुद्रण गर्न प्रयोग गरिन्छ)"
+#: src/option.c:511
+msgid ""
+"Print a specific column (Default is 1. 'ALL' can be used to print all "
+"columns)"
+msgstr ""
+"विशिष्ट स्तम्भ मुद्रण गर्नुहोस् (पूर्वनिर्धारित १ हो । 'सबै' सबै स्तम्भ मुद्रण गर्न प्रयोग "
+"गरिन्छ)"
 
 #. Column index number to print out on a list dialog
-#: src/option.c:526 src/option.c:533
+#: src/option.c:514 src/option.c:521
 msgid "NUMBER"
 msgstr "नम्बर"
 
-#: src/option.c:532
+#: src/option.c:520
 msgid "Hide a specific column"
 msgstr "विशिष्ट स्तम्भ लुकाउनुहोस्"
 
-#: src/option.c:539
+#: src/option.c:527
 msgid "Hide the column headers"
 msgstr "स्तम्भ हेडर लुकाउनुहोस्"
 
+#: src/option.c:534
+msgid ""
+"Change list default search function searching for text in the middle, not on "
+"the beginning"
+msgstr ""
+"पाठका लागि बीचमा खोजी गरिरहेको सूची पूर्वनिर्धारित खोजी प्रकार्य परिवर्तन गर्नुहोस्, "
+"सुरुआतमा होइन"
+
 #: src/option.c:546
-msgid "Change list default search function searching for text in the middle, not on the beginning"
-msgstr "पाठका लागि बीचमा खोजी गरिरहेको सूची पूर्वनिर्धारित खोजी प्रकार्य परिवर्तन गर्नुहोस्, सुरुआतमा होइन"
-
-#: src/option.c:557
-msgid "Display notification"
-msgstr "सूचना प्रदर्शन गर्नुहोस्"
-
-# src/main.c:528
-#: src/option.c:564
-msgid "Set the notification text"
-msgstr "सूचना पाठ सेट गर्नुहोस्"
-
-#: src/option.c:571
-msgid "Listen for commands on stdin"
-msgstr "आदेशको लागि stdin मा सुन्नुहोस्"
-
-# src/main.c:528
-#: src/option.c:578
-msgid "Set the notification hints"
-msgstr "सूचना सङ्केत सेट गर्नुहोस्"
-
-#: src/option.c:590
 msgid "Display progress indication dialog"
 msgstr "प्रगति इङ्कित संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:604
+#: src/option.c:560
 msgid "Set initial percentage"
 msgstr "सुरुको प्रतिशत सेट गर्नुहोस्"
 
-#: src/option.c:605
+#: src/option.c:561
 msgid "PERCENTAGE"
 msgstr "प्रतिशत"
 
-#: src/option.c:611
+#: src/option.c:567
 msgid "Pulsate progress bar"
 msgstr "निस्किएको प्रगतिपट्टी"
 
-#: src/option.c:619
+#: src/option.c:575
 #, no-c-format
 msgid "Dismiss the dialog when 100% has been reached"
 msgstr "१००% पुग्दा संवाद छिन्नभिन्न भयो"
 
-#: src/option.c:626
+#: src/option.c:582
 msgid "Kill parent process if Cancel button is pressed"
 msgstr "यदि 'रद्द गर्नुहोस्' बटन थिचियो भने प्रमूल प्रक्रिया नष्ट गर्नुहोस्"
 
-#: src/option.c:633
+#: src/option.c:589
 msgid "Hide Cancel button"
 msgstr "रद्द गर्नुहोस् बटन लुकाउनुहोस्"
 
-#: src/option.c:641
+#: src/option.c:597
 #, no-c-format
 msgid "Estimate when progress will reach 100%"
 msgstr "प्रगति १००% पुग्ने अनुमान गर्नुहोस्"
 
-#: src/option.c:650
+#: src/option.c:606
 msgid "Display question dialog"
 msgstr "प्रश्न संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:684
+#: src/option.c:640
 msgid "Give Cancel button focus by default"
 msgstr "पूर्वनिर्धारितद्वारा रद्द गर्नुहोस् बटन फोकस दिनुहोस्"
 
-#: src/option.c:698
+#: src/option.c:654
 msgid "Suppress OK and Cancel buttons"
 msgstr "'ठीक छ' दबाउनुहोस् र रद्द गर्नुहोस् बटन"
 
-#: src/option.c:708
+#: src/option.c:664
 msgid "Display text information dialog"
 msgstr "पाठ जानकारी संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:715
+#: src/option.c:671
 msgid "Open file"
 msgstr "फाइल खोल्नुहोस्"
 
-#: src/option.c:729
+#: src/option.c:685
 msgid "Set the text font"
 msgstr "पाठ फन्ट सेट गर्नुहोस्"
 
-#: src/option.c:736
+#: src/option.c:692
 msgid "Enable an I read and agree checkbox"
 msgstr "मैले पढेको र सहमत भएको जाँच बाकस सक्षम पार्नुहोस्"
 
-#: src/option.c:744
-msgid "Enable HTML support"
-msgstr "HTML समर्थन सक्षम पार्नुहोस्"
-
-#: src/option.c:751
-msgid "Do not enable user interaction with the WebView. Only works if you use --html option"
-msgstr "WebView सँग प्रयोगकर्ता अन्तरक्रिया सक्षम नपार्नुहोस् । यदि तपाईँले --html विकल्प प्रयोग गर्नुभयो भने मात्र काम गर्दछ"
-
-#: src/option.c:759
-msgid "Set an URL instead of a file. Only works if you use --html option"
-msgstr "फाइलको सट्टा यूआरएल सेट गर्नुहोस् । यदि तपाईँले --html विकल्प प्रयोग गर्नुभयो भने मात्र काम गर्दछ"
-
-#: src/option.c:761
-msgid "URL"
-msgstr "URL"
-
-#: src/option.c:768
+#: src/option.c:699
 msgid "Auto scroll the text to the end. Only when text is captured from stdin"
 msgstr "पाठलाई अन्त्यमा स्वत: स्क्रोल गर्नुहोस् । stdin बाट पाठ ग्रहण गर्दा मात्र"
 
-#: src/option.c:778
+#: src/option.c:709
 msgid "Display warning dialog"
 msgstr "चेतावनी संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:821
+#: src/option.c:752
 msgid "Display scale dialog"
 msgstr "मापन संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:835
+#: src/option.c:766
 msgid "Set initial value"
 msgstr "सुरुको मान सेट गर्नुहोस्"
 
-#: src/option.c:836 src/option.c:843 src/option.c:850 src/option.c:857 src/option.c:1008
+#: src/option.c:767 src/option.c:774 src/option.c:781 src/option.c:788
+#: src/option.c:939
 msgid "VALUE"
 msgstr "मान"
 
-#: src/option.c:842
+#: src/option.c:773
 msgid "Set minimum value"
 msgstr "न्यूनतम मान सेट गर्नुहोस्"
 
-#: src/option.c:849
+#: src/option.c:780
 msgid "Set maximum value"
 msgstr "अधिक्तम मान सेट गर्नुहोस्"
 
-#: src/option.c:856
+#: src/option.c:787
 msgid "Set step size"
 msgstr "चरण साइज सेट गर्नुहोस्"
 
-#: src/option.c:863
+#: src/option.c:794
 msgid "Print partial values"
 msgstr "आंशिक मान मुद्रण गर्नुहोस्"
 
-#: src/option.c:870
+#: src/option.c:801
 msgid "Hide value"
 msgstr "मान लुकाउनुहोस्"
 
-#: src/option.c:879
+#: src/option.c:810
 msgid "Display forms dialog"
 msgstr "फारम संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:886
+#: src/option.c:817
 msgid "Add a new Entry in forms dialog"
 msgstr "फारम संवादमा नयाँ प्रविष्टि थप्नुहोस्"
 
-#: src/option.c:887 src/option.c:894
+#: src/option.c:818 src/option.c:825
 msgid "Field name"
 msgstr "क्षेत्रको नाम"
 
-#: src/option.c:893
+#: src/option.c:824
 msgid "Add a new Password Entry in forms dialog"
 msgstr "फारम संवादमा नयाँ पासवर्ड प्रविष्टि थप्नुहोस्"
 
-#: src/option.c:900
+#: src/option.c:831
 msgid "Add a new Calendar in forms dialog"
 msgstr "फारम संवादमा नयाँ पात्रो थप्नुहोस्"
 
-#: src/option.c:901
+#: src/option.c:832
 msgid "Calendar field name"
 msgstr "पात्रो फाँट नाम"
 
-#: src/option.c:907
+#: src/option.c:838
 msgid "Add a new List in forms dialog"
 msgstr "फारम संवादमा नयाँ सूची थप्नुहोस्"
 
-#: src/option.c:908
+#: src/option.c:839
 msgid "List field and header name"
 msgstr "फिल्ड र हेडर नाम सूचीबद्ध गर्नुहोस्"
 
-#: src/option.c:914
+#: src/option.c:845
 msgid "List of values for List"
 msgstr "सूचीका लागि मानहरूको सूची"
 
-#: src/option.c:915 src/option.c:922 src/option.c:936
+#: src/option.c:846 src/option.c:853 src/option.c:867
 msgid "List of values separated by |"
 msgstr "| द्वारा छुट्याएको मानहरूको सूची"
 
-#: src/option.c:921
+#: src/option.c:852
 msgid "List of values for columns"
 msgstr "स्तम्भका लागि मानहरूको सूची"
 
-#: src/option.c:928
+#: src/option.c:859
 msgid "Add a new combo box in forms dialog"
 msgstr "फारम संवादमा नयाँ कम्बो बाकस थप्नुहोस्"
 
-#: src/option.c:929
+#: src/option.c:860
 msgid "Combo box field name"
 msgstr "कम्बो बाकस फाँट नाम"
 
-#: src/option.c:935
+#: src/option.c:866
 msgid "List of values for combo box"
 msgstr "कम्बो बाकसका लागि मानहरूको सूची"
 
-#: src/option.c:952
+#: src/option.c:883
 msgid "Show the columns header"
 msgstr "स्तम्भ हेडर देखाउनुहोस्"
 
-#: src/option.c:983
+#: src/option.c:914
 msgid "Display password dialog"
 msgstr "पासवर्ड संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:990
+#: src/option.c:921
 msgid "Display the username option"
 msgstr "प्रयोगकर्ता नाम विकल्प प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:1000
+#: src/option.c:931
 msgid "Display color selection dialog"
 msgstr "रङ चयन संवाद प्रदर्शन गर्नुहोस्"
 
-#: src/option.c:1007
+#: src/option.c:938
 msgid "Set the color"
 msgstr "रङ सेट गर्नुहोस्"
 
-#: src/option.c:1014
+#: src/option.c:945
 msgid "Show the palette"
 msgstr "रङदानी देखाउनुहोस्"
 
-#: src/option.c:1023
-msgid "About zenity"
-msgstr "जेनिटीको बारेमा"
-
-#: src/option.c:1030
+#: src/option.c:954
 msgid "Print version"
 msgstr "मुद्रण संस्करण"
 
-#: src/option.c:1913
+#: src/option.c:1779
 msgid "General options"
 msgstr "साधारण विकल्प"
 
-#: src/option.c:1914
+#: src/option.c:1780
 msgid "Show general options"
 msgstr "साधारण विकल्प देखाउनुहोस्"
 
-#: src/option.c:1926
+#: src/option.c:1792
 msgid "Calendar options"
 msgstr "पात्रो विकल्प"
 
-#: src/option.c:1927
+#: src/option.c:1793
 msgid "Show calendar options"
 msgstr "पात्रो विकल्प देखाउनुहोस्"
 
-#: src/option.c:1939
+#: src/option.c:1805
 msgid "Text entry options"
 msgstr "पाठ प्रविष्टि विकल्प"
 
-#: src/option.c:1940
+#: src/option.c:1806
 msgid "Show text entry options"
 msgstr "पाठ प्रविष्टका विकल्पहरू देखाउनुहोस्"
 
-#: src/option.c:1952
+#: src/option.c:1818
 msgid "Error options"
 msgstr "त्रुटि विकल्प"
 
-#: src/option.c:1952
+#: src/option.c:1818
 msgid "Show error options"
 msgstr "त्रुटि विकल्प देखाउनुहोस्"
 
-#: src/option.c:1962
+#: src/option.c:1828
 msgid "Info options"
 msgstr "सूचना विकल्प"
 
-#: src/option.c:1962
+#: src/option.c:1828
 msgid "Show info options"
 msgstr "सूचना विकल्प देखाउनुहोस्"
 
-#: src/option.c:1972
+#: src/option.c:1838
 msgid "File selection options"
 msgstr "फाइल छनौट विकल्प"
 
-#: src/option.c:1973
+#: src/option.c:1839
 msgid "Show file selection options"
 msgstr "फाइल छनौट विकल्प देखाउनुहोस्"
 
-#: src/option.c:1985
+#: src/option.c:1851
 msgid "List options"
 msgstr "विकल्पहरू सूचीबद्ध गर्नुहोस्"
 
-#: src/option.c:1985
+#: src/option.c:1851
 msgid "Show list options"
 msgstr "सूची विकल्प देखाउनुहोस्"
 
-#: src/option.c:1996
-msgid "Notification icon options"
-msgstr "सूचना प्रतिमा विकल्प"
-
-#: src/option.c:1997
-msgid "Show notification icon options"
-msgstr "सूचना प्रतिमा विकल्प देखाउनुहोस्"
-
-#: src/option.c:2011
+#: src/option.c:1862
 msgid "Progress options"
 msgstr "प्रगति विकल्प"
 
-#: src/option.c:2012
+#: src/option.c:1863
 msgid "Show progress options"
 msgstr "प्रगति विकल्प देखाउनुहोस्"
 
-#: src/option.c:2024
+#: src/option.c:1875
 msgid "Question options"
 msgstr "प्रश्न विकल्प"
 
-#: src/option.c:2025
+#: src/option.c:1876
 msgid "Show question options"
 msgstr "प्रश्न विकल्प देखाउनुहोस्"
 
-#: src/option.c:2037
+#: src/option.c:1888
 msgid "Warning options"
 msgstr "चेतावनी विकल्प"
 
-#: src/option.c:2038
+#: src/option.c:1889
 msgid "Show warning options"
 msgstr "चेतावनी विकल्प देखाउनुहोस्"
 
-#: src/option.c:2050
+#: src/option.c:1901
 msgid "Scale options"
 msgstr "विकल्प मापन गर्नुहोस्"
 
-#: src/option.c:2050
+#: src/option.c:1901
 msgid "Show scale options"
 msgstr "मापन विकल्प देखाउनुहोस्"
 
-#: src/option.c:2060
+#: src/option.c:1911
 msgid "Text information options"
 msgstr "पाठ जनकारी विकल्प"
 
-#: src/option.c:2061
+#: src/option.c:1912
 msgid "Show text information options"
 msgstr "पाठ जनकारी विकल्प देखाउनुहोस्"
 
-#: src/option.c:2073
+#: src/option.c:1924
 msgid "Color selection options"
 msgstr "रङ छनौट विकल्प"
 
-#: src/option.c:2074
+#: src/option.c:1925
 msgid "Show color selection options"
 msgstr "रङ छनौट विकल्प देखाउनुहोस्"
 
-#: src/option.c:2086
+#: src/option.c:1937
 msgid "Password dialog options"
 msgstr "पासवर्ड संवाद विकल्प"
 
-#: src/option.c:2087
+#: src/option.c:1938
 msgid "Show password dialog options"
 msgstr "पासवर्ड संवाद विकल्प देखाउनुहोस्"
 
-#: src/option.c:2099
+#: src/option.c:1950
 msgid "Forms dialog options"
 msgstr "फारम संवाद विकल्प"
 
-#: src/option.c:2100
+#: src/option.c:1951
 msgid "Show forms dialog options"
 msgstr "फारम संवाद विकल्प देखाउनुहोस्"
 
-#: src/option.c:2112
+#: src/option.c:1963
 msgid "Miscellaneous options"
 msgstr "विविध विकल्प"
 
-#: src/option.c:2113
+#: src/option.c:1964
 msgid "Show miscellaneous options"
 msgstr "विविध विकल्पहरू देखाउनुहोस्"
 
-#: src/option.c:2139
-msgid "This option is not available. Please see --help for all possible usages.\n"
+#: src/option.c:1990
+#, c-format
+msgid ""
+"This option is not available. Please see --help for all possible usages.\n"
 msgstr "यो विकल्प उपलब्ध छैन । कृपया अरू सम्भाव्य प्रयोगहरूको लागि -सहयोगमा हेर्नुहोस् ।\n"
 
-#: src/option.c:2144
+#: src/option.c:1995
 #, c-format
 msgid "--%s is not supported for this dialog\n"
 msgstr "--%s यो संवादको लागि समर्थित छैन\n"
 
-#: src/option.c:2148
+#: src/option.c:1999
+#, c-format
 msgid "Two or more dialog options specified\n"
 msgstr "दुई या दुईभन्दा बढी संवाद विकल्पहरू निर्दिष्ट गरिएको छ\n"
 
@@ -749,105 +659,108 @@ msgid "Time remaining: %lu:%02lu:%02lu"
 msgstr "बाँकी समय: %lu:%02lu:%02lu"
 
 #: src/scale.c:62
+#, c-format
 msgid "Maximum value must be greater than minimum value.\n"
 msgstr "अधिक्तम मान न्यूनतम मान भन्दा ठूलो हुनुपर्छ ।\n"
 
 #: src/scale.c:69
+#, c-format
 msgid "Value out of range.\n"
 msgstr "दायरा बाहिरको मान ।\n"
 
-#: src/tree.c:393
+#: src/tree.c:389
+#, c-format
 msgid "No column titles specified for List dialog.\n"
 msgstr "सूची संवादका लागि कुनै स्तम्भ शीर्षकहरू निर्दिष्ट गरेको छैन ।\n"
 
-#: src/tree.c:399
+#: src/tree.c:395
+#, c-format
 msgid "You should use only one List dialog type.\n"
 msgstr "तपाईँले मात्र एउटा संवाद प्रकार प्रयोग गर्नुपर्नेछ ।\n"
 
-#: src/zenity.ui:14 src/zenity.ui:76
+#: src/xenity.ui:14 src/xenity.ui:77
 msgid "Adjust the scale value"
 msgstr "मापन मान समायोजन गर्नुहोस्"
 
-#: src/zenity.ui:30 src/zenity.ui:135 src/zenity.ui:247 src/zenity.ui:378 src/zenity.ui:578 src/zenity.ui:784 src/zenity.ui:970
+#: src/xenity.ui:30 src/xenity.ui:136 src/xenity.ui:248 src/xenity.ui:379
+#: src/xenity.ui:580 src/xenity.ui:787 src/xenity.ui:974
 msgid "Cancel"
 msgstr "_रद्द"
 
-#: src/zenity.ui:44 src/zenity.ui:148 src/zenity.ui:261 src/zenity.ui:392 src/zenity.ui:481 src/zenity.ui:591 src/zenity.ui:697
-#: src/zenity.ui:798 src/zenity.ui:984 src/zenity.ui:1080
+#: src/xenity.ui:44 src/xenity.ui:149 src/xenity.ui:262 src/xenity.ui:393
+#: src/xenity.ui:483 src/xenity.ui:593 src/xenity.ui:700 src/xenity.ui:801
+#: src/xenity.ui:988 src/xenity.ui:1085
 msgid "OK"
 msgstr "ठिक छ"
 
-#: src/zenity.ui:117
+#: src/xenity.ui:118
 msgid "Text View"
 msgstr "पाठ दृश्य"
 
-#: src/zenity.ui:231
+#: src/xenity.ui:232
 msgid "Calendar selection"
 msgstr "पात्रो छनौट"
 
-#: src/zenity.ui:298
+#: src/xenity.ui:299
 msgid "Select a date from below."
 msgstr "तलबाट मिति छान्नुहोस् ।."
 
-#: src/zenity.ui:319
+#: src/xenity.ui:320
 msgid "C_alendar:"
 msgstr "पात्रो:"
 
-#: src/zenity.ui:361
+#: src/xenity.ui:362
 msgid "Add a new entry"
 msgstr "नयाँ प्रविष्टि थप्नुहोस्"
 
-#: src/zenity.ui:428
+#: src/xenity.ui:429
 msgid "_Enter new text:"
 msgstr "नयाँ पाठ प्रविष्ट गर्नुहोस्:"
 
-#: src/zenity.ui:465
+#: src/xenity.ui:466
 msgid "Error"
 msgstr "त्रुटि"
 
-#: src/zenity.ui:530
+#: src/xenity.ui:532
 msgid "An error has occurred."
 msgstr "एउटा त्रुटि देखापर्यो ।."
 
-#: src/zenity.ui:658
+#: src/xenity.ui:660
 msgid "Forms dialog"
 msgstr "फारम सम्बाद"
 
-#: src/zenity.ui:681
+#: src/xenity.ui:683
 msgid "Information"
 msgstr "सूचना"
 
-#: src/zenity.ui:741
+#: src/xenity.ui:744
 msgid "All updates are complete."
 msgstr "सबै अद्यावधिकहरू पूरा भयो ।."
 
-#: src/zenity.ui:768
+#: src/xenity.ui:771
 msgid "Progress"
 msgstr "प्रगति"
 
-#: src/zenity.ui:831
+#: src/xenity.ui:834
 msgid "Running..."
 msgstr "सञ्चालन भइरहेछ..."
 
-#: src/zenity.ui:882
+#: src/xenity.ui:885
 msgid "Question"
 msgstr "प्रश्न"
 
-#: src/zenity.ui:929 src/zenity.ui:1126
+#: src/xenity.ui:933 src/xenity.ui:1131
 msgid "Are you sure you want to proceed?"
 msgstr "के तपाई अगाडि बढ्न चाहनुहुन्छ ?"
 
-#: src/zenity.ui:953
+#: src/xenity.ui:957
 msgid "Select items from the list"
 msgstr "सूचीबाट वस्तु चयन गर्नुहोस्"
 
-#: src/zenity.ui:1015
+#: src/xenity.ui:1019
 msgid "Select items from the list below."
 msgstr "तलको सूचीबाट वस्तु चयन गर्नुहोस् ।."
 
-#: src/zenity.ui:1064
+#: src/xenity.ui:1068
 msgid "Warning"
 msgstr "चेतावनी"
-
-#~ msgid "Select a file"
-#~ msgstr "फाइल चयन गर्नुहोस्"

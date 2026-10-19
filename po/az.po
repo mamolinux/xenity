@@ -1,14 +1,14 @@
-# translation of zenity.HEAD.az.po to Azerbaijani
-# translation of zenity.HEAD.az.po to Azerbaijani Turkish
+# translation of xenity.HEAD.az.po to Azerbaijani
+# translation of xenity.HEAD.az.po to Azerbaijani Turkish
 # Copyright (C) 2003 Mətin Əmirov
-# This file is distributed under the same license as the zenity package.
+# This file is distributed under the same license as the xenity package.
 # Mətin Əmirov <metin@karegen.com>, 2003, 2004.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: zenity.HEAD.az\n"
+"Project-Id-Version: xenity\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-09-24 17:41+0200\n"
+"POT-Creation-Date: 2026-10-19 13:05+0100\n"
 "PO-Revision-Date: 2004-08-17 22:14+0300\n"
 "Last-Translator: Mətin Əmirov <metin@karegen.com>\n"
 "Language-Team: Azerbaijani <translation-team-az@lists.sourceforge.net>\n"
@@ -18,297 +18,274 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.3.1\n"
 
-#. Translators: This is a special message that shouldn't be translated
-#. literally. It is used in the about box to give credits to
-#. the translators.
-#. Thus, you should translate it to your name and email address.
-#. You can also include other translators who have contributed to
-#. this translation; in that case, please write them on separate
-#. lines seperated by newlines (\n).
-#: ../src/about.c:403
-msgid "translator-credits"
-msgstr ""
-"Mətin Əmirov <metin@karegen.com>\n"
-"\n"
-"Tərcümə işləri üzrə yazışma siyahısı ünvanımız:\n"
-"<translation-team-az@lists.sourceforge.net>"
-
-#: ../src/about.c:433
-msgid "Display dialog boxes from shell scripts"
-msgstr "Qabıq skriptlərindən dialoq qutularını göstər"
-
-#: ../src/about.c:437
-msgid "(C) 2003 Sun Microsystems"
-msgstr "(C) 2003 Sun Microsystems"
-
-#: ../src/about.c:521
-msgid "Credits"
-msgstr "Müəlliflər"
-
-#: ../src/about.c:548
-msgid "Written by"
-msgstr "İnkişafçılar"
-
-#: ../src/about.c:561
-msgid "Translated by"
-msgstr "Tərcüməçilər"
-
-#: ../src/eggtrayicon.c:118
-msgid "Orientation"
+#: src/fileselection.c:62 src/fileselection.c:76 src/password.c:60
+msgid "_OK"
 msgstr ""
 
-#: ../src/eggtrayicon.c:119
-msgid "The orientation of the tray."
+#: src/fileselection.c:63 src/fileselection.c:74 src/password.c:57
+msgid "_Cancel"
 msgstr ""
 
-#: ../src/main.c:90
-msgid "You must specify a dialog type. See 'zenity --help' for details\n"
+#: src/main.c:97
+#, c-format
+msgid "You must specify a dialog type. See 'xenity --help' for details\n"
 msgstr ""
-"Dialoq növü bildirməlisiniz. Təfərruatlar üçün 'zenity --help' əmrini "
+"Dialoq növü bildirməlisiniz. Təfərruatlar üçün 'xenity --help' əmrini "
 "istifadə edin\n"
 
-#: ../src/notification.c:161
-msgid "could not parse command from stdin\n"
+#: src/msg.c:38
+msgid "_No"
 msgstr ""
 
-#: ../src/notification.c:230 ../src/notification.c:259
-#, fuzzy
-msgid "Zenity notification"
-msgstr "Mə'lumat dialoqunu göstər"
-
-#: ../src/tree.c:320
-msgid "No column titles specified for List dialog.\n"
-msgstr "Siyahı dialoqu üçün sütun başlıqı seçilməyib.\n"
-
-#: ../src/tree.c:326
-msgid "You should use only one List dialog type.\n"
+#: src/msg.c:40
+msgid "_Yes"
 msgstr ""
 
-#: ../src/zenity.glade.h:1
-msgid "*"
-msgstr "*"
-
-#: ../src/zenity.glade.h:2
-msgid "About Zenity"
-msgstr "Zenity Haqqında"
-
-#: ../src/zenity.glade.h:3
-msgid "Add a new entry"
-msgstr "Yeni giriş əlavə et"
-
-#: ../src/zenity.glade.h:4
-msgid "All updates are complete."
-msgstr "Bütün yeniləmələr başa çatdı."
-
-#: ../src/zenity.glade.h:5
-msgid "An error has occurred."
-msgstr "Xəta yarandı."
-
-#: ../src/zenity.glade.h:6
-msgid "Are you sure you want to proceed?"
-msgstr "Davam etmək istəyirsiniz?"
-
-#: ../src/zenity.glade.h:7
-msgid "C_alendar:"
-msgstr "Tə_qvim:"
-
-#: ../src/zenity.glade.h:8
-msgid "Calendar selection"
-msgstr "Təqvim seçimi"
-
-#: ../src/zenity.glade.h:9
-msgid "Error"
-msgstr "Xəta"
-
-#: ../src/zenity.glade.h:10
-msgid "Information"
-msgstr "Mə'lumat"
-
-#: ../src/zenity.glade.h:11
-msgid "Progress"
-msgstr "Gedişat"
-
-#: ../src/zenity.glade.h:12
-msgid "Question"
-msgstr "Sual"
-
-#: ../src/zenity.glade.h:13
-msgid "Running..."
-msgstr "İşləyir..."
-
-#: ../src/zenity.glade.h:14
-msgid "Select a date from below."
-msgstr "Aşağıdan bir tarix seçın."
-
-#: ../src/zenity.glade.h:15
-msgid "Select a file"
-msgstr "Fayl seç"
-
-#: ../src/zenity.glade.h:16
-msgid "Select items from the list"
-msgstr "Siyahıdan üzvləri seçin"
-
-#: ../src/zenity.glade.h:17
-msgid "Select items from the list below."
-msgstr "Aşağıdakı siyahıdan üzvləri seçin."
-
-#: ../src/zenity.glade.h:18
-msgid "Text View"
-msgstr "Mətn Görünüşü"
-
-#: ../src/zenity.glade.h:19
-msgid "Warning"
-msgstr "Xəbərdarlıq"
-
-#: ../src/zenity.glade.h:20
-msgid "_Credits"
-msgstr "_Müəlliflər"
-
-#: ../src/zenity.glade.h:21
-msgid "_Enter new text:"
-msgstr "_Yeni mətn daxil edin:"
-
-#: ../src/option.c:105
+#: src/option.c:152
 msgid "Set the dialog title"
 msgstr "Dialoqun başlığını seç"
 
-#: ../src/option.c:106
+#: src/option.c:153
 msgid "TITLE"
 msgstr "BAŞLIQ"
 
-#: ../src/option.c:114
+#: src/option.c:159
 msgid "Set the window icon"
 msgstr "Pəncərənin timsalını seç"
 
-#: ../src/option.c:115
+#: src/option.c:160
 msgid "ICONPATH"
 msgstr "TİMSALCIĞIRI"
 
-#: ../src/option.c:123
+#: src/option.c:166
 msgid "Set the width"
 msgstr "Eni seç"
 
-#: ../src/option.c:124
+#: src/option.c:167
 msgid "WIDTH"
 msgstr "EN"
 
-#: ../src/option.c:132
+#: src/option.c:173
 msgid "Set the height"
 msgstr "Hündürlüyü seç"
 
-#: ../src/option.c:133
+#: src/option.c:174
 msgid "HEIGHT"
 msgstr "HÜNDÜRLÜK"
 
-#: ../src/option.c:147
+#: src/option.c:180
+#, fuzzy
+msgid "Set dialog timeout in seconds"
+msgstr "Dialoqun başlığını seç"
+
+#. Timeout for closing the dialog
+#: src/option.c:182
+msgid "TIMEOUT"
+msgstr ""
+
+#: src/option.c:188
+#, fuzzy
+msgid "Set the label of the OK button"
+msgstr "Dialoq mətnini seç"
+
+#: src/option.c:189 src/option.c:196 src/option.c:203 src/option.c:233
+#: src/option.c:277 src/option.c:284 src/option.c:307 src/option.c:350
+#: src/option.c:456 src/option.c:554 src/option.c:614 src/option.c:686
+#: src/option.c:693 src/option.c:717 src/option.c:760 src/option.c:891
+msgid "TEXT"
+msgstr ""
+
+#: src/option.c:195
+msgid "Set the label of the Cancel button"
+msgstr ""
+
+#: src/option.c:202
+msgid "Add an extra button"
+msgstr ""
+
+#: src/option.c:209
+#, fuzzy
+msgid "Set the modal hint"
+msgstr "Dialoqun başlığını seç"
+
+#: src/option.c:216
+#, fuzzy
+msgid "Set the parent window to attach to"
+msgstr "Pəncərənin timsalını seç"
+
+#: src/option.c:217
+msgid "WINDOW"
+msgstr ""
+
+#: src/option.c:225
 msgid "Display calendar dialog"
 msgstr "Təqvim dialoqunu göstər"
 
-#: ../src/option.c:156 ../src/option.c:216 ../src/option.c:259
-#: ../src/option.c:292 ../src/option.c:385 ../src/option.c:514
-#: ../src/option.c:566 ../src/option.c:632
+#: src/option.c:232 src/option.c:276 src/option.c:306 src/option.c:349
+#: src/option.c:455 src/option.c:553 src/option.c:613 src/option.c:716
+#: src/option.c:759 src/option.c:890
 msgid "Set the dialog text"
 msgstr "Dialoq mətnini seç"
 
-#: ../src/option.c:165
+#: src/option.c:239
 msgid "Set the calendar day"
 msgstr "Cədvəl gününü seç"
 
-#: ../src/option.c:174
+#: src/option.c:240
+msgid "DAY"
+msgstr ""
+
+#: src/option.c:246
 msgid "Set the calendar month"
 msgstr "Cədvəl ayını seç"
 
-#: ../src/option.c:183
+#: src/option.c:247
+msgid "MONTH"
+msgstr ""
+
+#: src/option.c:253
 msgid "Set the calendar year"
 msgstr "Cədvəl ilini seç"
 
-#: ../src/option.c:192
+#: src/option.c:254
+msgid "YEAR"
+msgstr ""
+
+#: src/option.c:260 src/option.c:904
 msgid "Set the format for the returned date"
 msgstr "Geri bildirilən tarixin formatını seç"
 
-#: ../src/option.c:207
+#: src/option.c:261 src/option.c:905
+msgid "PATTERN"
+msgstr ""
+
+#: src/option.c:269
 msgid "Display text entry dialog"
 msgstr "Mətn girişi dialoqunu göstər"
 
-#: ../src/option.c:225
+#: src/option.c:283
 msgid "Set the entry text"
 msgstr "Giriş mətnini seç"
 
-#: ../src/option.c:234
+#: src/option.c:290
 msgid "Hide the entry text"
 msgstr "Giriş mətnini gizlət"
 
-#: ../src/option.c:250
+#: src/option.c:299
 msgid "Display error dialog"
 msgstr "Xəta dialoqunu göstər"
 
-#: ../src/option.c:268 ../src/option.c:301 ../src/option.c:575
-#: ../src/option.c:641
+#: src/option.c:313 src/option.c:356 src/option.c:620 src/option.c:723
+#, fuzzy
+msgid "Set the dialog icon"
+msgstr "Dialoqun başlığını seç"
+
+#: src/option.c:314 src/option.c:357 src/option.c:621 src/option.c:724
+msgid "ICON-NAME"
+msgstr ""
+
+#: src/option.c:320 src/option.c:363 src/option.c:627 src/option.c:730
 msgid "Do not enable text wrapping"
 msgstr ""
 
-#: ../src/option.c:283
+#: src/option.c:327 src/option.c:370 src/option.c:634 src/option.c:737
+msgid "Do not enable Pango markup"
+msgstr ""
+
+#: src/option.c:333 src/option.c:376 src/option.c:647 src/option.c:743
+msgid ""
+"Enable ellipsizing in the dialog text. This fixes the high window size with "
+"long texts"
+msgstr ""
+
+#: src/option.c:342
 msgid "Display info dialog"
 msgstr "Mə'lumat dialoqunu göstər"
 
-#: ../src/option.c:316
+#: src/option.c:386
 msgid "Display file selection dialog"
 msgstr "Fayl seçmə dialoqunu göstər"
 
-#: ../src/option.c:325
+#: src/option.c:393
 msgid "Set the filename"
 msgstr "Fayl adını seç"
 
-#: ../src/option.c:326 ../src/option.c:600
+#: src/option.c:394 src/option.c:672
 msgid "FILENAME"
 msgstr "FAYLADI"
 
-#: ../src/option.c:334
+#: src/option.c:400
 msgid "Allow multiple files to be selected"
 msgstr "Birdən çox faylın seçilməsinə icazə ver"
 
-#: ../src/option.c:343
+#: src/option.c:407
 msgid "Activate directory-only selection"
 msgstr ""
 
-#: ../src/option.c:352
+#: src/option.c:414
 msgid "Activate save mode"
 msgstr ""
 
-#: ../src/option.c:361 ../src/option.c:421
+#: src/option.c:421 src/option.c:490 src/option.c:897
 msgid "Set output separator character"
 msgstr "Çıxış ayırıcı hərfi seç"
 
-#: ../src/option.c:362 ../src/option.c:422
+#: src/option.c:422 src/option.c:491 src/option.c:898
 msgid "SEPARATOR"
 msgstr "AYIRICI"
 
-#: ../src/option.c:376
+#: src/option.c:428
+msgid "Confirm file selection if filename already exists"
+msgstr ""
+
+#: src/option.c:436
+#, fuzzy
+msgid "Set a filename filter"
+msgstr "Fayl adını seç"
+
+#. Help for file-filter argument (name and patterns for file
+#. selection)
+#: src/option.c:439
+msgid "NAME | PATTERN1 PATTERN2 ..."
+msgstr ""
+
+#: src/option.c:448
 msgid "Display list dialog"
 msgstr "Siyahı dialoqunu göstər"
 
-#: ../src/option.c:394
+#: src/option.c:462
 msgid "Set the column header"
 msgstr "Sütun başlığını seç"
 
-#: ../src/option.c:403
-msgid "Use check boxes for first column"
+#: src/option.c:463
+msgid "COLUMN"
+msgstr ""
+
+#: src/option.c:469
+#, fuzzy
+msgid "Use check boxes for the first column"
 msgstr "Birinci sütun üçün işarətləmə qutusunu istifadə et"
 
-#: ../src/option.c:412
-msgid "Use radio buttons for first column"
+#: src/option.c:476
+#, fuzzy
+msgid "Use radio buttons for the first column"
 msgstr "Birinci sütun üçün qərar düyməsini istifadə et"
 
-#: ../src/option.c:430
+#: src/option.c:483
+#, fuzzy
+msgid "Use an image for the first column"
+msgstr "Birinci sütun üçün işarətləmə qutusunu istifadə et"
+
+#: src/option.c:497
 #, fuzzy
 msgid "Allow multiple rows to be selected"
 msgstr "Birdən çox faylın seçilməsinə icazə ver"
 
-#: ../src/option.c:439 ../src/option.c:608
+#: src/option.c:504 src/option.c:678
 msgid "Allow changes to text"
 msgstr "Mətndə dəyişikliklərə icazə ver"
 
-#: ../src/option.c:448
+#: src/option.c:511
 msgid ""
 "Print a specific column (Default is 1. 'ALL' can be used to print all "
 "columns)"
@@ -316,194 +293,516 @@ msgstr ""
 "Xüsusi sütunu göstər (Ön qurğulusu 1-dir. 'ALL' ilə bütün sütunları göstərə "
 "bilərsiniz)"
 
-#: ../src/option.c:457
+#. Column index number to print out on a list dialog
+#: src/option.c:514 src/option.c:521
+msgid "NUMBER"
+msgstr ""
+
+#: src/option.c:520
 msgid "Hide a specific column"
 msgstr ""
 
-#: ../src/option.c:472
+#: src/option.c:527
 #, fuzzy
-msgid "Display notification"
-msgstr "Mə'lumat dialoqunu göstər"
+msgid "Hide the column headers"
+msgstr "Sütun başlığını seç"
 
-#: ../src/option.c:481
-#, fuzzy
-msgid "Set the notification text"
-msgstr "Dialoq mətnini seç"
-
-#: ../src/option.c:490
-msgid "Listen for commands on stdin"
+#: src/option.c:534
+msgid ""
+"Change list default search function searching for text in the middle, not on "
+"the beginning"
 msgstr ""
 
-#: ../src/option.c:505
+#: src/option.c:546
 msgid "Display progress indication dialog"
 msgstr "İrəliləmə dialoqunu göstər"
 
-#: ../src/option.c:523
+#: src/option.c:560
 msgid "Set initial percentage"
 msgstr "Başlanğıc faizini seç"
 
-#: ../src/option.c:532
+#: src/option.c:561
+msgid "PERCENTAGE"
+msgstr ""
+
+#: src/option.c:567
 msgid "Pulsate progress bar"
 msgstr "İrəliləmə çubuğunu oynat"
 
-#: ../src/option.c:542
+#: src/option.c:575
 #, no-c-format
 msgid "Dismiss the dialog when 100% has been reached"
 msgstr "100%-ə çatanda dialoqu diqqətə alma"
 
-#: ../src/option.c:557
+#: src/option.c:582
+msgid "Kill parent process if Cancel button is pressed"
+msgstr ""
+
+#: src/option.c:589
+msgid "Hide Cancel button"
+msgstr ""
+
+#: src/option.c:597
+#, no-c-format
+msgid "Estimate when progress will reach 100%"
+msgstr ""
+
+#: src/option.c:606
 msgid "Display question dialog"
 msgstr "Sual dialoqunu göstər"
 
-#: ../src/option.c:590
+#: src/option.c:640
+msgid "Give Cancel button focus by default"
+msgstr ""
+
+#: src/option.c:654
+msgid "Suppress OK and Cancel buttons"
+msgstr ""
+
+#: src/option.c:664
 msgid "Display text information dialog"
 msgstr "Mətn mə'lumatı dialoqunu göstər"
 
-#: ../src/option.c:599
+#: src/option.c:671
 msgid "Open file"
 msgstr "Fayl aç"
 
-#: ../src/option.c:623
+#: src/option.c:685
+#, fuzzy
+msgid "Set the text font"
+msgstr "Giriş mətnini seç"
+
+#: src/option.c:692
+msgid "Enable an I read and agree checkbox"
+msgstr ""
+
+#: src/option.c:699
+msgid "Auto scroll the text to the end. Only when text is captured from stdin"
+msgstr ""
+
+#: src/option.c:709
 msgid "Display warning dialog"
 msgstr "Xəbərdarlıq dialoqunu göstər"
 
-#: ../src/option.c:656
-msgid "About zenity"
-msgstr "Zenity Haqqında"
+#: src/option.c:752
+#, fuzzy
+msgid "Display scale dialog"
+msgstr "Təqvim dialoqunu göstər"
 
-#: ../src/option.c:665
+#: src/option.c:766
+#, fuzzy
+msgid "Set initial value"
+msgstr "Başlanğıc faizini seç"
+
+#: src/option.c:767 src/option.c:774 src/option.c:781 src/option.c:788
+#: src/option.c:939
+msgid "VALUE"
+msgstr ""
+
+#: src/option.c:773
+msgid "Set minimum value"
+msgstr ""
+
+#: src/option.c:780
+msgid "Set maximum value"
+msgstr ""
+
+#: src/option.c:787
+#, fuzzy
+msgid "Set step size"
+msgstr "Fayl adını seç"
+
+#: src/option.c:794
+msgid "Print partial values"
+msgstr ""
+
+#: src/option.c:801
+msgid "Hide value"
+msgstr ""
+
+#: src/option.c:810
+#, fuzzy
+msgid "Display forms dialog"
+msgstr "Mə'lumat dialoqunu göstər"
+
+#: src/option.c:817
+#, fuzzy
+msgid "Add a new Entry in forms dialog"
+msgstr "Yeni giriş əlavə et"
+
+#: src/option.c:818 src/option.c:825
+msgid "Field name"
+msgstr ""
+
+#: src/option.c:824
+msgid "Add a new Password Entry in forms dialog"
+msgstr ""
+
+#: src/option.c:831
+msgid "Add a new Calendar in forms dialog"
+msgstr ""
+
+#: src/option.c:832
+#, fuzzy
+msgid "Calendar field name"
+msgstr "Təqvim seçimi"
+
+#: src/option.c:838
+msgid "Add a new List in forms dialog"
+msgstr ""
+
+#: src/option.c:839
+msgid "List field and header name"
+msgstr ""
+
+#: src/option.c:845
+msgid "List of values for List"
+msgstr ""
+
+#: src/option.c:846 src/option.c:853 src/option.c:867
+msgid "List of values separated by |"
+msgstr ""
+
+#: src/option.c:852
+msgid "List of values for columns"
+msgstr ""
+
+#: src/option.c:859
+msgid "Add a new combo box in forms dialog"
+msgstr ""
+
+#: src/option.c:860
+msgid "Combo box field name"
+msgstr ""
+
+#: src/option.c:866
+msgid "List of values for combo box"
+msgstr ""
+
+#: src/option.c:883
+#, fuzzy
+msgid "Show the columns header"
+msgstr "Sütun başlığını seç"
+
+#: src/option.c:914
+#, fuzzy
+msgid "Display password dialog"
+msgstr "Xəta dialoqunu göstər"
+
+#: src/option.c:921
+#, fuzzy
+msgid "Display the username option"
+msgstr "Mətn girişi dialoqunu göstər"
+
+#: src/option.c:931
+#, fuzzy
+msgid "Display color selection dialog"
+msgstr "Fayl seçmə dialoqunu göstər"
+
+#: src/option.c:938
+#, fuzzy
+msgid "Set the color"
+msgstr "Sütun başlığını seç"
+
+#: src/option.c:945
+#, fuzzy
+msgid "Show the palette"
+msgstr "Dialoqun başlığını seç"
+
+#: src/option.c:954
 msgid "Print version"
 msgstr "Çap buraxılışı"
 
-#: ../src/option.c:1259
+#: src/option.c:1779
 msgid "General options"
 msgstr "Ümumi seçimlər"
 
-#: ../src/option.c:1260
+#: src/option.c:1780
 #, fuzzy
 msgid "Show general options"
 msgstr "Ümumi seçimlər"
 
-#: ../src/option.c:1270
+#: src/option.c:1792
 msgid "Calendar options"
 msgstr "Təqvim seçimləri"
 
-#: ../src/option.c:1271
+#: src/option.c:1793
 #, fuzzy
 msgid "Show calendar options"
 msgstr "Təqvim seçimləri"
 
-#: ../src/option.c:1281
+#: src/option.c:1805
 msgid "Text entry options"
 msgstr "Mətn girişi seçimləri"
 
-#: ../src/option.c:1282
+#: src/option.c:1806
 #, fuzzy
 msgid "Show text entry options"
 msgstr "Mətn girişi seçimləri"
 
-#: ../src/option.c:1292
+#: src/option.c:1818
 msgid "Error options"
 msgstr "Xəta seçimləri"
 
-#: ../src/option.c:1293
+#: src/option.c:1818
 #, fuzzy
 msgid "Show error options"
 msgstr "Xəta seçimləri"
 
-#: ../src/option.c:1303
+#: src/option.c:1828
 msgid "Info options"
 msgstr "Mə'lumat seçimləri"
 
-#: ../src/option.c:1304
+#: src/option.c:1828
 #, fuzzy
 msgid "Show info options"
 msgstr "Mə'lumat seçimləri"
 
-#: ../src/option.c:1314
+#: src/option.c:1838
 msgid "File selection options"
 msgstr "Fayl seçkisi qurğuları"
 
-#: ../src/option.c:1315
+#: src/option.c:1839
 #, fuzzy
 msgid "Show file selection options"
 msgstr "Fayl seçkisi qurğuları"
 
-#: ../src/option.c:1325
+#: src/option.c:1851
 msgid "List options"
 msgstr "Siyahı seçimləri"
 
-#: ../src/option.c:1326
+#: src/option.c:1851
 #, fuzzy
 msgid "Show list options"
 msgstr "Siyahı seçimləri"
 
-#: ../src/option.c:1336
-#, fuzzy
-msgid "Notification icon options"
-msgstr "Sual seçimləri"
-
-#: ../src/option.c:1337
-#, fuzzy
-msgid "Show notification icon options"
-msgstr "Sual seçimləri"
-
-#: ../src/option.c:1347
+#: src/option.c:1862
 msgid "Progress options"
 msgstr "İrəliləmə seçimləri"
 
-#: ../src/option.c:1348
+#: src/option.c:1863
 #, fuzzy
 msgid "Show progress options"
 msgstr "İrəliləmə seçimləri"
 
-#: ../src/option.c:1358
+#: src/option.c:1875
 msgid "Question options"
 msgstr "Sual seçimləri"
 
-#: ../src/option.c:1359
+#: src/option.c:1876
 #, fuzzy
 msgid "Show question options"
 msgstr "Sual seçimləri"
 
-#: ../src/option.c:1369
+#: src/option.c:1888
 msgid "Warning options"
 msgstr "Xəbərdarlıq seçimləri"
 
-#: ../src/option.c:1370
+#: src/option.c:1889
 #, fuzzy
 msgid "Show warning options"
 msgstr "Xəbərdarlıq seçimləri"
 
-#: ../src/option.c:1380
+#: src/option.c:1901
+#, fuzzy
+msgid "Scale options"
+msgstr "Təqvim seçimləri"
+
+#: src/option.c:1901
+#, fuzzy
+msgid "Show scale options"
+msgstr "Təqvim seçimləri"
+
+#: src/option.c:1911
 #, fuzzy
 msgid "Text information options"
 msgstr "Sual seçimləri"
 
-#: ../src/option.c:1381
+#: src/option.c:1912
 #, fuzzy
 msgid "Show text information options"
 msgstr "Sual seçimləri"
 
-#: ../src/option.c:1391
+#: src/option.c:1924
+#, fuzzy
+msgid "Color selection options"
+msgstr "Fayl seçkisi qurğuları"
+
+#: src/option.c:1925
+#, fuzzy
+msgid "Show color selection options"
+msgstr "Fayl seçkisi qurğuları"
+
+#: src/option.c:1937
+#, fuzzy
+msgid "Password dialog options"
+msgstr "Xəbərdarlıq seçimləri"
+
+#: src/option.c:1938
+#, fuzzy
+msgid "Show password dialog options"
+msgstr "Xəbərdarlıq seçimləri"
+
+#: src/option.c:1950
+#, fuzzy
+msgid "Forms dialog options"
+msgstr "Mə'lumat seçimləri"
+
+#: src/option.c:1951
+#, fuzzy
+msgid "Show forms dialog options"
+msgstr "Mə'lumat seçimləri"
+
+#: src/option.c:1963
 msgid "Miscellaneous options"
 msgstr "Müxtəlif seçimlər"
 
-#: ../src/option.c:1392
+#: src/option.c:1964
 #, fuzzy
 msgid "Show miscellaneous options"
 msgstr "Müxtəlif seçimlər"
 
-#: ../src/option.c:1417
+#: src/option.c:1990
+#, c-format
 msgid ""
 "This option is not available. Please see --help for all possible usages.\n"
 msgstr ""
 
-#: ../src/option.c:1421
+#: src/option.c:1995
 #, fuzzy, c-format
 msgid "--%s is not supported for this dialog\n"
 msgstr "%s bu dialoq tərəfindən dəstəklənmir\n"
 
-#: ../src/option.c:1425
+#: src/option.c:1999
+#, c-format
 msgid "Two or more dialog options specified\n"
 msgstr "İki ya da daha çox seçim verilib\n"
+
+#. Checks if username has been passed as a parameter
+#: src/password.c:70
+msgid "Type your password"
+msgstr ""
+
+#: src/password.c:73
+msgid "Type your username and password"
+msgstr ""
+
+#: src/password.c:100
+msgid "Username:"
+msgstr ""
+
+#: src/password.c:110
+msgid "Password:"
+msgstr ""
+
+#: src/progress.c:102
+#, c-format
+msgid "Time remaining: %lu:%02lu:%02lu"
+msgstr ""
+
+#: src/scale.c:62
+#, c-format
+msgid "Maximum value must be greater than minimum value.\n"
+msgstr ""
+
+#: src/scale.c:69
+#, c-format
+msgid "Value out of range.\n"
+msgstr ""
+
+#: src/tree.c:389
+#, c-format
+msgid "No column titles specified for List dialog.\n"
+msgstr "Siyahı dialoqu üçün sütun başlıqı seçilməyib.\n"
+
+#: src/tree.c:395
+#, c-format
+msgid "You should use only one List dialog type.\n"
+msgstr ""
+
+#: src/xenity.ui:14 src/xenity.ui:77
+msgid "Adjust the scale value"
+msgstr ""
+
+#: src/xenity.ui:30 src/xenity.ui:136 src/xenity.ui:248 src/xenity.ui:379
+#: src/xenity.ui:580 src/xenity.ui:787 src/xenity.ui:974
+msgid "Cancel"
+msgstr ""
+
+#: src/xenity.ui:44 src/xenity.ui:149 src/xenity.ui:262 src/xenity.ui:393
+#: src/xenity.ui:483 src/xenity.ui:593 src/xenity.ui:700 src/xenity.ui:801
+#: src/xenity.ui:988 src/xenity.ui:1085
+msgid "OK"
+msgstr ""
+
+#: src/xenity.ui:118
+msgid "Text View"
+msgstr "Mətn Görünüşü"
+
+#: src/xenity.ui:232
+msgid "Calendar selection"
+msgstr "Təqvim seçimi"
+
+#: src/xenity.ui:299
+msgid "Select a date from below."
+msgstr "Aşağıdan bir tarix seçın."
+
+#: src/xenity.ui:320
+msgid "C_alendar:"
+msgstr "Tə_qvim:"
+
+#: src/xenity.ui:362
+msgid "Add a new entry"
+msgstr "Yeni giriş əlavə et"
+
+#: src/xenity.ui:429
+msgid "_Enter new text:"
+msgstr "_Yeni mətn daxil edin:"
+
+#: src/xenity.ui:466
+msgid "Error"
+msgstr "Xəta"
+
+#: src/xenity.ui:532
+msgid "An error has occurred."
+msgstr "Xəta yarandı."
+
+#: src/xenity.ui:660
+msgid "Forms dialog"
+msgstr ""
+
+#: src/xenity.ui:683
+msgid "Information"
+msgstr "Mə'lumat"
+
+#: src/xenity.ui:744
+msgid "All updates are complete."
+msgstr "Bütün yeniləmələr başa çatdı."
+
+#: src/xenity.ui:771
+msgid "Progress"
+msgstr "Gedişat"
+
+#: src/xenity.ui:834
+msgid "Running..."
+msgstr "İşləyir..."
+
+#: src/xenity.ui:885
+msgid "Question"
+msgstr "Sual"
+
+#: src/xenity.ui:933 src/xenity.ui:1131
+msgid "Are you sure you want to proceed?"
+msgstr "Davam etmək istəyirsiniz?"
+
+#: src/xenity.ui:957
+msgid "Select items from the list"
+msgstr "Siyahıdan üzvləri seçin"
+
+#: src/xenity.ui:1019
+msgid "Select items from the list below."
+msgstr "Aşağıdakı siyahıdan üzvləri seçin."
+
+#: src/xenity.ui:1068
+msgid "Warning"
+msgstr "Xəbərdarlıq"

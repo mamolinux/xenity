@@ -1,6 +1,6 @@
-# Finnish messages for Zenity
+# Finnish messages for Xenity
 # Copyright (C) 2003 Free Software Foundation
-# This file is distributed under the same license as the Zenity package.
+# This file is distributed under the same license as the Xenity package.
 #
 # Gnome 2012-03 Finnish translation sprint participants:
 # Timo Jyrinki
@@ -14,9 +14,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: zenity HEAD\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/zenity/issues\n"
-"POT-Creation-Date: 2022-07-29 08:30+0000\n"
+"Project-Id-Version: xenity\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 13:05+0100\n"
 "PO-Revision-Date: 2022-08-30 15:12+0300\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: suomi <lokalisointi-lista@googlegroups.com>\n"
@@ -28,57 +28,6 @@ msgstr ""
 "X-POT-Import-Date: 2012-02-19 15:25:30+0000\n"
 "X-Generator: Poedit 3.1.1\n"
 
-#: src/about.c:56
-msgid ""
-"This program is free software; you can redistribute it and/or modify it "
-"under the terms of the GNU Lesser General Public License as published by the "
-"Free Software Foundation; either version 2 of the License, or (at your "
-"option) any later version.\n"
-msgstr ""
-"Tämä ohjelma on vapaa ohjelma; voit levittää sitä edelleen ja/tai muokata "
-"sitä GNU:n Lesser General Public-lisenssin (LGPL) sallimilla tavoilla siten "
-"kuin Free Software Foundation on sen määritellyt; voit halutessasi käyttää "
-"lisenssin versiota 2 taikka mitä tahansa tämän jälkeen ilmestynyttä "
-"versiota.\n"
-
-#: src/about.c:61
-msgid ""
-"This program is distributed in the hope that it will be useful, but WITHOUT "
-"ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
-"FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License "
-"for more details.\n"
-msgstr ""
-"Tätä ohjelmaa levitetään siinä toivossa, että siitä on hyötyä, mutta ILMAN "
-"MITÄÄN TAKUUTA; jopa ilman konkludenttista takuuta MYYNTIKELPOISUUDESTA TAI "
-"SOVELTUMISESTA TIETTYYN ERITYISEEN TARKOITUKSEEN. Yksityiskohtien osalta "
-"katso GNU:n LGPL-lisenssiä.\n"
-
-#: src/about.c:65
-msgid ""
-"You should have received a copy of the GNU Lesser General Public License "
-"along with this program; if not, write to the Free Software Foundation, "
-"Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
-msgstr ""
-"Sinun olisi pitänyt saada kopio GNU:n LGPL-lisenssistä tämän ohjelman "
-"mukana; jos et sitä saanut, niin lähetä kirje Free Software Foundation, "
-"Inc. :lle, 51 Franklin Street, Fifth Floor, Boston, MA 02111-1307, USA"
-
-#: src/about.c:76
-msgid "translator-credits"
-msgstr ""
-"Jiri Grönroos, 2015, 2017, 2018, 2022\n"
-"Tommi Vainikainen, 2005\n"
-"Ilkka Tuohela, 2005\n"
-"Sami Pesonen, 2004\n"
-"Jarkko Ranta, 2003-2004\n"
-"Johanna Makkonen, 2003\n"
-"\n"
-"https://l10n.gnome.org/teams/fi/"
-
-#: src/about.c:93
-msgid "Display dialog boxes from shell scripts"
-msgstr "Näytä ikkunoita kuoren komentotiedostojen pohjalta"
-
 #: src/fileselection.c:62 src/fileselection.c:76 src/password.c:60
 msgid "_OK"
 msgstr "_OK"
@@ -87,10 +36,11 @@ msgstr "_OK"
 msgid "_Cancel"
 msgstr "_Peru"
 
-#: src/main.c:105
-msgid "You must specify a dialog type. See 'zenity --help' for details\n"
+#: src/main.c:97
+#, c-format
+msgid "You must specify a dialog type. See 'xenity --help' for details\n"
 msgstr ""
-"Ikkunatyyppi täytyy määrittää. Aja ”zenity --help” saadaksesi lisätietoja\n"
+"Ikkunatyyppi täytyy määrittää. Aja ”xenity --help” saadaksesi lisätietoja\n"
 
 #: src/msg.c:38
 msgid "_No"
@@ -100,292 +50,252 @@ msgstr "_Ei"
 msgid "_Yes"
 msgstr "_Kyllä"
 
-#: src/notification.c:50
-msgid "Could not parse message\n"
-msgstr "Viestiä ei voi jäsentää\n"
-
-#: src/notification.c:132
-msgid ""
-"Invalid value for a boolean typed hint.\n"
-"Supported values are 'true' or 'false'.\n"
-msgstr ""
-
-#. (iibiiay)
-#: src/notification.c:149
-msgid "Unsupported hint. Skipping.\n"
-msgstr ""
-
-#. unknown hints
-#: src/notification.c:166
-msgid "Unknown hint name. Skipping.\n"
-msgstr ""
-
-#: src/notification.c:218
-msgid "Could not parse command from stdin\n"
-msgstr "Stdin-vakiosyötteestä tullutta komentoa ei voi jäsentää\n"
-
-#: src/notification.c:318
-msgid "Zenity notification"
-msgstr "Zenity-ilmoitus"
-
-#: src/option.c:164
+#: src/option.c:152
 msgid "Set the dialog title"
 msgstr "Aseta ikkunan otsikko"
 
-#: src/option.c:165
+#: src/option.c:153
 msgid "TITLE"
 msgstr "OTSIKKO"
 
-#: src/option.c:171
+#: src/option.c:159
 msgid "Set the window icon"
 msgstr "Aseta ikkunan kuvake"
 
-#: src/option.c:172
+#: src/option.c:160
 msgid "ICONPATH"
 msgstr "KUVAKE"
 
-#: src/option.c:178
+#: src/option.c:166
 msgid "Set the width"
 msgstr "Aseta leveys"
 
-#: src/option.c:179
+#: src/option.c:167
 msgid "WIDTH"
 msgstr "LEVEYS"
 
-#: src/option.c:185
+#: src/option.c:173
 msgid "Set the height"
 msgstr "Aseta korkeus"
 
-#: src/option.c:186
+#: src/option.c:174
 msgid "HEIGHT"
 msgstr "KORKEUS"
 
-#: src/option.c:192
+#: src/option.c:180
 msgid "Set dialog timeout in seconds"
 msgstr "Aseta ikkunan aikakatkaisu sekunteina"
 
 #. Timeout for closing the dialog
-#: src/option.c:194
+#: src/option.c:182
 msgid "TIMEOUT"
 msgstr "AIKAKATKAISU"
 
-#: src/option.c:200
+#: src/option.c:188
 #, fuzzy
-#| msgid "Sets the label of the Ok button"
 msgid "Set the label of the OK button"
 msgstr "Aseta OK-painikkeen tekstin"
 
-#: src/option.c:201 src/option.c:208 src/option.c:215 src/option.c:245
-#: src/option.c:289 src/option.c:296 src/option.c:319 src/option.c:362
-#: src/option.c:468 src/option.c:565 src/option.c:579 src/option.c:598
-#: src/option.c:658 src/option.c:730 src/option.c:737 src/option.c:786
-#: src/option.c:829 src/option.c:960
+#: src/option.c:189 src/option.c:196 src/option.c:203 src/option.c:233
+#: src/option.c:277 src/option.c:284 src/option.c:307 src/option.c:350
+#: src/option.c:456 src/option.c:554 src/option.c:614 src/option.c:686
+#: src/option.c:693 src/option.c:717 src/option.c:760 src/option.c:891
 msgid "TEXT"
 msgstr "TEKSTI"
 
-#: src/option.c:207
+#: src/option.c:195
 #, fuzzy
-#| msgid "Sets the label of the Cancel button"
 msgid "Set the label of the Cancel button"
 msgstr "Asettaa perumispainikkeen tekstin"
 
-#: src/option.c:214
+#: src/option.c:202
 #, fuzzy
-#| msgid "Hide Cancel button"
 msgid "Add an extra button"
 msgstr "Piilota perumispainike"
 
-#: src/option.c:221
+#: src/option.c:209
 #, fuzzy
-#| msgid "Set the dialog title"
 msgid "Set the modal hint"
 msgstr "Aseta ikkunan otsikko"
 
-#: src/option.c:228
+#: src/option.c:216
 #, fuzzy
-#| msgid "Set the window icon"
 msgid "Set the parent window to attach to"
 msgstr "Aseta ikkunan kuvake"
 
-#: src/option.c:229
+#: src/option.c:217
 msgid "WINDOW"
 msgstr ""
 
-#: src/option.c:237
+#: src/option.c:225
 msgid "Display calendar dialog"
 msgstr "Näytä kalenteri-ikkuna"
 
-#: src/option.c:244 src/option.c:288 src/option.c:318 src/option.c:361
-#: src/option.c:467 src/option.c:597 src/option.c:657 src/option.c:785
-#: src/option.c:828 src/option.c:959
+#: src/option.c:232 src/option.c:276 src/option.c:306 src/option.c:349
+#: src/option.c:455 src/option.c:553 src/option.c:613 src/option.c:716
+#: src/option.c:759 src/option.c:890
 msgid "Set the dialog text"
 msgstr "Aseta ikkunan teksti"
 
-#: src/option.c:251
+#: src/option.c:239
 msgid "Set the calendar day"
 msgstr "Aseta kalenterin päivä"
 
-#: src/option.c:252
+#: src/option.c:240
 msgid "DAY"
 msgstr "PÄIVÄ"
 
-#: src/option.c:258
+#: src/option.c:246
 msgid "Set the calendar month"
 msgstr "Aseta kalenterin kuukausi"
 
-#: src/option.c:259
+#: src/option.c:247
 msgid "MONTH"
 msgstr "KUUKAUSI"
 
-#: src/option.c:265
+#: src/option.c:253
 msgid "Set the calendar year"
 msgstr "Aseta kalenterin vuosi"
 
-#: src/option.c:266
+#: src/option.c:254
 msgid "YEAR"
 msgstr "VUOSI"
 
-#: src/option.c:272 src/option.c:973
+#: src/option.c:260 src/option.c:904
 msgid "Set the format for the returned date"
 msgstr "Aseta palautettavan päiväyksen muoto"
 
-#: src/option.c:273 src/option.c:974
+#: src/option.c:261 src/option.c:905
 msgid "PATTERN"
 msgstr "MALLI"
 
-#: src/option.c:281
+#: src/option.c:269
 msgid "Display text entry dialog"
 msgstr "Näytä teksti-ikkuna"
 
-#: src/option.c:295
+#: src/option.c:283
 msgid "Set the entry text"
 msgstr "Aseta tekstikentän teksti"
 
-#: src/option.c:302
+#: src/option.c:290
 msgid "Hide the entry text"
 msgstr "Piilota tekstikentän teksti"
 
-#: src/option.c:311
+#: src/option.c:299
 msgid "Display error dialog"
 msgstr "Näytä virheikkuna"
 
-#: src/option.c:325 src/option.c:368 src/option.c:664 src/option.c:792
+#: src/option.c:313 src/option.c:356 src/option.c:620 src/option.c:723
 #, fuzzy
-#| msgid "Set the dialog title"
 msgid "Set the dialog icon"
 msgstr "Aseta ikkunan otsikko"
 
-#: src/option.c:326 src/option.c:369 src/option.c:665 src/option.c:793
+#: src/option.c:314 src/option.c:357 src/option.c:621 src/option.c:724
 msgid "ICON-NAME"
 msgstr ""
 
-#: src/option.c:332 src/option.c:375 src/option.c:671 src/option.c:799
+#: src/option.c:320 src/option.c:363 src/option.c:627 src/option.c:730
 msgid "Do not enable text wrapping"
 msgstr "Älä rivitä tekstiä"
 
-#: src/option.c:339 src/option.c:382 src/option.c:678 src/option.c:806
+#: src/option.c:327 src/option.c:370 src/option.c:634 src/option.c:737
 #, fuzzy
-#| msgid "Do not enable pango markup"
 msgid "Do not enable Pango markup"
 msgstr "Älä ota käyttöön Pango-merkintöjä"
 
-#: src/option.c:345 src/option.c:388 src/option.c:691 src/option.c:812
+#: src/option.c:333 src/option.c:376 src/option.c:647 src/option.c:743
 msgid ""
 "Enable ellipsizing in the dialog text. This fixes the high window size with "
 "long texts"
 msgstr ""
 
-#: src/option.c:354
+#: src/option.c:342
 msgid "Display info dialog"
 msgstr "Näytä tietoikkuna"
 
-#: src/option.c:398
+#: src/option.c:386
 msgid "Display file selection dialog"
 msgstr "Näytä tiedoston valintaikkuna"
 
-#: src/option.c:405
+#: src/option.c:393
 msgid "Set the filename"
 msgstr "Aseta tiedostonimi"
 
-#: src/option.c:406 src/option.c:716
+#: src/option.c:394 src/option.c:672
 msgid "FILENAME"
 msgstr "TIEDOSTONIMI"
 
-#: src/option.c:412
+#: src/option.c:400
 msgid "Allow multiple files to be selected"
 msgstr "Salli valittavan useita tiedostoja"
 
-#: src/option.c:419
+#: src/option.c:407
 msgid "Activate directory-only selection"
 msgstr "Aktivoi pelkän hakemiston valinta"
 
-#: src/option.c:426
+#: src/option.c:414
 msgid "Activate save mode"
 msgstr "Aktivoi tallennustila"
 
-#: src/option.c:433 src/option.c:502 src/option.c:966
+#: src/option.c:421 src/option.c:490 src/option.c:897
 msgid "Set output separator character"
 msgstr "Aseta tulosteen erotinmerkki"
 
-#: src/option.c:434 src/option.c:503 src/option.c:967
+#: src/option.c:422 src/option.c:491 src/option.c:898
 msgid "SEPARATOR"
 msgstr "EROTIN"
 
-#: src/option.c:440
+#: src/option.c:428
 msgid "Confirm file selection if filename already exists"
 msgstr "Varmista tiedoston valinta, jos tiedostonimi on jo olemassa"
 
-#: src/option.c:448
+#: src/option.c:436
 #, fuzzy
-#| msgid "Sets a filename filter"
 msgid "Set a filename filter"
 msgstr "Asettaa tiedostonimisuotimen"
 
 #. Help for file-filter argument (name and patterns for file
 #. selection)
-#: src/option.c:451
+#: src/option.c:439
 msgid "NAME | PATTERN1 PATTERN2 ..."
 msgstr "NIMI | MALLI1 MALLI2 …"
 
-#: src/option.c:460
+#: src/option.c:448
 msgid "Display list dialog"
 msgstr "Näytä luetteloikkuna"
 
-#: src/option.c:474
+#: src/option.c:462
 msgid "Set the column header"
 msgstr "Aseta sarakkeen otsikko"
 
-#: src/option.c:475
+#: src/option.c:463
 msgid "COLUMN"
 msgstr "SARAKE"
 
-#: src/option.c:481
+#: src/option.c:469
 #, fuzzy
-#| msgid "Use check boxes for first column"
 msgid "Use check boxes for the first column"
 msgstr "Käytä ensimmäisessä sarakkeessa valintaruutuja"
 
-#: src/option.c:488
+#: src/option.c:476
 #, fuzzy
-#| msgid "Use radio buttons for first column"
 msgid "Use radio buttons for the first column"
 msgstr "Käytä ensimmäisessä sarakkeessa radiopainikkeita"
 
-#: src/option.c:495
+#: src/option.c:483
 #, fuzzy
-#| msgid "Use check boxes for first column"
 msgid "Use an image for the first column"
 msgstr "Käytä ensimmäisessä sarakkeessa valintaruutuja"
 
-#: src/option.c:509
+#: src/option.c:497
 msgid "Allow multiple rows to be selected"
 msgstr "Salli valittavan useita rivejä"
 
-#: src/option.c:516 src/option.c:722
+#: src/option.c:504 src/option.c:678
 msgid "Allow changes to text"
 msgstr "Salli muutokset tekstiin"
 
-#: src/option.c:523
+#: src/option.c:511
 msgid ""
 "Print a specific column (Default is 1. 'ALL' can be used to print all "
 "columns)"
@@ -394,419 +304,363 @@ msgstr ""
 "sarakkeidentulostamiseen)"
 
 #. Column index number to print out on a list dialog
-#: src/option.c:526 src/option.c:533
+#: src/option.c:514 src/option.c:521
 msgid "NUMBER"
 msgstr "NUMERO"
 
-#: src/option.c:532
+#: src/option.c:520
 msgid "Hide a specific column"
 msgstr "Piilota tietty sarake"
 
-#: src/option.c:539
+#: src/option.c:527
 #, fuzzy
-#| msgid "Hides the column headers"
 msgid "Hide the column headers"
 msgstr "Piilottaa sarakkeiden otsikot"
 
-#: src/option.c:546
+#: src/option.c:534
 msgid ""
 "Change list default search function searching for text in the middle, not on "
 "the beginning"
 msgstr ""
 
-#: src/option.c:557
-msgid "Display notification"
-msgstr "Näytä ilmoitus"
-
-#: src/option.c:564
-msgid "Set the notification text"
-msgstr "Aseta ilmoitusteksti"
-
-#: src/option.c:571
-msgid "Listen for commands on stdin"
-msgstr "Kuuntele komentoja vakiosyötteestä"
-
-#: src/option.c:578
-#, fuzzy
-#| msgid "Set the notification text"
-msgid "Set the notification hints"
-msgstr "Aseta ilmoitusteksti"
-
-#: src/option.c:590
+#: src/option.c:546
 msgid "Display progress indication dialog"
 msgstr "Näytä edistymisikkuna"
 
-#: src/option.c:604
+#: src/option.c:560
 msgid "Set initial percentage"
 msgstr "Aseta aloitusprosentti"
 
-#: src/option.c:605
+#: src/option.c:561
 msgid "PERCENTAGE"
 msgstr "PROSENTTI"
 
-#: src/option.c:611
+#: src/option.c:567
 msgid "Pulsate progress bar"
 msgstr "Edistymispalkki sykkii"
 
-#: src/option.c:619
+#: src/option.c:575
 #, no-c-format
 msgid "Dismiss the dialog when 100% has been reached"
 msgstr "Sulje ikkuna kun 100 % on saavutettu"
 
-#: src/option.c:626
+#: src/option.c:582
 msgid "Kill parent process if Cancel button is pressed"
 msgstr "Lopeta äitiprosessi, jos perumispainiketta painetaan"
 
-#: src/option.c:633
+#: src/option.c:589
 msgid "Hide Cancel button"
 msgstr "Piilota perumispainike"
 
-#: src/option.c:641
+#: src/option.c:597
 #, no-c-format
 msgid "Estimate when progress will reach 100%"
 msgstr "Arvio milloin edistyminen saavuttaa 100 %"
 
-#: src/option.c:650
+#: src/option.c:606
 msgid "Display question dialog"
 msgstr "Näytä kysymysikkuna"
 
-#: src/option.c:684
+#: src/option.c:640
 msgid "Give Cancel button focus by default"
 msgstr "Kohdista perumispainikkeeseen oletuksena"
 
-#: src/option.c:698
+#: src/option.c:654
 #, fuzzy
-#| msgid "Hide Cancel button"
 msgid "Suppress OK and Cancel buttons"
 msgstr "Piilota perumispainike"
 
-#: src/option.c:708
+#: src/option.c:664
 msgid "Display text information dialog"
 msgstr "Näytä tekstin tietoikkuna"
 
-#: src/option.c:715
+#: src/option.c:671
 msgid "Open file"
 msgstr "Avaa tiedosto"
 
-#: src/option.c:729
+#: src/option.c:685
 msgid "Set the text font"
 msgstr "Aseta tekstikentän fontti"
 
-#: src/option.c:736
+#: src/option.c:692
 msgid "Enable an I read and agree checkbox"
 msgstr "Ota käyttöön Olen lukenut ja hyväksyn -valintaruutu"
 
-#: src/option.c:744
-msgid "Enable HTML support"
-msgstr "Ota käyttöön HTML-tuki"
-
-#: src/option.c:751
-#, fuzzy
-#| msgid "Sets an url instead of a file. Only works if you use --html option"
-msgid ""
-"Do not enable user interaction with the WebView. Only works if you use --"
-"html option"
-msgstr ""
-"Asettaa URLin tiedoston sijaan. Toimii vain jos käytät --html-valitsinta"
-
-#: src/option.c:759
-#, fuzzy
-#| msgid "Sets an url instead of a file. Only works if you use --html option"
-msgid "Set an URL instead of a file. Only works if you use --html option"
-msgstr ""
-"Asettaa URLin tiedoston sijaan. Toimii vain jos käytät --html-valitsinta"
-
-#: src/option.c:761
-msgid "URL"
-msgstr "URL"
-
-#: src/option.c:768
+#: src/option.c:699
 msgid "Auto scroll the text to the end. Only when text is captured from stdin"
 msgstr ""
 "Vieritä automaattisesti teksti loppuun. Vain kun teksti kaapataan stdin-"
 "vakiosyötteestä"
 
-#: src/option.c:778
+#: src/option.c:709
 msgid "Display warning dialog"
 msgstr "Näytä varoitusikkuna"
 
-#: src/option.c:821
+#: src/option.c:752
 msgid "Display scale dialog"
 msgstr "Näytä asteikkoikkuna"
 
-#: src/option.c:835
+#: src/option.c:766
 msgid "Set initial value"
 msgstr "Aseta aloitusarvo"
 
-#: src/option.c:836 src/option.c:843 src/option.c:850 src/option.c:857
-#: src/option.c:1008
+#: src/option.c:767 src/option.c:774 src/option.c:781 src/option.c:788
+#: src/option.c:939
 msgid "VALUE"
 msgstr "ARVO"
 
-#: src/option.c:842
+#: src/option.c:773
 msgid "Set minimum value"
 msgstr "Aseta minimiarvo"
 
-#: src/option.c:849
+#: src/option.c:780
 msgid "Set maximum value"
 msgstr "Aseta maksimiarvo"
 
-#: src/option.c:856
+#: src/option.c:787
 msgid "Set step size"
 msgstr "Aseta askelkoko"
 
-#: src/option.c:863
+#: src/option.c:794
 msgid "Print partial values"
 msgstr "Näytä osittaisia arvoja"
 
-#: src/option.c:870
+#: src/option.c:801
 msgid "Hide value"
 msgstr "Piilota arvo"
 
-#: src/option.c:879
+#: src/option.c:810
 msgid "Display forms dialog"
 msgstr "Näytä lomakeikkuna"
 
-#: src/option.c:886
+#: src/option.c:817
 msgid "Add a new Entry in forms dialog"
 msgstr "Lisää uusi kenttä lomakeikkunaan"
 
-#: src/option.c:887 src/option.c:894
+#: src/option.c:818 src/option.c:825
 msgid "Field name"
 msgstr "Kentän nimi"
 
-#: src/option.c:893
+#: src/option.c:824
 msgid "Add a new Password Entry in forms dialog"
 msgstr "Lisää uusi salasanakenttä lomakeikkunaan"
 
-#: src/option.c:900
+#: src/option.c:831
 msgid "Add a new Calendar in forms dialog"
 msgstr "Lisää uusi kalenterikenttä lomakeikkunaan"
 
-#: src/option.c:901
+#: src/option.c:832
 msgid "Calendar field name"
 msgstr "Kalenterin kenttänimi"
 
-#: src/option.c:907
+#: src/option.c:838
 #, fuzzy
 msgid "Add a new List in forms dialog"
 msgstr "Lisää uusi kenttä lomakeikkunaan"
 
-#: src/option.c:908
+#: src/option.c:839
 msgid "List field and header name"
 msgstr "Luettelon kenttä ja otsake"
 
-#: src/option.c:914
+#: src/option.c:845
 msgid "List of values for List"
 msgstr "Luettelo arvoista luettelolle"
 
-#: src/option.c:915 src/option.c:922 src/option.c:936
+#: src/option.c:846 src/option.c:853 src/option.c:867
 msgid "List of values separated by |"
 msgstr "Luettelo arvoista, jotka on eroteltu merkillä |"
 
-#: src/option.c:921
+#: src/option.c:852
 msgid "List of values for columns"
 msgstr "Luettelo arvoista sarakkeille"
 
-#: src/option.c:928
+#: src/option.c:859
 #, fuzzy
 msgid "Add a new combo box in forms dialog"
 msgstr "Lisää uusi kenttä lomakeikkunaan"
 
-#: src/option.c:929
+#: src/option.c:860
 #, fuzzy
-#| msgid "Calendar field name"
 msgid "Combo box field name"
 msgstr "Kalenterin kenttänimi"
 
-#: src/option.c:935
+#: src/option.c:866
 #, fuzzy
-#| msgid "List of values for columns"
 msgid "List of values for combo box"
 msgstr "Luettelo arvoista sarakkeille"
 
-#: src/option.c:952
+#: src/option.c:883
 #, fuzzy
 msgid "Show the columns header"
 msgstr "Aseta sarakkeen otsikko"
 
-#: src/option.c:983
+#: src/option.c:914
 msgid "Display password dialog"
 msgstr "Näytä salasanaikkuna"
 
-#: src/option.c:990
+#: src/option.c:921
 msgid "Display the username option"
 msgstr "Näytä käyttäjätunnusvalinta"
 
-#: src/option.c:1000
+#: src/option.c:931
 msgid "Display color selection dialog"
 msgstr "Näytä värinvalintaikkuna"
 
-#: src/option.c:1007
+#: src/option.c:938
 msgid "Set the color"
 msgstr "Aseta väri"
 
-#: src/option.c:1014
+#: src/option.c:945
 msgid "Show the palette"
 msgstr "Näytä väripaletti"
 
-#: src/option.c:1023
-msgid "About zenity"
-msgstr "Tietoja Zenitystä"
-
-#: src/option.c:1030
+#: src/option.c:954
 msgid "Print version"
 msgstr "Näytä versiotiedot"
 
-#: src/option.c:1913
+#: src/option.c:1779
 msgid "General options"
 msgstr "Yleiset asetukset"
 
-#: src/option.c:1914
+#: src/option.c:1780
 msgid "Show general options"
 msgstr "Näytä yleiset asetukset"
 
-#: src/option.c:1926
+#: src/option.c:1792
 msgid "Calendar options"
 msgstr "Kalenteriasetukset"
 
-#: src/option.c:1927
+#: src/option.c:1793
 msgid "Show calendar options"
 msgstr "Näytä kalenteriasetukset"
 
-#: src/option.c:1939
+#: src/option.c:1805
 msgid "Text entry options"
 msgstr "Tekstikenttäasetukset"
 
-#: src/option.c:1940
+#: src/option.c:1806
 msgid "Show text entry options"
 msgstr "Näytä tekstikenttäasetukset"
 
-#: src/option.c:1952
+#: src/option.c:1818
 msgid "Error options"
 msgstr "Virheasetukset"
 
-#: src/option.c:1952
+#: src/option.c:1818
 msgid "Show error options"
 msgstr "Näytä Virheasetukset"
 
-#: src/option.c:1962
+#: src/option.c:1828
 msgid "Info options"
 msgstr "Tietoasetukset"
 
-#: src/option.c:1962
+#: src/option.c:1828
 msgid "Show info options"
 msgstr "Näytä tietoasetukset"
 
-#: src/option.c:1972
+#: src/option.c:1838
 msgid "File selection options"
 msgstr "Tiedostonvalitsimen asetukset"
 
-#: src/option.c:1973
+#: src/option.c:1839
 msgid "Show file selection options"
 msgstr "Näytä tiedostonvalitsimen asetukset"
 
-#: src/option.c:1985
+#: src/option.c:1851
 msgid "List options"
 msgstr "Luetteloasetukset"
 
-#: src/option.c:1985
+#: src/option.c:1851
 msgid "Show list options"
 msgstr "Näytä luetteloasetukset"
 
-#: src/option.c:1996
-msgid "Notification icon options"
-msgstr "Ilmoituskuvakeasetukset"
-
-#: src/option.c:1997
-msgid "Show notification icon options"
-msgstr "Näytä ilmoituskuvakeasetukset"
-
-#: src/option.c:2011
+#: src/option.c:1862
 msgid "Progress options"
 msgstr "Edistymisasetukset"
 
-#: src/option.c:2012
+#: src/option.c:1863
 msgid "Show progress options"
 msgstr "Näytä edistymisasetukset"
 
-#: src/option.c:2024
+#: src/option.c:1875
 msgid "Question options"
 msgstr "Kysymysasetukset"
 
-#: src/option.c:2025
+#: src/option.c:1876
 msgid "Show question options"
 msgstr "Näytä kysymysasetukset"
 
-#: src/option.c:2037
+#: src/option.c:1888
 msgid "Warning options"
 msgstr "Varoitusasetukset"
 
-#: src/option.c:2038
+#: src/option.c:1889
 msgid "Show warning options"
 msgstr "Näytä varoitusasetukset"
 
-#: src/option.c:2050
+#: src/option.c:1901
 msgid "Scale options"
 msgstr "Asteikkoasetukset"
 
-#: src/option.c:2050
+#: src/option.c:1901
 msgid "Show scale options"
 msgstr "Näytä asteikkoasetukset"
 
-#: src/option.c:2060
+#: src/option.c:1911
 msgid "Text information options"
 msgstr "Teksti-ilmoitusasetukset"
 
-#: src/option.c:2061
+#: src/option.c:1912
 msgid "Show text information options"
 msgstr "Näytä teksti-ilmoitusasetukset"
 
-#: src/option.c:2073
+#: src/option.c:1924
 msgid "Color selection options"
 msgstr "Värivalitsimen asetukset"
 
-#: src/option.c:2074
+#: src/option.c:1925
 msgid "Show color selection options"
 msgstr "Näytä värivalitsimen asetukset"
 
-#: src/option.c:2086
+#: src/option.c:1937
 msgid "Password dialog options"
 msgstr "Salasanaikkunan asetukset"
 
-#: src/option.c:2087
+#: src/option.c:1938
 msgid "Show password dialog options"
 msgstr "Näytä salasanaikkunan asetukset"
 
-#: src/option.c:2099
+#: src/option.c:1950
 msgid "Forms dialog options"
 msgstr "Lomakeikkunan asetukset"
 
-#: src/option.c:2100
+#: src/option.c:1951
 msgid "Show forms dialog options"
 msgstr "Näytä lomakeikkunan asetukset"
 
-#: src/option.c:2112
+#: src/option.c:1963
 msgid "Miscellaneous options"
 msgstr "Sekalaiset asetukset"
 
-#: src/option.c:2113
+#: src/option.c:1964
 msgid "Show miscellaneous options"
 msgstr "Näytä sekalaiset asetukset"
 
-#: src/option.c:2139
+#: src/option.c:1990
+#, c-format
 msgid ""
 "This option is not available. Please see --help for all possible usages.\n"
 msgstr ""
 "Tämä valitsin ei ole käytettävissä. Katso lista sallituista valitsimista "
 "valitsimella --help.\n"
 
-#: src/option.c:2144
+#: src/option.c:1995
 #, c-format
 msgid "--%s is not supported for this dialog\n"
 msgstr "--%s ei tueta tässä ikkunassa\n"
 
-#: src/option.c:2148
+#: src/option.c:1999
+#, c-format
 msgid "Two or more dialog options specified\n"
 msgstr "Kaksi tai useampia ikkunavalitsimia annettu\n"
 
@@ -833,104 +687,108 @@ msgid "Time remaining: %lu:%02lu:%02lu"
 msgstr "Aikaa jäljellä: %lu:%02lu:%02lu"
 
 #: src/scale.c:62
+#, c-format
 msgid "Maximum value must be greater than minimum value.\n"
 msgstr "Maksimiarvon tulee olla suurempi kuin minimiarvon.\n"
 
 #: src/scale.c:69
+#, c-format
 msgid "Value out of range.\n"
 msgstr "Arvo sallitun alueen ulkopuolella.\n"
 
 #: src/tree.c:389
+#, c-format
 msgid "No column titles specified for List dialog.\n"
 msgstr "Luetteloikkunalle ei annettu sarakenimiä.\n"
 
 #: src/tree.c:395
+#, c-format
 msgid "You should use only one List dialog type.\n"
 msgstr "Sinun tulisi käyttää vain yhtä listaikkunan tyyppiä.\n"
 
-#: src/zenity.ui:14 src/zenity.ui:77
+#: src/xenity.ui:14 src/xenity.ui:77
 msgid "Adjust the scale value"
 msgstr "Säädä asteikon arvoa"
 
-#: src/zenity.ui:30 src/zenity.ui:136 src/zenity.ui:248 src/zenity.ui:379
-#: src/zenity.ui:580 src/zenity.ui:787 src/zenity.ui:974
+#: src/xenity.ui:30 src/xenity.ui:136 src/xenity.ui:248 src/xenity.ui:379
+#: src/xenity.ui:580 src/xenity.ui:787 src/xenity.ui:974
 msgid "Cancel"
 msgstr "Peru"
 
-#: src/zenity.ui:44 src/zenity.ui:149 src/zenity.ui:262 src/zenity.ui:393
-#: src/zenity.ui:483 src/zenity.ui:593 src/zenity.ui:700 src/zenity.ui:801
-#: src/zenity.ui:988 src/zenity.ui:1085
+#: src/xenity.ui:44 src/xenity.ui:149 src/xenity.ui:262 src/xenity.ui:393
+#: src/xenity.ui:483 src/xenity.ui:593 src/xenity.ui:700 src/xenity.ui:801
+#: src/xenity.ui:988 src/xenity.ui:1085
 msgid "OK"
 msgstr "OK"
 
-#: src/zenity.ui:118
+#: src/xenity.ui:118
 msgid "Text View"
 msgstr "Tekstinäkymä"
 
-#: src/zenity.ui:232
+#: src/xenity.ui:232
 msgid "Calendar selection"
 msgstr "Kalenterivalinnat"
 
-#: src/zenity.ui:299
+#: src/xenity.ui:299
 msgid "Select a date from below."
 msgstr "Valitse päiväys alta."
 
-#: src/zenity.ui:320
+#: src/xenity.ui:320
 msgid "C_alendar:"
 msgstr "K_alenteri:"
 
-#: src/zenity.ui:362
+#: src/xenity.ui:362
 msgid "Add a new entry"
 msgstr "Lisää kohta"
 
-#: src/zenity.ui:429
+#: src/xenity.ui:429
 msgid "_Enter new text:"
 msgstr "_Anna uusi teksti:"
 
-#: src/zenity.ui:466
+#: src/xenity.ui:466
 msgid "Error"
 msgstr "Virhe"
 
-#: src/zenity.ui:532
+#: src/xenity.ui:532
 msgid "An error has occurred."
 msgstr "Virhe."
 
-#: src/zenity.ui:660
+#: src/xenity.ui:660
 msgid "Forms dialog"
 msgstr "Lomakeikkuna"
 
-#: src/zenity.ui:683
+#: src/xenity.ui:683
 msgid "Information"
 msgstr "Tiedoksi"
 
-#: src/zenity.ui:744
+#: src/xenity.ui:744
 msgid "All updates are complete."
 msgstr "Kaikki päivitykset on nyt tehty."
 
-#: src/zenity.ui:771
+#: src/xenity.ui:771
 msgid "Progress"
 msgstr "Edistyminen"
 
-#: src/zenity.ui:834
+#: src/xenity.ui:834
 msgid "Running..."
 msgstr "Ajetaan…"
 
-#: src/zenity.ui:885
+#: src/xenity.ui:885
 msgid "Question"
 msgstr "Kysymys"
 
-#: src/zenity.ui:933 src/zenity.ui:1131
+#: src/xenity.ui:933 src/xenity.ui:1131
 msgid "Are you sure you want to proceed?"
 msgstr "Haluatko varmasti jatkaa?"
 
-#: src/zenity.ui:957
+#: src/xenity.ui:957
 msgid "Select items from the list"
 msgstr "Valitse luettelon kohtia"
 
-#: src/zenity.ui:1019
+#: src/xenity.ui:1019
 msgid "Select items from the list below."
 msgstr "Valitse kohtia alla olevasta luettelosta."
 
-#: src/zenity.ui:1068
+#: src/xenity.ui:1068
 msgid "Warning"
 msgstr "Varoitus"

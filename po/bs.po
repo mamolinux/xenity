@@ -1,9 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: zenity.HEAD\n"
-"Report-Msgid-Bugs-To: http://bugzilla.gnome.org/enter_bug.cgi?"
-"product=zenity&keywords=I18N+L10N&component=general\n"
-"POT-Creation-Date: 2015-02-27 00:32+0000\n"
+"Project-Id-Version: xenity\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-19 13:05+0100\n"
 "PO-Revision-Date: 2015-03-02 16:07+0100\n"
 "Last-Translator: Samir Ribić <megaribi@epn.ba>\n"
 "Language-Team: Bosnian <+>\n"
@@ -14,356 +13,179 @@ msgstr ""
 "X-Generator: Poedit 1.7.4\n"
 "X-Launchpad-Export-Date: 2015-02-15 06:11+0000\n"
 
-#: ../src/about.c:63
-msgid ""
-"This program is free software; you can redistribute it and/or modify it "
-"under the terms of the GNU Lesser General Public License as published by the "
-"Free Software Foundation; either version 2 of the License, or (at your "
-"option) any later version.\n"
+#: src/fileselection.c:62 src/fileselection.c:76 src/password.c:60
+msgid "_OK"
 msgstr ""
-"Ovaj program je slobodan softver; možete ga raspodjeljivati i/ili ga "
-"mijenjati pod uslovima Gnuove Manje Opšte Javne Licence (GNU LGPL) kako je "
-"objavljuje Zadužbina za Slobodan Softver (FSF); bilo verzije 2 te Licence, "
-"bilo (po vašem nahođenju) bilo koje novije verzije.\n"
 
-#: ../src/about.c:67
-msgid ""
-"This program is distributed in the hope that it will be useful, but WITHOUT "
-"ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
-"FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License "
-"for more details.\n"
+#: src/fileselection.c:63 src/fileselection.c:74 src/password.c:57
+msgid "_Cancel"
 msgstr ""
-"Ovaj program se raspodjeljuje u nadi da će biti od koristi, ali BEZ IKAKVIH "
-"GARANCIJA; čak i bez podrazumijevane garancije KORISNOSTI ili PRILAGOĐENOSTI "
-"ODREĐENOJ NAMENI.  Vidite Gnuovu Manje Opštu Javnu Licencu za više detalja.\n"
 
-#: ../src/about.c:71
-msgid ""
-"You should have received a copy of the GNU Lesser General Public License "
-"along with this program; if not, write to the Free Software Foundation, "
-"Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+#: src/main.c:97
+#, c-format
+msgid "You must specify a dialog type. See 'xenity --help' for details\n"
 msgstr ""
-"Trebalo je da primite primjerak Gnuove Manje Opšte Javne Licence uz ovaj "
-"program; ako niste, pišite Zadužbini za Slobodni Softver (Free Software "
-"Foundation, Inc.), 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, "
-"USA."
+"Morate izabrati tip dijaloga. Pogledajte 'xenity --help' za više detalja\n"
 
-#: ../src/about.c:263
-msgid "translator-credits"
+#: src/msg.c:38
+msgid "_No"
 msgstr ""
-"Aleksandar Urošević, Danilo Šegan, http://prevod.org — prijevod na srpski "
-"jezik.\n"
-"Prilagođenje za bosanski jezik  Samir Ribić"
 
-#: ../src/about.c:275
-msgid "Display dialog boxes from shell scripts"
-msgstr "Prikaži dijalog kutije iz shell skripti"
-
-#: ../src/main.c:105
-#, c-format
-msgid "You must specify a dialog type. See 'zenity --help' for details\n"
+#: src/msg.c:40
+msgid "_Yes"
 msgstr ""
-"Morate izabrati tip dijaloga. Pogledajte 'zenity --help' za više detalja\n"
 
-#: ../src/notification.c:121
-#, c-format
-msgid ""
-"Invalid value for a boolean typed hint.\n"
-"Supported values are 'true' or 'false'.\n"
-msgstr ""
-"Neispravna vrijednost za savjet upisan kao logička vrijednost.\n"
-"Podržane vrijednosti su „true“ ili „false“.\n"
-
-#. (iibiiay)
-#: ../src/notification.c:137
-#, c-format
-msgid "Unsupported hint. Skipping.\n"
-msgstr "Nepodržan savjet. Preeksačem.\n"
-
-#. unknown hints
-#: ../src/notification.c:154
-#, c-format
-msgid "Unknown hint name. Skipping.\n"
-msgstr "Nepoznat naziv savjeta. Preskačem.\n"
-
-#: ../src/notification.c:213
-#, c-format
-msgid "Could not parse command from stdin\n"
-msgstr "Ne mogu da obradim naredbu sa standardnog ulaza\n"
-
-#: ../src/notification.c:245
-#, c-format
-msgid "Could not parse message from stdin\n"
-msgstr "Ne mogu da obradim poruku sa standardnog ulaza\n"
-
-#: ../src/notification.c:325
-msgid "Zenity notification"
-msgstr "Zenit obavještenje"
-
-#. Checks if username has been passed as a parameter
-#: ../src/password.c:66
-msgid "Type your password"
-msgstr "Unesite lozinku"
-
-#: ../src/password.c:69
-msgid "Type your username and password"
-msgstr "Upišite vaše korisničko ime i lozinku"
-
-#: ../src/password.c:107
-msgid "Username:"
-msgstr "Korisničko ime:"
-
-#: ../src/password.c:123
-msgid "Password:"
-msgstr "Lozinka:"
-
-#: ../src/scale.c:57
-#, c-format
-msgid "Maximum value must be greater than minimum value.\n"
-msgstr "Najveća vrijednost mora biti veća od najmanje vrijednosti.\n"
-
-#: ../src/scale.c:64
-#, c-format
-msgid "Value out of range.\n"
-msgstr "Vrijednost izlazi iz opsega.\n"
-
-#: ../src/tree.c:375
-#, c-format
-msgid "No column titles specified for List dialog.\n"
-msgstr "Nema izabranog imena kolone za List dijalog.\n"
-
-#: ../src/tree.c:381
-#, c-format
-msgid "You should use only one List dialog type.\n"
-msgstr "Trebalo bi da koristite samo jednu vrstu prozorčića sa spiskom.\n"
-
-#: ../src/zenity.ui.h:1
-msgid "Adjust the scale value"
-msgstr "Odabir vrijednosti na skali"
-
-#: ../src/zenity.ui.h:2
-msgid "Text View"
-msgstr "Teks Pogled"
-
-#: ../src/zenity.ui.h:3
-msgid "Calendar selection"
-msgstr "Kalendar izbor"
-
-#: ../src/zenity.ui.h:4
-msgid "Select a date from below."
-msgstr "Izaberite datum ispod."
-
-#: ../src/zenity.ui.h:5
-msgid "C_alendar:"
-msgstr "K_alendar:"
-
-#: ../src/zenity.ui.h:6
-msgid "Add a new entry"
-msgstr "Dodaj novi unos"
-
-#: ../src/zenity.ui.h:7
-msgid "_Enter new text:"
-msgstr "_Unesite novi tekst:"
-
-#: ../src/zenity.ui.h:8
-msgid "Error"
-msgstr "Greška"
-
-#: ../src/zenity.ui.h:9
-msgid "An error has occurred."
-msgstr "Pojavila se greška."
-
-#: ../src/zenity.ui.h:10
-msgid "Forms dialog"
-msgstr "Dijalog formulara"
-
-#: ../src/zenity.ui.h:11
-msgid "Information"
-msgstr "Informacija"
-
-#: ../src/zenity.ui.h:12
-msgid "All updates are complete."
-msgstr "Sve nadogradnje su završene."
-
-#: ../src/zenity.ui.h:13
-msgid "Progress"
-msgstr "Napredak"
-
-#: ../src/zenity.ui.h:14
-msgid "Running..."
-msgstr "Pokrećem..."
-
-#: ../src/zenity.ui.h:15
-msgid "Question"
-msgstr "Pitanje"
-
-#: ../src/zenity.ui.h:16
-msgid "Are you sure you want to proceed?"
-msgstr "Da li ste sigurni da želite nastaviti?"
-
-#: ../src/zenity.ui.h:17
-msgid "Select items from the list"
-msgstr "Izaberite detalje sa liste"
-
-#: ../src/zenity.ui.h:18
-msgid "Select items from the list below."
-msgstr "Odaberite detalj sa liste ispod."
-
-#: ../src/zenity.ui.h:19
-msgid "Warning"
-msgstr "Upozorenje"
-
-#: ../src/option.c:167
+#: src/option.c:152
 msgid "Set the dialog title"
 msgstr "Postavi dijalog naslova"
 
-#: ../src/option.c:168
+#: src/option.c:153
 msgid "TITLE"
 msgstr "NASLOV"
 
-#: ../src/option.c:176
+#: src/option.c:159
 msgid "Set the window icon"
 msgstr "Postavi sličicu prozora"
 
-#: ../src/option.c:177
+#: src/option.c:160
 msgid "ICONPATH"
 msgstr "ICONPATH"
 
-#: ../src/option.c:185
+#: src/option.c:166
 msgid "Set the width"
 msgstr "Postavi dužinu"
 
-#: ../src/option.c:186
+#: src/option.c:167
 msgid "WIDTH"
 msgstr "DUŽINA"
 
-#: ../src/option.c:194
+#: src/option.c:173
 msgid "Set the height"
 msgstr "Postavi širinu"
 
-#: ../src/option.c:195
+#: src/option.c:174
 msgid "HEIGHT"
 msgstr "ŠIRINA"
 
-#: ../src/option.c:203
+#: src/option.c:180
 msgid "Set dialog timeout in seconds"
 msgstr "Postavi rok prozorčeta u sekundama"
 
 #. Timeout for closing the dialog
-#: ../src/option.c:205
+#: src/option.c:182
 msgid "TIMEOUT"
 msgstr "VRIJEME"
 
-#: ../src/option.c:213
-msgid "Sets the label of the Ok button"
+#: src/option.c:188
+#, fuzzy
+msgid "Set the label of the OK button"
 msgstr "Postavlja natpis dugmeta „U redu“"
 
-#: ../src/option.c:214 ../src/option.c:223 ../src/option.c:265
-#: ../src/option.c:325 ../src/option.c:334 ../src/option.c:368
-#: ../src/option.c:426 ../src/option.c:563 ../src/option.c:688
-#: ../src/option.c:706 ../src/option.c:732 ../src/option.c:813
-#: ../src/option.c:898 ../src/option.c:907 ../src/option.c:969
-#: ../src/option.c:1027 ../src/option.c:1196
+#: src/option.c:189 src/option.c:196 src/option.c:203 src/option.c:233
+#: src/option.c:277 src/option.c:284 src/option.c:307 src/option.c:350
+#: src/option.c:456 src/option.c:554 src/option.c:614 src/option.c:686
+#: src/option.c:693 src/option.c:717 src/option.c:760 src/option.c:891
 msgid "TEXT"
 msgstr "TEKST"
 
-#: ../src/option.c:222
-msgid "Sets the label of the Cancel button"
+#: src/option.c:195
+#, fuzzy
+msgid "Set the label of the Cancel button"
 msgstr "Postavlja naptis digmeta „Otkaži“"
 
-#: ../src/option.c:231
+#: src/option.c:202
+#, fuzzy
+msgid "Add an extra button"
+msgstr "Sakrij dugme „Otkaži“"
+
+#: src/option.c:209
 msgid "Set the modal hint"
 msgstr "Postavlja uslovljeni savjet"
 
-#: ../src/option.c:240
+#: src/option.c:216
 msgid "Set the parent window to attach to"
 msgstr "Postavi roditeljski prozor za kačenje na njega"
 
-#: ../src/option.c:241
+#: src/option.c:217
 msgid "WINDOW"
 msgstr "WINDOW"
 
-#: ../src/option.c:255
+#: src/option.c:225
 msgid "Display calendar dialog"
 msgstr "Prikaži kalendar dijalog"
 
-#: ../src/option.c:264 ../src/option.c:324 ../src/option.c:367
-#: ../src/option.c:425 ../src/option.c:562 ../src/option.c:731
-#: ../src/option.c:812 ../src/option.c:968 ../src/option.c:1026
-#: ../src/option.c:1195
+#: src/option.c:232 src/option.c:276 src/option.c:306 src/option.c:349
+#: src/option.c:455 src/option.c:553 src/option.c:613 src/option.c:716
+#: src/option.c:759 src/option.c:890
 msgid "Set the dialog text"
 msgstr "Postavi dijalog teksta"
 
-#: ../src/option.c:273
+#: src/option.c:239
 msgid "Set the calendar day"
 msgstr "Postavi kalendarski dan"
 
-#: ../src/option.c:274
+#: src/option.c:240
 msgid "DAY"
 msgstr "DAN"
 
-#: ../src/option.c:282
+#: src/option.c:246
 msgid "Set the calendar month"
 msgstr "Postavi kalendarski mjesec"
 
-#: ../src/option.c:283
+#: src/option.c:247
 msgid "MONTH"
 msgstr "MESEC"
 
-#: ../src/option.c:291
+#: src/option.c:253
 msgid "Set the calendar year"
 msgstr "Postavi kalendrasku godinu"
 
-#: ../src/option.c:292
+#: src/option.c:254
 msgid "YEAR"
 msgstr "GODINA"
 
-#: ../src/option.c:300 ../src/option.c:1213
+#: src/option.c:260 src/option.c:904
 msgid "Set the format for the returned date"
 msgstr "Postavi format vraćenog datuma"
 
-#: ../src/option.c:301 ../src/option.c:1214
+#: src/option.c:261 src/option.c:905
 msgid "PATTERN"
 msgstr "OBRAZAC"
 
-#: ../src/option.c:315
+#: src/option.c:269
 msgid "Display text entry dialog"
 msgstr "Prikaži tekst unos dijalog"
 
-#: ../src/option.c:333
+#: src/option.c:283
 msgid "Set the entry text"
 msgstr "Postavi tekst unosa"
 
-#: ../src/option.c:342
+#: src/option.c:290
 msgid "Hide the entry text"
 msgstr "Sakrij unos teksta"
 
-#: ../src/option.c:358
+#: src/option.c:299
 msgid "Display error dialog"
 msgstr "Prikaži dijalog grešaka"
 
-#: ../src/option.c:376 ../src/option.c:434 ../src/option.c:821
-#: ../src/option.c:977
+#: src/option.c:313 src/option.c:356 src/option.c:620 src/option.c:723
 msgid "Set the dialog icon"
 msgstr "Postavi ikonu dijaloga"
 
-#: ../src/option.c:377 ../src/option.c:435 ../src/option.c:822
-#: ../src/option.c:978
+#: src/option.c:314 src/option.c:357 src/option.c:621 src/option.c:724
 msgid "ICON-NAME"
 msgstr "IME-IKONE"
 
-#: ../src/option.c:385 ../src/option.c:443 ../src/option.c:830
-#: ../src/option.c:986
+#: src/option.c:320 src/option.c:363 src/option.c:627 src/option.c:730
 msgid "Do not enable text wrapping"
 msgstr "Onemogući prelom teksta"
 
-#: ../src/option.c:394 ../src/option.c:452 ../src/option.c:839
-#: ../src/option.c:995
-msgid "Do not enable pango markup"
+#: src/option.c:327 src/option.c:370 src/option.c:634 src/option.c:737
+#, fuzzy
+msgid "Do not enable Pango markup"
 msgstr "Ne onemogućuj pango marker"
 
-#: ../src/option.c:402 ../src/option.c:460 ../src/option.c:856
-#: ../src/option.c:1003
+#: src/option.c:333 src/option.c:376 src/option.c:647 src/option.c:743
 msgid ""
 "Enable ellipsizing in the dialog text. This fixes the high window size with "
 "long texts"
@@ -371,88 +193,93 @@ msgstr ""
 "Uključuje skraćivanje u tekstu prozorčeta. Ovo popravlja visinu prozora kod "
 "dugih tekstova"
 
-#: ../src/option.c:416
+#: src/option.c:342
 msgid "Display info dialog"
 msgstr "Prikaži info dijalog"
 
-#: ../src/option.c:474
+#: src/option.c:386
 msgid "Display file selection dialog"
 msgstr "Prikaži dijalog izbora datoteka"
 
-#: ../src/option.c:483
+#: src/option.c:393
 msgid "Set the filename"
 msgstr "Postavi ime datoteke"
 
-#: ../src/option.c:484 ../src/option.c:880
+#: src/option.c:394 src/option.c:672
 msgid "FILENAME"
 msgstr "IME DATOTEKE"
 
-#: ../src/option.c:492
+#: src/option.c:400
 msgid "Allow multiple files to be selected"
 msgstr "Dozvoli da mnogostruke datoteke mogu biti izabrane"
 
-#: ../src/option.c:501
+#: src/option.c:407
 msgid "Activate directory-only selection"
 msgstr "Pokreni izbor samo direktorijuma"
 
-#: ../src/option.c:510
+#: src/option.c:414
 msgid "Activate save mode"
 msgstr "Pokreni režim za snimanje"
 
-#: ../src/option.c:519 ../src/option.c:607 ../src/option.c:1204
+#: src/option.c:421 src/option.c:490 src/option.c:897
 msgid "Set output separator character"
 msgstr "Postavi znak za razdvajanje na izlazu"
 
-#: ../src/option.c:520 ../src/option.c:608 ../src/option.c:1205
+#: src/option.c:422 src/option.c:491 src/option.c:898
 msgid "SEPARATOR"
 msgstr "SEPARATOR"
 
-#: ../src/option.c:528
+#: src/option.c:428
 msgid "Confirm file selection if filename already exists"
 msgstr "Potvrdi izbor datoteke ako ista već postoji"
 
-#: ../src/option.c:537
-msgid "Sets a filename filter"
+#: src/option.c:436
+#, fuzzy
+msgid "Set a filename filter"
 msgstr "Postavlja filter naziva datoteka"
 
-#. Help for file-filter argument (nami and patterns for file selection)
-#: ../src/option.c:539
+#. Help for file-filter argument (name and patterns for file
+#. selection)
+#: src/option.c:439
 msgid "NAME | PATTERN1 PATTERN2 ..."
 msgstr "NAZIV | ŠABLON1 ŠABLON2 ..."
 
-#: ../src/option.c:553
+#: src/option.c:448
 msgid "Display list dialog"
 msgstr "Prikaži list dijalog"
 
-#: ../src/option.c:571
+#: src/option.c:462
 msgid "Set the column header"
 msgstr "Postavi vrh kolone"
 
-#: ../src/option.c:572
+#: src/option.c:463
 msgid "COLUMN"
 msgstr "KOLONA"
 
-#: ../src/option.c:580
-msgid "Use check boxes for first column"
+#: src/option.c:469
+#, fuzzy
+msgid "Use check boxes for the first column"
 msgstr "Koristi kutije provjere za prvu kolonu"
 
-#: ../src/option.c:589
-msgid "Use radio buttons for first column"
+#: src/option.c:476
+#, fuzzy
+msgid "Use radio buttons for the first column"
 msgstr "Koristi radio dugmad za prvu kolonu"
 
-#: ../src/option.c:598
-msgid "Use an image for first column"
+#: src/option.c:483
+#, fuzzy
+msgid "Use an image for the first column"
 msgstr "Koristi kao sliku za prvu kolonu"
 
-#: ../src/option.c:616
+#: src/option.c:497
 msgid "Allow multiple rows to be selected"
 msgstr "Dozvoli istovremeni izbor više vrsta"
 
-#: ../src/option.c:625 ../src/option.c:888
+#: src/option.c:504 src/option.c:678
 msgid "Allow changes to text"
 msgstr "Dozvoli promjene u tekstu"
 
-#: ../src/option.c:634
+#: src/option.c:511
 msgid ""
 "Print a specific column (Default is 1. 'ALL' can be used to print all "
 "columns)"
@@ -461,19 +288,20 @@ msgstr ""
 "kolona)"
 
 #. Column index number to print out on a list dialog
-#: ../src/option.c:636 ../src/option.c:645
+#: src/option.c:514 src/option.c:521
 msgid "NUMBER"
 msgstr "BROJ"
 
-#: ../src/option.c:644
+#: src/option.c:520
 msgid "Hide a specific column"
 msgstr "Sakrij određenu kolonu"
 
-#: ../src/option.c:653
-msgid "Hides the column headers"
+#: src/option.c:527
+#, fuzzy
+msgid "Hide the column headers"
 msgstr "Sakriva zaglavlje kolone"
 
-#: ../src/option.c:662
+#: src/option.c:534
 msgid ""
 "Change list default search function searching for text in the middle, not on "
 "the beginning"
@@ -481,368 +309,326 @@ msgstr ""
 "Promijeni listu podrazumijevanih funkcija za traženje teksta u sredini, a ne "
 "na početku"
 
-#: ../src/option.c:678
-msgid "Display notification"
-msgstr "Prikaži obavještenje"
-
-#: ../src/option.c:687
-msgid "Set the notification text"
-msgstr "Postavi tekst obavještenja"
-
-#: ../src/option.c:696
-msgid "Listen for commands on stdin"
-msgstr "Prati naredbe na standardnom ulazu"
-
-#: ../src/option.c:705
-msgid "Set the notification hints"
-msgstr "Postavlja savjete obavještenja"
-
-#: ../src/option.c:722
+#: src/option.c:546
 msgid "Display progress indication dialog"
 msgstr "Prikaži dijalog koji pokazuje napredak"
 
-#: ../src/option.c:740
+#: src/option.c:560
 msgid "Set initial percentage"
 msgstr "Postavi početni postotak"
 
-#: ../src/option.c:741
+#: src/option.c:561
 msgid "PERCENTAGE"
 msgstr "POSTOTAK"
 
-#: ../src/option.c:749
+#: src/option.c:567
 msgid "Pulsate progress bar"
 msgstr "Pulsiraj traku napretka"
 
-#: ../src/option.c:759
+#: src/option.c:575
 #, no-c-format
 msgid "Dismiss the dialog when 100% has been reached"
 msgstr "Otpusti dijalog kada 100% bude dostignuto"
 
-#: ../src/option.c:769
-#, no-c-format
+#: src/option.c:582
 msgid "Kill parent process if Cancel button is pressed"
 msgstr "Ubija nadproces kada se pritisne dugme „Otkaži“"
 
-#: ../src/option.c:779
-#, no-c-format
+#: src/option.c:589
 msgid "Hide Cancel button"
 msgstr "Sakrij dugme „Otkaži“"
 
-#: ../src/option.c:788
+#: src/option.c:597
+#, no-c-format
 msgid "Estimate when progress will reach 100%"
 msgstr "Procijeni kada će napredak dostići 100%"
 
-#: ../src/option.c:803
+#: src/option.c:606
 msgid "Display question dialog"
 msgstr "Prikaži dijalog pitanja"
 
-#: ../src/option.c:847
-msgid "Give cancel button focus by default"
+#: src/option.c:640
+#, fuzzy
+msgid "Give Cancel button focus by default"
 msgstr "Daje dugmetu otkazivanja prvi plan po osnovi"
 
-#: ../src/option.c:870
+#: src/option.c:654
+#, fuzzy
+msgid "Suppress OK and Cancel buttons"
+msgstr "Sakrij dugme „Otkaži“"
+
+#: src/option.c:664
 msgid "Display text information dialog"
 msgstr "Prikaži dijalog tekst informacija"
 
-#: ../src/option.c:879
+#: src/option.c:671
 msgid "Open file"
 msgstr "Otvori datoteku"
 
-#: ../src/option.c:897
+#: src/option.c:685
 msgid "Set the text font"
 msgstr "Odredi tekst za unos"
 
-#: ../src/option.c:906
+#: src/option.c:692
 msgid "Enable an I read and agree checkbox"
 msgstr "Omogući kućicu za čitanje i slaganje"
 
-#: ../src/option.c:916
-msgid "Enable html support"
-msgstr "Omogući HTML podršku"
-
-#: ../src/option.c:925
-msgid ""
-"Do not enable user interaction with the WebView. Only works if you use --"
-"html option"
-msgstr ""
-"Ne uključuj korisničku interakciju s WebView. Radi samo uz --html opciju"
-
-#: ../src/option.c:934
-msgid "Sets an url instead of a file. Only works if you use --html option"
-msgstr "Postavlja url umjesto datoteke. Radi samo uz --html opciju"
-
-#: ../src/option.c:935
-msgid "URL"
-msgstr "URL"
-
-#: ../src/option.c:944
+#: src/option.c:699
 msgid "Auto scroll the text to the end. Only when text is captured from stdin"
 msgstr ""
 "Samostalno primiče tekst na kraj. Samo kada je tekst snimljen sa standardnog "
 "ulaza"
 
-#: ../src/option.c:959
+#: src/option.c:709
 msgid "Display warning dialog"
 msgstr "Prikaži dijalog upozorenja"
 
-#: ../src/option.c:1017
+#: src/option.c:752
 msgid "Display scale dialog"
 msgstr "Prikaži prozorče sa skalom"
 
-#: ../src/option.c:1035
+#: src/option.c:766
 msgid "Set initial value"
 msgstr "Odredi početnu vrijednost"
 
-#: ../src/option.c:1036 ../src/option.c:1045 ../src/option.c:1054
-#: ../src/option.c:1063 ../src/option.c:1262
+#: src/option.c:767 src/option.c:774 src/option.c:781 src/option.c:788
+#: src/option.c:939
 msgid "VALUE"
 msgstr "VREDNOST"
 
-#: ../src/option.c:1044
+#: src/option.c:773
 msgid "Set minimum value"
 msgstr "Postavi najmanju moguću vrijednost"
 
-#: ../src/option.c:1053
+#: src/option.c:780
 msgid "Set maximum value"
 msgstr "Postavi najveću moguću vrijednost"
 
-#: ../src/option.c:1062
+#: src/option.c:787
 msgid "Set step size"
 msgstr "Postavi vrijednost koraka"
 
-#: ../src/option.c:1071
+#: src/option.c:794
 msgid "Print partial values"
 msgstr "Štampaj delimične vrijednosti"
 
-#: ../src/option.c:1080
+#: src/option.c:801
 msgid "Hide value"
 msgstr "Sakrij vrijednost"
 
-#: ../src/option.c:1095
+#: src/option.c:810
 msgid "Display forms dialog"
 msgstr "Prikaži dijalog obrazaca"
 
-#: ../src/option.c:1104
+#: src/option.c:817
 msgid "Add a new Entry in forms dialog"
 msgstr "Dodaj novu stavku u dijalog formulara"
 
-#: ../src/option.c:1105 ../src/option.c:1114
+#: src/option.c:818 src/option.c:825
 msgid "Field name"
 msgstr "Naziv polja"
 
-#: ../src/option.c:1113
+#: src/option.c:824
 msgid "Add a new Password Entry in forms dialog"
 msgstr "Dodaj novu stavku lozinke u dijaloški prozor formulara"
 
-#: ../src/option.c:1122
+#: src/option.c:831
 msgid "Add a new Calendar in forms dialog"
 msgstr "Dodaj novi Kalendar u dijaloški prozor formulara"
 
-#: ../src/option.c:1123
+#: src/option.c:832
 msgid "Calendar field name"
 msgstr "Ime polja kalendara"
 
-#: ../src/option.c:1131
+#: src/option.c:838
 msgid "Add a new List in forms dialog"
 msgstr "Dodaj novu listu u dijaloški prozor formi"
 
-#: ../src/option.c:1132
+#: src/option.c:839
 msgid "List field and header name"
 msgstr "Polje liste i ime zaglavlja"
 
-#: ../src/option.c:1140
+#: src/option.c:845
 msgid "List of values for List"
 msgstr "Vrijednosti liste"
 
-#: ../src/option.c:1141 ../src/option.c:1150 ../src/option.c:1168
+#: src/option.c:846 src/option.c:853 src/option.c:867
 msgid "List of values separated by |"
 msgstr "Lista vrijednosti razdvojenih s |"
 
-#: ../src/option.c:1149
+#: src/option.c:852
 msgid "List of values for columns"
 msgstr "Lista vrijednosti za kolone"
 
-#: ../src/option.c:1158
+#: src/option.c:859
 msgid "Add a new combo box in forms dialog"
 msgstr "Daj novu padajuću listu u dijalogu formulara"
 
-#: ../src/option.c:1159
+#: src/option.c:860
 msgid "Combo box field name"
 msgstr "Ime polja padajuće liste"
 
-#: ../src/option.c:1167
+#: src/option.c:866
 msgid "List of values for combo box"
 msgstr "Lista vrijednosti padajuće liste"
 
-#: ../src/option.c:1186
+#: src/option.c:883
 msgid "Show the columns header"
 msgstr "Prikaži zaglavlje kolona"
 
-#: ../src/option.c:1228
+#: src/option.c:914
 msgid "Display password dialog"
 msgstr "Prikaži prozorčić za lozinku"
 
-#: ../src/option.c:1237
+#: src/option.c:921
 msgid "Display the username option"
 msgstr "Prikaži prozorčić za korisničko ime"
 
-#: ../src/option.c:1252
+#: src/option.c:931
 msgid "Display color selection dialog"
 msgstr "Prikaži prozorčić za izbor boje"
 
-#: ../src/option.c:1261
+#: src/option.c:938
 msgid "Set the color"
 msgstr "Postavi boju"
 
-#: ../src/option.c:1270
+#: src/option.c:945
 msgid "Show the palette"
 msgstr "Prikaži paletu"
 
-#: ../src/option.c:1285
-msgid "About zenity"
-msgstr "O zenity-u"
-
-#: ../src/option.c:1294
+#: src/option.c:954
 msgid "Print version"
 msgstr "Ispiši verziju"
 
-#: ../src/option.c:2228
+#: src/option.c:1779
 msgid "General options"
 msgstr "Generalne opcije"
 
-#: ../src/option.c:2229
+#: src/option.c:1780
 msgid "Show general options"
 msgstr "Prikaži opšte postavke"
 
-#: ../src/option.c:2239
+#: src/option.c:1792
 msgid "Calendar options"
 msgstr "Opcije kalendara"
 
-#: ../src/option.c:2240
+#: src/option.c:1793
 msgid "Show calendar options"
 msgstr "Prikaži postavke kalendara"
 
-#: ../src/option.c:2250
+#: src/option.c:1805
 msgid "Text entry options"
 msgstr "Opcije unosa teksta"
 
-#: ../src/option.c:2251
+#: src/option.c:1806
 msgid "Show text entry options"
 msgstr "Prikaži postavke tekstualnog unosa"
 
-#: ../src/option.c:2261
+#: src/option.c:1818
 msgid "Error options"
 msgstr "Opcije grešaka"
 
-#: ../src/option.c:2262
+#: src/option.c:1818
 msgid "Show error options"
 msgstr "Prikaži postavke greške"
 
-#: ../src/option.c:2272
+#: src/option.c:1828
 msgid "Info options"
 msgstr "Info opcije"
 
-#: ../src/option.c:2273
+#: src/option.c:1828
 msgid "Show info options"
 msgstr "Prikaži postavke informacija"
 
-#: ../src/option.c:2283
+#: src/option.c:1838
 msgid "File selection options"
 msgstr "Opcije izobara datoteka"
 
-#: ../src/option.c:2284
+#: src/option.c:1839
 msgid "Show file selection options"
 msgstr "Prikaži postavke izbornike datoteke"
 
-#: ../src/option.c:2294
+#: src/option.c:1851
 msgid "List options"
 msgstr "List opcije"
 
-#: ../src/option.c:2295
+#: src/option.c:1851
 msgid "Show list options"
 msgstr "Prikaži postavke spiska"
 
-#: ../src/option.c:2306
-msgid "Notification icon options"
-msgstr "Postavke obavještajne ikone"
-
-#: ../src/option.c:2307
-msgid "Show notification icon options"
-msgstr "Prikaži postavke obavještajne ikone"
-
-#: ../src/option.c:2318
+#: src/option.c:1862
 msgid "Progress options"
 msgstr "Opcije napretka"
 
-#: ../src/option.c:2319
+#: src/option.c:1863
 msgid "Show progress options"
 msgstr "Prikaži postavke indikatora napretka"
 
-#: ../src/option.c:2329
+#: src/option.c:1875
 msgid "Question options"
 msgstr "Opcije pitanja"
 
-#: ../src/option.c:2330
+#: src/option.c:1876
 msgid "Show question options"
 msgstr "Prikaži postavke upita"
 
-#: ../src/option.c:2340
+#: src/option.c:1888
 msgid "Warning options"
 msgstr "Opcije upozorenja"
 
-#: ../src/option.c:2341
+#: src/option.c:1889
 msgid "Show warning options"
 msgstr "Prikaži postavke upozorenja"
 
-#: ../src/option.c:2351
+#: src/option.c:1901
 msgid "Scale options"
 msgstr "Postavke skale"
 
-#: ../src/option.c:2352
+#: src/option.c:1901
 msgid "Show scale options"
 msgstr "Prikaži postavke skale"
 
-#: ../src/option.c:2362
+#: src/option.c:1911
 msgid "Text information options"
 msgstr "Postavke tekstualnog obavještenja"
 
-#: ../src/option.c:2363
+#: src/option.c:1912
 msgid "Show text information options"
 msgstr "Prikaži postavke tekstualnog obavještenja"
 
-#: ../src/option.c:2373
+#: src/option.c:1924
 msgid "Color selection options"
 msgstr "Opcije za izbor boje"
 
-#: ../src/option.c:2374
+#: src/option.c:1925
 msgid "Show color selection options"
 msgstr "Prikazuje podešavanja za izbor boje"
 
-#: ../src/option.c:2384
+#: src/option.c:1937
 msgid "Password dialog options"
 msgstr "Opcije prozorčić za lozinku"
 
-#: ../src/option.c:2385
+#: src/option.c:1938
 msgid "Show password dialog options"
 msgstr "Prikazuje podešavanja prozorčić za izbor lozinke"
 
-#: ../src/option.c:2395
+#: src/option.c:1950
 msgid "Forms dialog options"
 msgstr "Opcije dijaloškog prozora formulara"
 
-#: ../src/option.c:2396
+#: src/option.c:1951
 msgid "Show forms dialog options"
 msgstr "Prikazuje podešavanja dijaloškog prozora formulara"
 
-#: ../src/option.c:2406
+#: src/option.c:1963
 msgid "Miscellaneous options"
 msgstr "Razne opcije"
 
-#: ../src/option.c:2407
+#: src/option.c:1964
 msgid "Show miscellaneous options"
 msgstr "Prikaži ostale postavke"
 
-#: ../src/option.c:2432
+#: src/option.c:1990
 #, c-format
 msgid ""
 "This option is not available. Please see --help for all possible usages.\n"
@@ -850,12 +636,141 @@ msgstr ""
 "Ova mogućnost nije dostupna. Molim proslijedite --help za potpuni pregled "
 "upotrebe.\n"
 
-#: ../src/option.c:2436
+#: src/option.c:1995
 #, c-format
 msgid "--%s is not supported for this dialog\n"
 msgstr "Opcija --%s nije podržana za ovo prozorče\n"
 
-#: ../src/option.c:2440
+#: src/option.c:1999
 #, c-format
 msgid "Two or more dialog options specified\n"
 msgstr "Dvije ili više dijalog opcija je izabrano\n"
+
+#. Checks if username has been passed as a parameter
+#: src/password.c:70
+msgid "Type your password"
+msgstr "Unesite lozinku"
+
+#: src/password.c:73
+msgid "Type your username and password"
+msgstr "Upišite vaše korisničko ime i lozinku"
+
+#: src/password.c:100
+msgid "Username:"
+msgstr "Korisničko ime:"
+
+#: src/password.c:110
+msgid "Password:"
+msgstr "Lozinka:"
+
+#: src/progress.c:102
+#, c-format
+msgid "Time remaining: %lu:%02lu:%02lu"
+msgstr ""
+
+#: src/scale.c:62
+#, c-format
+msgid "Maximum value must be greater than minimum value.\n"
+msgstr "Najveća vrijednost mora biti veća od najmanje vrijednosti.\n"
+
+#: src/scale.c:69
+#, c-format
+msgid "Value out of range.\n"
+msgstr "Vrijednost izlazi iz opsega.\n"
+
+#: src/tree.c:389
+#, c-format
+msgid "No column titles specified for List dialog.\n"
+msgstr "Nema izabranog imena kolone za List dijalog.\n"
+
+#: src/tree.c:395
+#, c-format
+msgid "You should use only one List dialog type.\n"
+msgstr "Trebalo bi da koristite samo jednu vrstu prozorčića sa spiskom.\n"
+
+#: src/xenity.ui:14 src/xenity.ui:77
+msgid "Adjust the scale value"
+msgstr "Odabir vrijednosti na skali"
+
+#: src/xenity.ui:30 src/xenity.ui:136 src/xenity.ui:248 src/xenity.ui:379
+#: src/xenity.ui:580 src/xenity.ui:787 src/xenity.ui:974
+msgid "Cancel"
+msgstr ""
+
+#: src/xenity.ui:44 src/xenity.ui:149 src/xenity.ui:262 src/xenity.ui:393
+#: src/xenity.ui:483 src/xenity.ui:593 src/xenity.ui:700 src/xenity.ui:801
+#: src/xenity.ui:988 src/xenity.ui:1085
+msgid "OK"
+msgstr ""
+
+#: src/xenity.ui:118
+msgid "Text View"
+msgstr "Teks Pogled"
+
+#: src/xenity.ui:232
+msgid "Calendar selection"
+msgstr "Kalendar izbor"
+
+#: src/xenity.ui:299
+msgid "Select a date from below."
+msgstr "Izaberite datum ispod."
+
+#: src/xenity.ui:320
+msgid "C_alendar:"
+msgstr "K_alendar:"
+
+#: src/xenity.ui:362
+msgid "Add a new entry"
+msgstr "Dodaj novi unos"
+
+#: src/xenity.ui:429
+msgid "_Enter new text:"
+msgstr "_Unesite novi tekst:"
+
+#: src/xenity.ui:466
+msgid "Error"
+msgstr "Greška"
+
+#: src/xenity.ui:532
+msgid "An error has occurred."
+msgstr "Pojavila se greška."
+
+#: src/xenity.ui:660
+msgid "Forms dialog"
+msgstr "Dijalog formulara"
+
+#: src/xenity.ui:683
+msgid "Information"
+msgstr "Informacija"
+
+#: src/xenity.ui:744
+msgid "All updates are complete."
+msgstr "Sve nadogradnje su završene."
+
+#: src/xenity.ui:771
+msgid "Progress"
+msgstr "Napredak"
+
+#: src/xenity.ui:834
+msgid "Running..."
+msgstr "Pokrećem..."
+
+#: src/xenity.ui:885
+msgid "Question"
+msgstr "Pitanje"
+
+#: src/xenity.ui:933 src/xenity.ui:1131
+msgid "Are you sure you want to proceed?"
+msgstr "Da li ste sigurni da želite nastaviti?"
+
+#: src/xenity.ui:957
+msgid "Select items from the list"
+msgstr "Izaberite detalje sa liste"
+
+#: src/xenity.ui:1019
+msgid "Select items from the list below."
+msgstr "Odaberite detalj sa liste ispod."
+
+#: src/xenity.ui:1068
+msgid "Warning"
+msgstr "Upozorenje"
