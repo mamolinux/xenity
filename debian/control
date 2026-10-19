@@ -21,21 +21,13 @@ Depends: ${misc:Depends},
          ${shlibs:Depends},
          xenity-common (>= ${source:Version})
 Description: Display graphical dialog boxes from shell scripts
- Xenity allows you to display GTK+ dialogs from shell scripts; it is a
- rewrite of the `gdialog' command from GNOME 1.
- .
- Xenity includes a gdialog wrapper script so that it can be used with
- legacy scripts.
+ Xenity allows you to display GTK+ dialogs from shell scripts.
 
 Package: xenity-common
 Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: Display graphical dialog boxes from shell scripts (common files)
- Xenity allows you to display GTK+ dialogs from shell scripts; it is a
- rewrite of the `gdialog' command from GNOME 1.
- .
- Xenity includes a gdialog wrapper script so that it can be used with
- legacy scripts.
+ Xenity allows you to display GTK+ dialogs from shell scripts.
  .
  This package contains architecture independent files.

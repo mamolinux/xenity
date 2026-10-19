@@ -82,11 +82,6 @@ endif
 # link Xlib if we have it. This will likely be removed after gtk4 migration.
 x11 = dependency('x11', required: false)
 
-perl = find_program('perl', required: false)
-if perl.found()
-  xenity_conf.set('PERL', perl.full_path())
-endif
-
 configure_file(
   output: 'config.h',
   configuration: xenity_conf
@@ -102,7 +97,6 @@ summary({'prefix': xenity_prefix,
 
 summary({'libnotify': get_option('libnotify'),
          'webkitgtk': get_option('webkitgtk'),
-         'gdialog script': perl.found(),
         }, section: 'Configuration')
 
 subdir('src')

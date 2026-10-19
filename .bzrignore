@@ -57,7 +57,6 @@ src/xenity.gladep
 src/xenity
 src/Makefile.in
 src/Makefile
-src/gdialog
 help/xenity.pot
 src/.deps
 help/*/.xml2po.mo

@@ -38,14 +38,4 @@ xenity = executable(
   install: true
 )
 
-if perl.found()
-  configure_file(
-    input: 'gdialog.in',
-    output: 'gdialog',
-    configuration: xenity_conf,
-    install_dir: xenity_bindir,
-    install: true
-  )
-endif
-
 install_data('xenity.ui')
