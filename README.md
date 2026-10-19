@@ -30,10 +30,3 @@ This software is licensed under the LGPL.
 
 - gtk+-3.16
 
-## Optional Dependencies
-
-- libnotify (for desktop notification support)
-
-Please see the meson.build file for minimal versions required
-for optional dependencies, and meson_options.txt for the build
-options to enable these features if desired.

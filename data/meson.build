@@ -7,6 +7,5 @@ install_data(
     'xenity-progress.png',
     'xenity-text.png',
     'xenity-scale.png',
-    'xenity-entry.png',
-    'xenity-notification.png']
+    'xenity-entry.png']
   )

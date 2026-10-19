@@ -133,13 +133,6 @@ typedef struct {
 	const gchar **data;
 } XenityTreeData;
 
-#ifdef HAVE_LIBNOTIFY
-typedef struct {
-	gchar *notification_text;
-	gboolean listen;
-	gchar **notification_hints;
-} XenityNotificationData;
-#endif
 
 typedef struct {
 	gchar *color;
@@ -187,13 +180,9 @@ void xenity_entry (XenityData *data, XenityEntryData *entry_data);
 void xenity_progress (XenityData *data, XenityProgressData *progress_data);
 void xenity_text (XenityData *data, XenityTextData *text_data);
 void xenity_tree (XenityData *data, XenityTreeData *tree_data);
-#ifdef HAVE_LIBNOTIFY
-void xenity_notification (
-	XenityData *data, XenityNotificationData *notification_data);
-#endif
 
 void xenity_colorselection (
-	XenityData *data, XenityColorData *notification_data);
+	XenityData *data, XenityColorData *color_data);
 void xenity_scale (XenityData *data, XenityScaleData *scale_data);
 
 void xenity_password_dialog (

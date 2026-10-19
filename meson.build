@@ -54,21 +54,6 @@ gtk_dep = dependency('gtk+-3.0', version: '>= 3.16.0')
 # it's really just being documented here for ease of reference.
 glib_dep = dependency('glib-2.0', version: '>= 2.43.4')
 
-# Optional dependencies
-
-opt_missing_str = '''
-Requested optional @0@ support but library not found.
-Please ensure you have any required development libraries installed.'''
-
-libnotify = dependency('libnotify', version: '>= 0.6.1', required: false)
-if get_option('libnotify')
-  if libnotify.found()
-    xenity_conf.set('HAVE_LIBNOTIFY', true)
-  else
-    error(opt_missing_str.format('libnotify'))
-  endif
-endif
-
 # link Xlib if we have it. This will likely be removed after gtk4 migration.
 x11 = dependency('x11', required: false)
 
@@ -84,9 +69,6 @@ summary({'prefix': xenity_prefix,
          'datadir': xenity_datadir,
 	 'localedir': xenity_localedir,
         }, section: 'Directories')
-
-summary({'libnotify': get_option('libnotify'),
-        }, section: 'Configuration')
 
 subdir('src')
 subdir('data')

@@ -86,12 +86,6 @@ static gboolean xenity_list_hide_header;
 static gboolean xenity_list_imagelist;
 static gboolean xenity_list_mid_search;
 
-#ifdef HAVE_LIBNOTIFY
-/* Notification Dialog Options */
-static gboolean xenity_notification_active;
-static gboolean xenity_notification_listen;
-static gchar **xenity_notification_hints;
-#endif
 
 /* Progress Dialog Options */
 static gboolean xenity_progress_active;
@@ -542,38 +536,6 @@ static GOptionEntry list_options[] = {{"list",
 		NULL},
 	{NULL}};
 
-#ifdef HAVE_LIBNOTIFY
-static GOptionEntry notification_options[] = {{"notification",
-												  '\0',
-												  G_OPTION_FLAG_IN_MAIN,
-												  G_OPTION_ARG_NONE,
-												  &xenity_notification_active,
-												  N_ ("Display notification"),
-												  NULL},
-	{"text",
-		'\0',
-		G_OPTION_FLAG_NOALIAS,
-		G_OPTION_ARG_STRING,
-		&xenity_general_dialog_text,
-		N_ ("Set the notification text"),
-		N_ ("TEXT")},
-	{"listen",
-		'\0',
-		0,
-		G_OPTION_ARG_NONE,
-		&xenity_notification_listen,
-		N_ ("Listen for commands on stdin"),
-		NULL},
-	{"hint",
-		'\0',
-		G_OPTION_FLAG_NOALIAS,
-		G_OPTION_ARG_STRING_ARRAY,
-		&xenity_notification_hints,
-		N_ ("Set the notification hints"),
-		N_ ("TEXT")},
-	{NULL}};
-
-#endif
 
 static GOptionEntry progress_options[] = {
 	{"progress",
@@ -1012,9 +974,6 @@ xenity_option_init (void) {
 	results->progress_data = g_new0 (XenityProgressData, 1);
 	results->text_data = g_new0 (XenityTextData, 1);
 	results->tree_data = g_new0 (XenityTreeData, 1);
-#ifdef HAVE_LIBNOTIFY
-	results->notification_data = g_new0 (XenityNotificationData, 1);
-#endif
 	results->color_data = g_new0 (XenityColorData, 1);
 	results->password_data = g_new0 (XenityPasswordData, 1);
 	results->forms_data = g_new0 (XenityFormsData, 1);
@@ -1064,10 +1023,6 @@ xenity_option_free (void) {
 	if (xenity_list_hide_column)
 		g_free (xenity_list_hide_column);
 
-#ifdef HAVE_LIBNOTIFY
-	if (xenity_notification_hints)
-		g_strfreev (xenity_notification_hints);
-#endif
 
 	if (xenity_text_font)
 		g_free (xenity_text_font);
@@ -1225,16 +1180,6 @@ xenity_list_pre_callback (GOptionContext *context, GOptionGroup *group,
 	return TRUE;
 }
 
-#ifdef HAVE_LIBNOTIFY
-static gboolean
-xenity_notification_pre_callback (GOptionContext *context, GOptionGroup *group,
-	gpointer data, GError **error) {
-	xenity_notification_active = FALSE;
-	xenity_notification_listen = FALSE;
-
-	return TRUE;
-}
-#endif
 
 static gboolean
 xenity_progress_pre_callback (GOptionContext *context, GOptionGroup *group,
@@ -1567,29 +1512,6 @@ xenity_list_post_callback (GOptionContext *context, GOptionGroup *group,
 	return TRUE;
 }
 
-#ifdef HAVE_LIBNOTIFY
-static gboolean
-xenity_notification_post_callback (GOptionContext *context, GOptionGroup *group,
-	gpointer data, GError **error) {
-	xenity_option_set_dialog_mode (
-		xenity_notification_active, MODE_NOTIFICATION);
-
-	if (results->mode == MODE_NOTIFICATION) {
-		results->notification_data->notification_text =
-			xenity_general_dialog_text;
-		results->notification_data->listen = xenity_notification_listen;
-		results->notification_data->notification_hints =
-			xenity_notification_hints;
-	} else {
-		if (xenity_notification_listen)
-			xenity_option_error (xenity_option_get_name (notification_options,
-									 &xenity_notification_listen),
-				ERROR_SUPPORT);
-	}
-
-	return TRUE;
-}
-#endif
 
 static gboolean
 xenity_progress_post_callback (GOptionContext *context, GOptionGroup *group,
@@ -1934,21 +1856,6 @@ xenity_create_context (void) {
 	g_option_group_set_translation_domain (a_group, GETTEXT_PACKAGE);
 	g_option_context_add_group (tmp_ctx, a_group);
 
-#ifdef HAVE_LIBNOTIFY
-	/* Adds notification option entries */
-	a_group = g_option_group_new ("notification",
-		N_ ("Notification icon options"),
-		N_ ("Show notification icon options"),
-		NULL,
-		NULL);
-	g_option_group_add_entries (a_group, notification_options);
-	g_option_group_set_parse_hooks (a_group,
-		xenity_notification_pre_callback,
-		xenity_notification_post_callback);
-	g_option_group_set_error_hook (a_group, xenity_option_error_callback);
-	g_option_group_set_translation_domain (a_group, GETTEXT_PACKAGE);
-	g_option_context_add_group (tmp_ctx, a_group);
-#endif
 
 	/* Adds progress option entries */
 	a_group = g_option_group_new ("progress",

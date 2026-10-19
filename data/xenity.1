@@ -40,9 +40,6 @@ Display info dialog
 .B \-\-list
 Display list dialog
 .TP
-.B \-\-notification
-Display notification
-.TP
 .B \-\-progress
 Display progress indication dialog
 .TP
@@ -203,16 +200,6 @@ Hide a specific column
 .TP
 .B \-\-hide\-header
 Hides the column headers
-
-.PP
-Notification options
-
-.TP
-.B \-\-text=STRING
-Set the notification text
-.TP
-.B \-\-listen
-Listen for commands on stdin. Commands include 'message', 'tooltip', 'icon', and 'visible' separated by a colon. For example, 'message: Hello world', 'visible: false', or 'icon: /path/to/icon'. The icon command also accepts the four stock icon: 'error', 'info', 'question', and 'warning'
 
 .PP
 Progress options
@@ -395,10 +382,6 @@ Show the search results in a list dialog with the title \fISearch Results\fP
 and the text \fIFinding all header files...\fP.
 .IP
 find . \-name '*.h' | xenity \-\-list \-\-title "Search Results" \-\-text "Finding all header files.." \-\-column "Files"
-.PP
-Show a notification in the message tray
-.IP
-xenity \-\-notification \-\-window-icon=update.png \-\-text "System update necessary!"
 .PP
 Display a weekly shopping list in a check list dialog with \fIApples\fP and \fIOranges\fP pre selected
 .IP

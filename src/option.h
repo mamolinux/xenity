@@ -42,9 +42,6 @@ typedef enum {
 	MODE_WARNING,
 	MODE_SCALE,
 	MODE_INFO,
-#ifdef HAVE_LIBNOTIFY
-	MODE_NOTIFICATION,
-#endif
 	MODE_COLOR,
 	MODE_PASSWORD,
 	MODE_FORMS,
@@ -71,9 +68,6 @@ typedef struct {
 	XenityProgressData *progress_data;
 	XenityTextData *text_data;
 	XenityTreeData *tree_data;
-#ifdef HAVE_LIBNOTIFY
-	XenityNotificationData *notification_data;
-#endif
 	XenityColorData *color_data;
 	XenityPasswordData *password_data;
 	XenityFormsData *forms_data;

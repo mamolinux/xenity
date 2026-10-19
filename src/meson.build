@@ -7,7 +7,6 @@ xenity_sources = [
   'forms.c',
   'main.c',
   'msg.c',
-  'notification.c',
   'option.c',
   'password.c',
   'progress.c',
@@ -19,7 +18,6 @@ xenity_sources = [
 
 xenity_deps = [
   gtk_dep,
-  libnotify,
   x11
 ]
 
