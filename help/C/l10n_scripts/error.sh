@@ -1,4 +1,4 @@
 #!/bin/bash
 
-                  zenity --error \
+                  xenity --error \
                   --text="Could not find /var/log/syslog." 

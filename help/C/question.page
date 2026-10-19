@@ -18,14 +18,14 @@
 <code>
 #!/bin/bash
 
-zenity --question \
+xenity --question \
 --text="Are you sure you wish to proceed?"
 </code>
 
 
       <figure>
         <title>Question Dialog Example</title>
-	<desc><app>Zenity</app> question dialog example</desc>
-        <media type="image" mime="image/png" src="figures/zenity-question-screenshot.png"/>
+	<desc><app>Xenity</app> question dialog example</desc>
+        <media type="image" mime="image/png" src="figures/xenity-question-screenshot.png"/>
       </figure>
 </page>

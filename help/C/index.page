@@ -23,7 +23,7 @@
 -->
    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude" />
 </info>
-<title>Zenity Manual</title>
+<title>Xenity Manual</title>
 <!--links type="topic" groups="dialogs" /-->
 <section id="dialogs" style="2column">
   <title>Dialogs</title>

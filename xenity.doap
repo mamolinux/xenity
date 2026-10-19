@@ -4,7 +4,7 @@
          xmlns:gnome="http://api.gnome.org/doap-extensions#"
          xmlns="http://usefulinc.com/ns/doap#">
 
-  <name xml:lang="en">zenity</name>
+  <name xml:lang="en">xenity</name>
   <shortdesc xml:lang="en">Display dialog boxes from the command line and shell scripts</shortdesc>
   <homepage rdf:resource="https://wiki.gnome.org/Projects/Zenity" />
   <download-page rdf:resource="http://download.gnome.org/sources/zenity/" />

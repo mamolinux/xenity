@@ -1,5 +1,5 @@
 # for i in `ls *.c`; do echo "  '${i}',"; done
-zenity_sources = [
+xenity_sources = [
   'about.c',
   'calendar.c',
   'color.c',
@@ -18,23 +18,23 @@ zenity_sources = [
   'util.c'
 ]
 
-zenity_deps = [
+xenity_deps = [
   gtk_dep,
   libnotify,
   webkitgtk,
   x11
 ]
 
-zenity_c_args = [
-  '-DG_LOG_DOMAIN="Zenity"'
+xenity_c_args = [
+  '-DG_LOG_DOMAIN="Xenity"'
 ]
 
-zenity = executable(
+xenity = executable(
   meson.project_name(),
-  zenity_sources,
-  include_directories: zenity_root_dir,
-  dependencies: zenity_deps,
-  c_args: zenity_c_args,
+  xenity_sources,
+  include_directories: xenity_root_dir,
+  dependencies: xenity_deps,
+  c_args: xenity_c_args,
   install: true
 )
 
@@ -42,10 +42,10 @@ if perl.found()
   configure_file(
     input: 'gdialog.in',
     output: 'gdialog',
-    configuration: zenity_conf,
-    install_dir: zenity_bindir,
+    configuration: xenity_conf,
+    install_dir: xenity_bindir,
     install: true
   )
 endif
 
-install_data('zenity.ui')
+install_data('xenity.ui')

@@ -23,7 +23,7 @@
 #ifndef OPTION_H
 #define OPTION_H
 
-#include "zenity.h"
+#include "xenity.h"
 #include <glib.h>
 #include <langinfo.h>
 #ifdef HAVE_LOCALE_H
@@ -51,39 +51,39 @@ typedef enum {
 	MODE_ABOUT,
 	MODE_VERSION,
 	MODE_LAST
-} ZenityDialogMode;
+} XenityDialogMode;
 
 typedef enum {
 	ERROR_SYNTAX,
 	ERROR_SUPPORT,
 	ERROR_DIALOG,
 	ERROR_LAST
-} ZenityError;
+} XenityError;
 
 typedef struct {
-	ZenityDialogMode mode;
-	ZenityData *data;
+	XenityDialogMode mode;
+	XenityData *data;
 
-	ZenityCalendarData *calendar_data;
-	ZenityMsgData *msg_data;
-	ZenityScaleData *scale_data;
-	ZenityFileData *file_data;
-	ZenityEntryData *entry_data;
-	ZenityProgressData *progress_data;
-	ZenityTextData *text_data;
-	ZenityTreeData *tree_data;
+	XenityCalendarData *calendar_data;
+	XenityMsgData *msg_data;
+	XenityScaleData *scale_data;
+	XenityFileData *file_data;
+	XenityEntryData *entry_data;
+	XenityProgressData *progress_data;
+	XenityTextData *text_data;
+	XenityTreeData *tree_data;
 #ifdef HAVE_LIBNOTIFY
-	ZenityNotificationData *notification_data;
+	XenityNotificationData *notification_data;
 #endif
-	ZenityColorData *color_data;
-	ZenityPasswordData *password_data;
-	ZenityFormsData *forms_data;
-} ZenityParsingOptions;
+	XenityColorData *color_data;
+	XenityPasswordData *password_data;
+	XenityFormsData *forms_data;
+} XenityParsingOptions;
 
-void zenity_option_error (gchar *string, ZenityError error);
+void xenity_option_error (gchar *string, XenityError error);
 
-ZenityParsingOptions *zenity_option_parse (gint argc, gchar **argv);
+XenityParsingOptions *xenity_option_parse (gint argc, gchar **argv);
 
-void zenity_option_free (void);
+void xenity_option_free (void);
 
 #endif /* OPTION_H */

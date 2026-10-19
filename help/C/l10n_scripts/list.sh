@@ -1,6 +1,6 @@
 #!/bin/sh
 
-zenity --list \
+xenity --list \
   --title="Choose the Bugs You Wish to View" \
   --column="Bug Number" --column="Severity" --column="Description" \
     992383 Normal "GtkTreeView crashes on multiple selections" \

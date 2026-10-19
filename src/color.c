@@ -24,12 +24,12 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <string.h>
 
-static ZenityData *zen_data;
+static XenityData *zen_data;
 
-static void zenity_colorselection_dialog_response (
+static void xenity_colorselection_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 
 static void
@@ -41,7 +41,7 @@ setup_custom_button (GtkDialog *dialog, int response, const char *label)
 }
 
 void
-zenity_colorselection (ZenityData *data, ZenityColorData *color_data) {
+xenity_colorselection (XenityData *data, XenityColorData *color_data) {
 	GtkWidget *dialog;
 	GdkRGBA color;
 
@@ -51,7 +51,7 @@ zenity_colorselection (ZenityData *data, ZenityColorData *color_data) {
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_colorselection_dialog_response),
+		G_CALLBACK (xenity_colorselection_dialog_response),
 		color_data);
 
 	if (color_data->color) {
@@ -84,11 +84,11 @@ zenity_colorselection (ZenityData *data, ZenityColorData *color_data) {
 
 	g_object_set (dialog, "show-editor", !color_data->show_palette, NULL);
 
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -96,26 +96,26 @@ zenity_colorselection (ZenityData *data, ZenityColorData *color_data) {
 }
 
 static void
-zenity_colorselection_dialog_response (
+xenity_colorselection_dialog_response (
 	GtkWidget *widget, int response, gpointer data) {
 	GdkRGBA color;
 
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			gtk_color_chooser_get_rgba (GTK_COLOR_CHOOSER (widget), &color);
 			g_print ("%s\n", gdk_rgba_to_string (&color));
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 

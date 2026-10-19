@@ -22,22 +22,22 @@ help_pages = [
 ]
 
 help_media = [
-  'figures/zenity-calendar-screenshot.png',
-  'figures/zenity-colorselection-screenshot.png',
-  'figures/zenity-entry-screenshot.png',
-  'figures/zenity-error-screenshot.png',
-  'figures/zenity-fileselection-screenshot.png',
-  'figures/zenity-forms-screenshot.png',
-  'figures/zenity-information-screenshot.png',
-  'figures/zenity-list-screenshot.png',
-  'figures/zenity-notification-listen-screenshot.png',
-  'figures/zenity-notification-screenshot.png',
-  'figures/zenity-password-screenshot.png',
-  'figures/zenity-progress-screenshot.png',
-  'figures/zenity-question-screenshot.png',
-  'figures/zenity-scale-screenshot.png',
-  'figures/zenity-text-screenshot.png',
-  'figures/zenity-warning-screenshot.png'
+  'figures/xenity-calendar-screenshot.png',
+  'figures/xenity-colorselection-screenshot.png',
+  'figures/xenity-entry-screenshot.png',
+  'figures/xenity-error-screenshot.png',
+  'figures/xenity-fileselection-screenshot.png',
+  'figures/xenity-forms-screenshot.png',
+  'figures/xenity-information-screenshot.png',
+  'figures/xenity-list-screenshot.png',
+  'figures/xenity-notification-listen-screenshot.png',
+  'figures/xenity-notification-screenshot.png',
+  'figures/xenity-password-screenshot.png',
+  'figures/xenity-progress-screenshot.png',
+  'figures/xenity-question-screenshot.png',
+  'figures/xenity-scale-screenshot.png',
+  'figures/xenity-text-screenshot.png',
+  'figures/xenity-warning-screenshot.png'
 ]
 
 gnome.yelp(

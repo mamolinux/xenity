@@ -26,16 +26,16 @@
 
 #include "config.h"
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <gdk/gdkkeysyms.h>
 #include <string.h>
 
 #define GTK_RESPONSE_CREDITS 0
-#define ZENITY_HELP_PATH ZENITY_DATADIR "/help/"
+#define XENITY_HELP_PATH XENITY_DATADIR "/help/"
 
 static GtkWidget *dialog;
 
-static void zenity_about_dialog_response (
+static void xenity_about_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 
 /* Sync with the people in the THANKS file */
@@ -69,13 +69,13 @@ static const char *license[] = {
 		"02110-1301, USA.")};
 
 void
-zenity_about (ZenityData *data) {
+xenity_about (XenityData *data) {
 	GdkPixbuf *logo;
 	char *license_trans;
 
 	translators = _ ("translator-credits");
 	logo =
-		gdk_pixbuf_new_from_file (ZENITY_IMAGE_FULLPATH ("zenity.png"), NULL);
+		gdk_pixbuf_new_from_file (XENITY_IMAGE_FULLPATH ("xenity.png"), NULL);
 
 	license_trans = g_strconcat (
 		_ (license[0]), "\n", _ (license[1]), "\n", _ (license[2]), "\n", NULL);
@@ -84,7 +84,7 @@ zenity_about (ZenityData *data) {
 
 	g_object_set (G_OBJECT (dialog),
 		"name",
-		"Zenity",
+		"Xenity",
 		"version",
 		VERSION,
 		"copyright",
@@ -109,30 +109,30 @@ zenity_about (ZenityData *data) {
 
 	g_free (license_trans);
 
-	zenity_util_set_window_icon (
-		dialog, NULL, ZENITY_IMAGE_FULLPATH ("zenity.png"));
+	xenity_util_set_window_icon (
+		dialog, NULL, XENITY_IMAGE_FULLPATH ("xenity.png"));
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_about_dialog_response),
+		G_CALLBACK (xenity_about_dialog_response),
 		data);
 
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 	gtk_main ();
 }
 
 static void
-zenity_about_dialog_response (GtkWidget *widget, int response, gpointer data) {
-	ZenityData *zen_data = data;
+xenity_about_dialog_response (GtkWidget *widget, int response, gpointer data) {
+	XenityData *zen_data = data;
 
 	switch (response) {
 		case GTK_RESPONSE_CLOSE:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_OK);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_OK);
 			break;
 
 		default:
 			/* Esc dialog */
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 

@@ -3,12 +3,12 @@
       id="intro">
 <info>
   <link type="guide" xref="index"/>
-  <desc><app>Zenity</app> enables you to create the various types of simple dialog.</desc>
+  <desc><app>Xenity</app> enables you to create the various types of simple dialog.</desc>
     <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude" />
 </info>
 <title>Introduction</title>
 <p>
-    <app>Zenity</app> enables you to create the following types of simple dialog:
+    <app>Xenity</app> enables you to create the following types of simple dialog:
 </p>
 
 <list>

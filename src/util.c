@@ -31,7 +31,7 @@
 
 #include "config.h"
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <errno.h>
 #include <locale.h>
 #include <stdarg.h>
@@ -43,22 +43,22 @@
 #include <gdk/gdkx.h>
 #endif
 
-#define ZENITY_OK_DEFAULT 0
-#define ZENITY_CANCEL_DEFAULT 1
-#define ZENITY_ESC_DEFAULT 1
-#define ZENITY_ERROR_DEFAULT -1
-#define ZENITY_EXTRA_DEFAULT 127
+#define XENITY_OK_DEFAULT 0
+#define XENITY_CANCEL_DEFAULT 1
+#define XENITY_ESC_DEFAULT 1
+#define XENITY_ERROR_DEFAULT -1
+#define XENITY_EXTRA_DEFAULT 127
 
 /* This exit code number is arbitrary, but since for the entire 3.x release
- * cycle, zenity would essentially exit(ZENITY_TIMEOUT), which happened to be
+ * cycle, xenity would essentially exit(XENITY_TIMEOUT), which happened to be
  * defined as 5 based on where it was placed in the enum sequence. So
  * hardcoding it as 5 now in case any pre-existing scripts relied upon that
  * being the exit status for timeouts.
  */
-#define ZENITY_TIMEOUT_DEFAULT 5
+#define XENITY_TIMEOUT_DEFAULT 5
 
 GtkBuilder *
-zenity_util_load_ui_file (const gchar *root_widget, ...) {
+xenity_util_load_ui_file (const gchar *root_widget, ...) {
 	va_list args;
 	gchar *arg = NULL;
 	GPtrArray *ptrarray;
@@ -88,21 +88,21 @@ zenity_util_load_ui_file (const gchar *root_widget, ...) {
 	g_ptr_array_add (ptrarray, NULL);
 	objects = (gchar **) g_ptr_array_free (ptrarray, FALSE);
 
-	if (g_file_test (ZENITY_UI_FILE_RELATIVEPATH, G_FILE_TEST_EXISTS)) {
+	if (g_file_test (XENITY_UI_FILE_RELATIVEPATH, G_FILE_TEST_EXISTS)) {
 		/* Try current dir, for debugging */
 		result = gtk_builder_add_objects_from_file (
-			builder, ZENITY_UI_FILE_RELATIVEPATH, objects, NULL);
+			builder, XENITY_UI_FILE_RELATIVEPATH, objects, NULL);
 	}
 
 	if (result == 0)
 		result = gtk_builder_add_objects_from_file (
-			builder, ZENITY_UI_FILE_FULLPATH, objects, &error);
+			builder, XENITY_UI_FILE_FULLPATH, objects, &error);
 
 	g_strfreev (objects);
 
 	if (result == 0) {
 		g_warning ("Could not load ui file %s: %s",
-			ZENITY_UI_FILE_FULLPATH,
+			XENITY_UI_FILE_FULLPATH,
 			error->message);
 		g_error_free (error);
 		g_object_unref (builder);
@@ -112,7 +112,7 @@ zenity_util_load_ui_file (const gchar *root_widget, ...) {
 	return builder;
 }
 gchar *
-zenity_util_strip_newline (gchar *string) {
+xenity_util_strip_newline (gchar *string) {
 	gsize len;
 
 	g_return_val_if_fail (string != NULL, NULL);
@@ -129,7 +129,7 @@ zenity_util_strip_newline (gchar *string) {
 }
 
 gboolean
-zenity_util_fill_file_buffer (GtkTextBuffer *buffer, const gchar *filename) {
+xenity_util_fill_file_buffer (GtkTextBuffer *buffer, const gchar *filename) {
 	GtkTextIter iter, end;
 	FILE *f;
 	gchar buf[2048];
@@ -186,7 +186,7 @@ zenity_util_fill_file_buffer (GtkTextBuffer *buffer, const gchar *filename) {
 }
 
 const gchar *
-zenity_util_icon_name_from_filename (const gchar *filename) {
+xenity_util_icon_name_from_filename (const gchar *filename) {
 	if (!filename || !filename[0])
 		return "dialog-warning"; /* default */
 
@@ -202,12 +202,12 @@ zenity_util_icon_name_from_filename (const gchar *filename) {
 }
 
 void
-zenity_util_set_window_icon_from_file (
+xenity_util_set_window_icon_from_file (
 	GtkWidget *widget, const gchar *filename) {
 	GdkPixbuf *pixbuf;
 	const gchar *icon_name;
 
-	icon_name = zenity_util_icon_name_from_filename (filename);
+	icon_name = xenity_util_icon_name_from_filename (filename);
 	if (icon_name) {
 		gtk_window_set_icon_name (GTK_WINDOW (widget), icon_name);
 	} else {
@@ -218,12 +218,12 @@ zenity_util_set_window_icon_from_file (
 }
 
 void
-zenity_util_set_window_icon (
+xenity_util_set_window_icon (
 	GtkWidget *widget, const gchar *filename, const gchar *default_file) {
 	GdkPixbuf *pixbuf;
 
 	if (filename != NULL) {
-		zenity_util_set_window_icon_from_file (widget, filename);
+		xenity_util_set_window_icon_from_file (widget, filename);
 	} else {
 		pixbuf = gdk_pixbuf_new_from_file (default_file, NULL);
 		if (pixbuf != NULL) {
@@ -234,79 +234,79 @@ zenity_util_set_window_icon (
 }
 
 void
-zenity_util_set_window_icon_from_icon_name (
+xenity_util_set_window_icon_from_icon_name (
 	GtkWidget *widget, const gchar *filename, const gchar *default_icon_name) {
 	if (filename != NULL)
-		zenity_util_set_window_icon_from_file (widget, filename);
+		xenity_util_set_window_icon_from_file (widget, filename);
 	else
 		gtk_window_set_icon_name (GTK_WINDOW (widget), default_icon_name);
 }
 
 void
-zenity_util_show_help (GError **error) {
+xenity_util_show_help (GError **error) {
 	gchar *tmp;
 	tmp = g_find_program_in_path ("yelp");
 
 	if (tmp) {
 		g_free (tmp);
-		g_spawn_command_line_async ("yelp help:zenity", error);
+		g_spawn_command_line_async ("yelp help:xenity", error);
 	}
 }
 
 gint
-zenity_util_return_exit_code (ZenityExitCode value) {
+xenity_util_return_exit_code (XenityExitCode value) {
 
 	const gchar *env_var = NULL;
 	gint retval;
 
 	switch (value) {
 
-		case ZENITY_OK:
-			env_var = g_getenv ("ZENITY_OK");
+		case XENITY_OK:
+			env_var = g_getenv ("XENITY_OK");
 			if (!env_var)
 				env_var = g_getenv ("DIALOG_OK");
 			if (!env_var)
-				retval = ZENITY_OK_DEFAULT;
+				retval = XENITY_OK_DEFAULT;
 			break;
 
-		case ZENITY_CANCEL:
-			env_var = g_getenv ("ZENITY_CANCEL");
+		case XENITY_CANCEL:
+			env_var = g_getenv ("XENITY_CANCEL");
 			if (!env_var)
 				env_var = g_getenv ("DIALOG_CANCEL");
 			if (!env_var)
-				retval = ZENITY_CANCEL_DEFAULT;
+				retval = XENITY_CANCEL_DEFAULT;
 			break;
 
-		case ZENITY_ESC:
-			env_var = g_getenv ("ZENITY_ESC");
+		case XENITY_ESC:
+			env_var = g_getenv ("XENITY_ESC");
 			if (!env_var)
 				env_var = g_getenv ("DIALOG_ESC");
 			if (!env_var)
-				retval = ZENITY_ESC_DEFAULT;
+				retval = XENITY_ESC_DEFAULT;
 			break;
 
-		case ZENITY_EXTRA:
-			env_var = g_getenv ("ZENITY_EXTRA");
+		case XENITY_EXTRA:
+			env_var = g_getenv ("XENITY_EXTRA");
 			if (!env_var)
 				env_var = g_getenv ("DIALOG_EXTRA");
 			if (!env_var)
-				retval = ZENITY_EXTRA_DEFAULT;
+				retval = XENITY_EXTRA_DEFAULT;
 			break;
 
-		case ZENITY_ERROR:
-			env_var = g_getenv ("ZENITY_ERROR");
+		case XENITY_ERROR:
+			env_var = g_getenv ("XENITY_ERROR");
 			if (!env_var)
 				env_var = g_getenv ("DIALOG_ERROR");
 			if (!env_var)
-				retval = ZENITY_ERROR_DEFAULT;
+				retval = XENITY_ERROR_DEFAULT;
 			break;
 
-		case ZENITY_TIMEOUT:
-			env_var = g_getenv ("ZENITY_TIMEOUT");
+		case XENITY_TIMEOUT:
+			env_var = g_getenv ("XENITY_TIMEOUT");
 			if (!env_var)
 				env_var = g_getenv ("DIALOG_TIMEOUT");
 			if (!env_var)
-				retval = ZENITY_TIMEOUT_DEFAULT;
+				retval = XENITY_TIMEOUT_DEFAULT;
 			break;
 
 		default:
@@ -319,8 +319,8 @@ zenity_util_return_exit_code (ZenityExitCode value) {
 }
 
 void
-zenity_util_exit_code_with_data (ZenityExitCode value, ZenityData *zen_data) {
-	zen_data->exit_code = zenity_util_return_exit_code (value);
+xenity_util_exit_code_with_data (XenityExitCode value, XenityData *zen_data) {
+	zen_data->exit_code = xenity_util_return_exit_code (value);
 }
 
 #ifdef GDK_WINDOWING_X11
@@ -388,7 +388,7 @@ transient_get_xterm_toplevel (void) {
 }
 
 static void
-zenity_util_make_transient (GdkWindow *window, Window parent) {
+xenity_util_make_transient (GdkWindow *window, Window parent) {
 	Window parent_window = parent;
 	if (parent_window == 0)
 		parent_window = transient_get_xterm_toplevel ();
@@ -402,25 +402,25 @@ zenity_util_make_transient (GdkWindow *window, Window parent) {
 #endif /* GDK_WINDOWING_X11 */
 
 void
-zenity_util_show_dialog (GtkWidget *dialog, guintptr parent) {
+xenity_util_show_dialog (GtkWidget *dialog, guintptr parent) {
 	gtk_widget_realize (dialog);
 #ifdef GDK_WINDOWING_X11
 	if (GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
 		g_assert (gtk_widget_get_window (dialog));
-		zenity_util_make_transient (gtk_widget_get_window (dialog), parent);
+		xenity_util_make_transient (gtk_widget_get_window (dialog), parent);
 	}
 #endif
 	gtk_widget_show (dialog);
 }
 
 gboolean
-zenity_util_timeout_handle (gpointer data) {
+xenity_util_timeout_handle (gpointer data) {
 	GtkDialog *dialog = GTK_DIALOG (data);
 	if (dialog != NULL)
-		gtk_dialog_response (dialog, ZENITY_TIMEOUT);
+		gtk_dialog_response (dialog, XENITY_TIMEOUT);
 	else {
 		gtk_main_quit ();
-		exit (ZENITY_TIMEOUT_DEFAULT);
+		exit (XENITY_TIMEOUT_DEFAULT);
 	}
 	return FALSE;
 }

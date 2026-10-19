@@ -1,4 +1,4 @@
-Zenity Manual V2.0
+Xenity Manual V2.0
 
 ------------------------
 SUMMARY OF CHANGES
@@ -25,56 +25,56 @@ To create the screenshots, perform the following steps:
    . ./<script-name>
 
 
-zenity-calendar-screenshot.png
+xenity-calendar-screenshot.png
 ==============================
 
 <script-name> = calendar.sh
 
 
-zenity-entry-screenshot.png
+xenity-entry-screenshot.png
 ===========================
 
 <script-name> = text_entry.sh
 
 
 
-zenity-error-screenshot.png
+xenity-error-screenshot.png
 ===========================
 
 <script-name> = error.sh
 
 
-zenity-fileselection-screenshot.png
+xenity-fileselection-screenshot.png
 ===================================
 
 <script-name> = file_sel.sh
 
 
-zenity-information-screenshot.png
+xenity-information-screenshot.png
 =================================
 
 <script-name> = info.sh
 
 
-zenity-list-screenshot.png
+xenity-list-screenshot.png
 ==========================
 
 <script-name> = list.sh
 
 
-zenity-progress-screenshot.png
+xenity-progress-screenshot.png
 ==============================
 
 <script-name> = progress.sh
 
 
-zenity-question-screenshot.png
+xenity-question-screenshot.png
 ==============================
 
 <script-name> = question.sh
 
 
-zenity-text-screenshot.png
+xenity-text-screenshot.png
 ==========================
 
 <script-name> = text_info.sh
@@ -82,7 +82,7 @@ Select cvs.txt from the File Selector dialog.
 Resize the window so that only the text appears -- no blank space.
 
 
-zenity-warning-screenshot.png
+xenity-warning-screenshot.png
 =============================
 
 <script-name> = warning.sh

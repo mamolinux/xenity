@@ -1,42 +1,42 @@
-project('zenity', 'c',
+project('xenity', 'c',
   version: '3.44.5',
   meson_version: '>=0.57.0',
   license: 'LGPL-2.1-or-later'
 )
 
 version_arr = meson.project_version().split('.')
-zenity_version_major = version_arr[0].to_int()
-zenity_version_minor = version_arr[1]
-zenity_version_micro = version_arr[2].to_int()
+xenity_version_major = version_arr[0].to_int()
+xenity_version_minor = version_arr[1]
+xenity_version_micro = version_arr[2].to_int()
 
-zenity_prefix = get_option('prefix')
-zenity_bindir = join_paths(zenity_prefix, get_option('bindir'))
-zenity_libdir = join_paths(zenity_prefix, get_option('libdir'))
-zenity_datadir = join_paths(zenity_prefix, get_option('datadir'), 'zenity')
-zenity_localedir = join_paths(zenity_prefix, get_option('localedir'))
+xenity_prefix = get_option('prefix')
+xenity_bindir = join_paths(xenity_prefix, get_option('bindir'))
+xenity_libdir = join_paths(xenity_prefix, get_option('libdir'))
+xenity_datadir = join_paths(xenity_prefix, get_option('datadir'), 'xenity')
+xenity_localedir = join_paths(xenity_prefix, get_option('localedir'))
 
-zenity_root_dir = include_directories('.')
-zenity_po_dir = join_paths(meson.project_source_root(), 'po')
+xenity_root_dir = include_directories('.')
+xenity_po_dir = join_paths(meson.project_source_root(), 'po')
 
 gnome = import('gnome')
 i18n = import('i18n')
 
 cc = meson.get_compiler('c')
 
-zenity_conf = configuration_data()
-zenity_conf.set_quoted('ZENITY_NAME', meson.project_name())
-zenity_conf.set_quoted('ZENITY_VERSION', meson.project_version())
-zenity_conf.set_quoted('ZENITY_STRING',
+xenity_conf = configuration_data()
+xenity_conf.set_quoted('XENITY_NAME', meson.project_name())
+xenity_conf.set_quoted('XENITY_VERSION', meson.project_version())
+xenity_conf.set_quoted('XENITY_STRING',
   '@0@ @1@'.format(meson.project_name(), meson.project_version()))
-zenity_conf.set_quoted('ZENITY_DATADIR', zenity_datadir)
-zenity_conf.set_quoted('ZENITY_LIBDIR', zenity_libdir)
-zenity_conf.set_quoted('ZENITY_LOCALE_DIR', zenity_localedir)
+xenity_conf.set_quoted('XENITY_DATADIR', xenity_datadir)
+xenity_conf.set_quoted('XENITY_LIBDIR', xenity_libdir)
+xenity_conf.set_quoted('XENITY_LOCALE_DIR', xenity_localedir)
 
-zenity_conf.set('VERSION', 'ZENITY_VERSION')
-zenity_conf.set('GETTEXT_PACKAGE', 'ZENITY_NAME')
-zenity_conf.set('LOCALEDIR', 'ZENITY_LOCALE_DIR')
+xenity_conf.set('VERSION', 'XENITY_VERSION')
+xenity_conf.set('GETTEXT_PACKAGE', 'XENITY_NAME')
+xenity_conf.set('LOCALEDIR', 'XENITY_LOCALE_DIR')
 
-zenity_conf.set('DEBUG', get_option('debug'))
+xenity_conf.set('DEBUG', get_option('debug'))
 
 check_headers = [
   'sys/types.h',
@@ -64,7 +64,7 @@ Please ensure you have any required development libraries installed.'''
 libnotify = dependency('libnotify', version: '>= 0.6.1', required: false)
 if get_option('libnotify')
   if libnotify.found()
-    zenity_conf.set('HAVE_LIBNOTIFY', true)
+    xenity_conf.set('HAVE_LIBNOTIFY', true)
   else
     error(opt_missing_str.format('libnotify'))
   endif
@@ -73,7 +73,7 @@ endif
 webkitgtk = dependency('webkit2gtk-4.1', required: false)
 if get_option('webkitgtk')
   if webkitgtk.found()
-    zenity_conf.set('HAVE_WEBKITGTK', true)
+    xenity_conf.set('HAVE_WEBKITGTK', true)
   else
     error(opt_missing_str.format('webkitgtk'))
   endif
@@ -84,20 +84,20 @@ x11 = dependency('x11', required: false)
 
 perl = find_program('perl', required: false)
 if perl.found()
-  zenity_conf.set('PERL', perl.full_path())
+  xenity_conf.set('PERL', perl.full_path())
 endif
 
 configure_file(
   output: 'config.h',
-  configuration: zenity_conf
+  configuration: xenity_conf
 )
 
 # Print a summary of options at the end.
 
-summary({'prefix': zenity_prefix,
-         'libdir': zenity_libdir,
-         'datadir': zenity_datadir,
-	 'localedir': zenity_localedir,
+summary({'prefix': xenity_prefix,
+         'libdir': xenity_libdir,
+         'datadir': xenity_datadir,
+	 'localedir': xenity_localedir,
         }, section: 'Directories')
 
 summary({'libnotify': get_option('libnotify'),

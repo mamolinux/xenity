@@ -3,12 +3,12 @@
       id="usage">
 <info>
   <link type="guide" xref="index"/>
-  <desc>You can use <app>Zenity</app> to create simple dialogs that interact graphically with the user.</desc>
+  <desc>You can use <app>Xenity</app> to create simple dialogs that interact graphically with the user.</desc>
   <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude" />
 </info>
 <title>Usage</title>
     <p>
-	When you write scripts, you can use <app>Zenity</app> to create simple dialogs that interact graphically with the user, as follows:
+	When you write scripts, you can use <app>Xenity</app> to create simple dialogs that interact graphically with the user, as follows:
     </p>
     <list>
       <item>
@@ -23,37 +23,37 @@
       </item>
     </list>
     <p>
-	When the user closes the dialog, <app>Zenity</app> prints the text produced by the dialog to standard output.
+	When the user closes the dialog, <app>Xenity</app> prints the text produced by the dialog to standard output.
     </p>
 
     <note>
       <p>
-        When you write <app>Zenity</app> commands, ensure that you place quotation marks around each argument. 
+        When you write <app>Xenity</app> commands, ensure that you place quotation marks around each argument. 
       </p>
       <p>For example, use:</p>
-      <screen>zenity --calendar --title="Holiday Planner"</screen>
+      <screen>xenity --calendar --title="Holiday Planner"</screen>
       <p>Do not use:</p>
-      <screen>zenity --calendar --title=Holiday Planner</screen>
+      <screen>xenity --calendar --title=Holiday Planner</screen>
       <p>
 	If you do not use quotation marks, you might get unexpected results.
       </p>
     </note>
 
-    <section id="zenity-usage-mnemonics">
+    <section id="xenity-usage-mnemonics">
       <title>Access Keys</title>
 	<p>
 	  An access key is a key that enables you to perform an action from the keyboard rather than use the mouse to choose a command from a menu or dialog. Each access key is identified by an underlined letter on a menu or dialog option.
 	</p>
 	<p>
-          Some <app>Zenity</app> dialogs support the use of access keys. To specify the character to use as the access key, place an underscore before that character in the text of the dialog. The following example shows how to specify the letter 'C' as the access key:
+          Some <app>Xenity</app> dialogs support the use of access keys. To specify the character to use as the access key, place an underscore before that character in the text of the dialog. The following example shows how to specify the letter 'C' as the access key:
 	</p>
 	<screen><input>"_Choose a name".</input></screen>
     </section>
 
-    <section id="zenity-usage-exitcodes">
+    <section id="xenity-usage-exitcodes">
       <title>Exit Codes</title>
     <p>
-        Zenity returns the following exit codes:
+        Xenity returns the following exit codes:
     </p>
 
     <table frame="all" rules="all">
@@ -106,11 +106,11 @@
 
   <!-- ==== General Options ====== -->
 
-  <section id="zenity-usage-general-options">
+  <section id="xenity-usage-general-options">
     <title>General Options</title>
 
     <p>
-	All Zenity dialogs support the following general options:
+	All Xenity dialogs support the following general options:
     </p>
 
     <terms>
@@ -149,11 +149,11 @@
 
 <!-- ==== Miscellaneous Options ====== -->
 
-  <section id="zenity-help-options">
+  <section id="xenity-help-options">
     <title>Help Options</title>
 
     <p>
-	Zenity provides the following help options:
+	Xenity provides the following help options:
     </p>
 
     <terms>
@@ -244,23 +244,23 @@
 
 <!-- ==== Miscellaneous Options ====== -->
 
-  <section id="zenity-miscellaneous-options">
+  <section id="xenity-miscellaneous-options">
     <title>Miscellaneous Options</title>
 
     <p>
-	Zenity also provides the following miscellaneous options:
+	Xenity also provides the following miscellaneous options:
     </p>
 
     <terms>
 
       <item>
         <title><cmd>--about</cmd></title>
-	<p>Displays the <gui>About Zenity</gui> dialog, which contains Zenity version information, copyright information, and developer information.</p>
+	<p>Displays the <gui>About Xenity</gui> dialog, which contains Xenity version information, copyright information, and developer information.</p>
       </item>
 
       <item>
         <title><cmd>--version</cmd></title>
-	<p>Displays the version number of Zenity.</p>
+	<p>Displays the version number of Xenity.</p>
       </item>
 
     </terms>
@@ -269,22 +269,22 @@
 
 <!-- ==== GTK+ Options ====== -->
 
-  <section id="zenity-gtk-options">
+  <section id="xenity-gtk-options">
     <title>GTK+ Options</title>
 
     <p>
-	Zenity supports the standard GTK+ options. For more information about the GTK+ options, execute the <cmd>zenity --help-gtk</cmd> command.
+	Xenity supports the standard GTK+ options. For more information about the GTK+ options, execute the <cmd>xenity --help-gtk</cmd> command.
     </p>
 
   </section>
 
 <!-- ==== Environment variables ==== -->
 
-  <section id="zenity-environment-variables">
+  <section id="xenity-environment-variables">
     <title>Environment Variables</title>
 
     <p>
-      Normally, Zenity detects the terminal window from which it was launched
+      Normally, Xenity detects the terminal window from which it was launched
       and keeps itself above that window.  This behavior can be disabled by
       unsetting the <var>WINDOWID</var> environment variable.
     </p>

@@ -8,7 +8,7 @@
   </info>
   <title>Calendar Dialog</title>
     <p>
-        Use the <cmd>--calendar</cmd> option to create a calendar dialog. Zenity returns the selected date to standard output. If no date is specified on the command line, the dialog uses the current date.
+        Use the <cmd>--calendar</cmd> option to create a calendar dialog. Xenity returns the selected date to standard output. If no date is specified on the command line, the dialog uses the current date.
     </p>
     <p>
 	The calendar dialog supports the following options:
@@ -51,7 +51,7 @@
 #!/bin/sh
 
 
-if zenity --calendar \
+if xenity --calendar \
 --title="Select a Date" \
 --text="Click on a date to select that date." \
 --day=10 --month=8 --year=2004
@@ -63,7 +63,7 @@ fi
 
     <figure>
       <title>Calendar Dialog Example</title>
-      <desc>Zenity calendar dialog example</desc>
-      <media type="image" mime="image/png" src="figures/zenity-calendar-screenshot.png"/>
+      <desc>Xenity calendar dialog example</desc>
+      <media type="image" mime="image/png" src="figures/xenity-calendar-screenshot.png"/>
    </figure>
 </page>

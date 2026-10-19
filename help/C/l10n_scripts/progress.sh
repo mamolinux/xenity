@@ -10,9 +10,9 @@ echo "75" ; sleep 1
 echo "# Rebooting system" ; sleep 1
 echo "100" ; sleep 1
 ) |
-zenity --progress --title="Update System Logs" --text="Scanning mail logs..." --percentage=0
+xenity --progress --title="Update System Logs" --text="Scanning mail logs..." --percentage=0
 
 if [ "$?" = -1 ] ; then
-        zenity --error --text="Update cancelled."
+        xenity --error --text="Update cancelled."
 fi
 

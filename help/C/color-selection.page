@@ -35,7 +35,7 @@
 <code>
 #!/bin/sh
 
-COLOR=`zenity --color-selection --show-palette`
+COLOR=`xenity --color-selection --show-palette`
 
 case $? in
          0)
@@ -49,8 +49,8 @@ esac
 
   <figure>
     <title>Color Selection Dialog Example</title>
-    <desc><app>Zenity</app> color selection dialog example</desc>
-    <media type="image" mime="image/png" src="figures/zenity-colorselection-screenshot.png"/>
+    <desc><app>Xenity</app> color selection dialog example</desc>
+    <media type="image" mime="image/png" src="figures/xenity-colorselection-screenshot.png"/>
   </figure>
 
 </page>

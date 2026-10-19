@@ -1,6 +1,6 @@
 #!/bin/sh
 
-                if zenity --entry \
+                if xenity --entry \
                 --title="Add an Entry" \
                 --text="Enter your _password:" \
                 --entry-text "password" \

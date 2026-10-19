@@ -24,7 +24,7 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -34,7 +34,7 @@
 #include <unistd.h>
 
 static GtkBuilder *builder;
-static ZenityData *zen_data;
+static XenityData *zen_data;
 static GIOChannel *channel;
 
 static gint pulsate_timeout = -1;
@@ -42,20 +42,20 @@ static gboolean autokill;
 static gboolean no_cancel;
 static gboolean auto_close;
 
-gint zenity_progress_timeout (gpointer data);
-gint zenity_progress_pulsate_timeout (gpointer data);
+gint xenity_progress_timeout (gpointer data);
+gint xenity_progress_pulsate_timeout (gpointer data);
 
-static void zenity_progress_dialog_response (
+static void xenity_progress_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 
 static gboolean
-zenity_progress_pulsate_progress_bar (gpointer user_data) {
+xenity_progress_pulsate_progress_bar (gpointer user_data) {
 	gtk_progress_bar_pulse (GTK_PROGRESS_BAR (user_data));
 	return TRUE;
 }
 
 static void
-zenity_progress_pulsate_stop (void) {
+xenity_progress_pulsate_stop (void) {
 	if (pulsate_timeout > 0) {
 		g_source_remove (pulsate_timeout);
 		pulsate_timeout = -1;
@@ -63,22 +63,22 @@ zenity_progress_pulsate_stop (void) {
 }
 
 static void
-zenity_progress_pulsate_start (GObject *progress_bar) {
+xenity_progress_pulsate_start (GObject *progress_bar) {
 	if (pulsate_timeout == -1) {
 		pulsate_timeout = g_timeout_add (
-			100, zenity_progress_pulsate_progress_bar, progress_bar);
+			100, xenity_progress_pulsate_progress_bar, progress_bar);
 	}
 }
 
 static void
-zenity_progress_update_time_remaining (ZenityProgressData *progress_data) {
+xenity_progress_update_time_remaining (XenityProgressData *progress_data) {
 	static GObject *progress_time = NULL;
 	static time_t start_time = (time_t) (-1);
 	float percentage = progress_data->percentage;
 
 	if (progress_time == NULL)
 		progress_time =
-			gtk_builder_get_object (builder, "zenity_progress_time");
+			gtk_builder_get_object (builder, "xenity_progress_time");
 	if (start_time == (time_t) (-1) || percentage <= 0.0 ||
 		percentage >= 100.0) {
 		start_time = time (NULL);
@@ -127,17 +127,17 @@ stof(const char* s) {
 }
 
 static gboolean
-zenity_progress_handle_stdin (
+xenity_progress_handle_stdin (
 	GIOChannel *channel, GIOCondition condition, gpointer data) {
-	static ZenityProgressData *progress_data;
+	static XenityProgressData *progress_data;
 	static GObject *progress_bar;
 	static GObject *progress_label;
 	float percentage = 0.0;
 	GIOStatus status = G_IO_STATUS_NORMAL;
 
-	progress_data = (ZenityProgressData *) data;
-	progress_bar = gtk_builder_get_object (builder, "zenity_progress_bar");
-	progress_label = gtk_builder_get_object (builder, "zenity_progress_text");
+	progress_data = (XenityProgressData *) data;
+	progress_bar = gtk_builder_get_object (builder, "xenity_progress_bar");
+	progress_label = gtk_builder_get_object (builder, "xenity_progress_text");
 
 	if ((condition & G_IO_IN) != 0) {
 		GString *string;
@@ -160,7 +160,7 @@ zenity_progress_handle_stdin (
 			if (status != G_IO_STATUS_NORMAL) {
 				if (error) {
 					g_warning (
-						"zenity_progress_handle_stdin () : %s", error->message);
+						"xenity_progress_handle_stdin () : %s", error->message);
 					g_error_free (error);
 					error = NULL;
 				}
@@ -179,7 +179,7 @@ zenity_progress_handle_stdin (
 			} else if (g_str_has_prefix (string->str, "pulsate")) {
 				gchar *colon, *command, *value;
 
-				zenity_util_strip_newline (string->str);
+				xenity_util_strip_newline (string->str);
 
 				colon = strchr (string->str, ':');
 				if (colon == NULL) {
@@ -195,13 +195,13 @@ zenity_progress_handle_stdin (
 					value++;
 
 				if (!g_ascii_strcasecmp (value, "false")) {
-					zenity_progress_pulsate_stop ();
+					xenity_progress_pulsate_stop ();
 
 					gtk_progress_bar_set_fraction (
 						GTK_PROGRESS_BAR (progress_bar),
 						progress_data->percentage / 100.0);
 				} else {
-					zenity_progress_pulsate_start (progress_bar);
+					xenity_progress_pulsate_start (progress_bar);
 				}
 
 				g_free (command);
@@ -219,19 +219,19 @@ zenity_progress_handle_stdin (
 				progress_data->percentage = percentage;
 
 				if (progress_data->time_remaining == TRUE)
-					zenity_progress_update_time_remaining (progress_data);
+					xenity_progress_update_time_remaining (progress_data);
 
 				if (percentage == 100) {
 					GObject *button;
 
 					button = gtk_builder_get_object (
-						builder, "zenity_progress_ok_button");
+						builder, "xenity_progress_ok_button");
 					gtk_widget_set_sensitive (GTK_WIDGET (button), TRUE);
 					gtk_widget_grab_focus (GTK_WIDGET (button));
 
 					if (progress_data->autoclose) {
 						zen_data->exit_code =
-							zenity_util_return_exit_code (ZENITY_OK);
+							xenity_util_return_exit_code (XENITY_OK);
 						gtk_main_quit ();
 					}
 				}
@@ -249,23 +249,23 @@ zenity_progress_handle_stdin (
 		GtkWidget *button;
 
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_progress_ok_button"));
+			gtk_builder_get_object (builder, "xenity_progress_ok_button"));
 		gtk_widget_set_sensitive (button, TRUE);
 		gtk_widget_grab_focus (button);
 
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_progress_cancel_button"));
+			gtk_builder_get_object (builder, "xenity_progress_cancel_button"));
 
 		gtk_widget_set_sensitive (button, FALSE);
 
 		gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (progress_bar), 1.0);
 
-		zenity_progress_pulsate_stop ();
+		xenity_progress_pulsate_stop ();
 
 		g_object_unref (builder);
 
 		if (progress_data->autoclose) {
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_OK);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_OK);
 			gtk_main_quit ();
 		}
 
@@ -276,32 +276,32 @@ zenity_progress_handle_stdin (
 }
 
 static void
-zenity_progress_read_info (ZenityProgressData *progress_data) {
+xenity_progress_read_info (XenityProgressData *progress_data) {
 	channel = g_io_channel_unix_new (0);
 	g_io_channel_set_encoding (channel, NULL, NULL);
 	g_io_channel_set_flags (channel, G_IO_FLAG_NONBLOCK, NULL);
 	g_io_add_watch (channel,
 		G_IO_IN | G_IO_HUP,
-		zenity_progress_handle_stdin,
+		xenity_progress_handle_stdin,
 		progress_data);
 	/* We need to check the pulsate state here, because, the g_io_add_watch
-	   doesn't call the zenity_progress_handle_stdin function if there's no
+	   doesn't call the xenity_progress_handle_stdin function if there's no
 	   input. This fix the Bug 567663 */
 	if (progress_data->pulsate) {
 		GObject *progress_bar =
-			gtk_builder_get_object (builder, "zenity_progress_bar");
-		zenity_progress_pulsate_start (progress_bar);
+			gtk_builder_get_object (builder, "xenity_progress_bar");
+		xenity_progress_pulsate_start (progress_bar);
 	}
 }
 
 static void
-zenity_text_size_allocate (
+xenity_text_size_allocate (
 	GtkWidget *widget, GtkAllocation *allocation, gpointer data) {
 	gtk_widget_set_size_request (widget, allocation->width / 2, -1);
 }
 
 void
-zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
+xenity_progress (XenityData *data, XenityProgressData *progress_data) {
 	GtkWidget *dialog;
 	GtkWidget *button;
 	GObject *text;
@@ -309,33 +309,33 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
 	GObject *cancel_button, *ok_button;
 
 	zen_data = data;
-	builder = zenity_util_load_ui_file ("zenity_progress_dialog", NULL);
+	builder = xenity_util_load_ui_file ("xenity_progress_dialog", NULL);
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	gtk_builder_connect_signals (builder, NULL);
 
-	text = gtk_builder_get_object (builder, "zenity_progress_text");
+	text = gtk_builder_get_object (builder, "xenity_progress_text");
 
 	dialog =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_progress_dialog"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_progress_dialog"));
 
-	progress_bar = gtk_builder_get_object (builder, "zenity_progress_bar");
+	progress_bar = gtk_builder_get_object (builder, "xenity_progress_bar");
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_progress_dialog_response),
+		G_CALLBACK (xenity_progress_dialog_response),
 		data);
 
 	if (data->dialog_title)
 		gtk_window_set_title (GTK_WINDOW (dialog), data->dialog_title);
 
-	zenity_util_set_window_icon (dialog,
+	xenity_util_set_window_icon (dialog,
 		data->window_icon,
-		ZENITY_IMAGE_FULLPATH ("zenity-progress.png"));
+		XENITY_IMAGE_FULLPATH ("xenity-progress.png"));
 
 	if (data->width > -1 || data->height > -1)
 		gtk_window_set_default_size (
@@ -346,11 +346,11 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
 	} else {
 		g_signal_connect_after (G_OBJECT (text),
 			"size-allocate",
-			G_CALLBACK (zenity_text_size_allocate),
+			G_CALLBACK (xenity_text_size_allocate),
 			data);
 		g_signal_connect_after (G_OBJECT (progress_bar),
 			"size-allocate",
-			G_CALLBACK (zenity_text_size_allocate),
+			G_CALLBACK (xenity_text_size_allocate),
 			data);
 	}
 
@@ -368,13 +368,13 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
 
 	if (data->ok_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_progress_ok_button"));
+			gtk_builder_get_object (builder, "xenity_progress_ok_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->ok_label);
 	}
 
 	if (data->cancel_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_progress_cancel_button"));
+			gtk_builder_get_object (builder, "xenity_progress_cancel_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->cancel_label);
 	}
 
@@ -389,11 +389,11 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
 	autokill = progress_data->autokill;
 
 	auto_close = progress_data->autoclose;
-	ok_button = gtk_builder_get_object (builder, "zenity_progress_ok_button");
+	ok_button = gtk_builder_get_object (builder, "xenity_progress_ok_button");
 
 	no_cancel = progress_data->no_cancel;
 	cancel_button =
-		gtk_builder_get_object (builder, "zenity_progress_cancel_button");
+		gtk_builder_get_object (builder, "xenity_progress_cancel_button");
 
 	if (no_cancel) {
 		gtk_widget_hide (GTK_WIDGET (cancel_button));
@@ -403,12 +403,12 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
 	if (no_cancel && auto_close)
 		gtk_widget_hide (GTK_WIDGET (ok_button));
 
-	zenity_util_show_dialog (dialog, data->attach);
-	zenity_progress_read_info (progress_data);
+	xenity_util_show_dialog (dialog, data->attach);
+	xenity_progress_read_info (progress_data);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			NULL);
 	}
 
@@ -416,11 +416,11 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data) {
 }
 
 static void
-zenity_progress_dialog_response (
+xenity_progress_dialog_response (
 	GtkWidget *widget, int response, gpointer data) {
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			break;
 
 		case GTK_RESPONSE_CANCEL:
@@ -433,17 +433,17 @@ zenity_progress_dialog_response (
 			if (autokill) {
 				kill (getppid (), 1);
 			}
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zenity_util_exit_code_with_data (ZENITY_TIMEOUT, zen_data);
+		case XENITY_TIMEOUT:
+			xenity_util_exit_code_with_data (XENITY_TIMEOUT, zen_data);
 			break;
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 	gtk_main_quit ();

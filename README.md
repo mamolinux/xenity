@@ -1,12 +1,12 @@
-# Zenity
+# Xenity
 
-This is Zenity - a rewrite of gdialog, the GNOME port of dialog
+This is Xenity - a rewrite of gdialog, the GNOME port of dialog
 which allows you to display dialog boxes from the commandline
 and shell scripts.
 
 This software is licensed under the LGPL.
 
-Zenity is part of the GNOME Extra Apps family and is not a core
+Xenity is part of the GNOME Extra Apps family and is not a core
 GNOME application.
 
 ## Dependencies

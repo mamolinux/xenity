@@ -24,18 +24,18 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <time.h>
 
 static GtkWidget *calendar;
-static ZenityCalendarData *zen_cal_data;
+static XenityCalendarData *zen_cal_data;
 
-static void zenity_calendar_dialog_response (
+static void xenity_calendar_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
-static void zenity_calendar_double_click (GtkCalendar *calendar, gpointer data);
+static void xenity_calendar_double_click (GtkCalendar *calendar, gpointer data);
 
 void
-zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data) {
+xenity_calendar (XenityData *data, XenityCalendarData *cal_data) {
 	GtkBuilder *builder;
 	GtkWidget *dialog;
 	GtkWidget *button;
@@ -43,29 +43,29 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data) {
 
 	zen_cal_data = cal_data;
 
-	builder = zenity_util_load_ui_file ("zenity_calendar_dialog", NULL);
+	builder = xenity_util_load_ui_file ("xenity_calendar_dialog", NULL);
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	gtk_builder_connect_signals (builder, NULL);
 
 	dialog =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_calendar_dialog"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_calendar_dialog"));
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_calendar_dialog_response),
+		G_CALLBACK (xenity_calendar_dialog_response),
 		data);
 
 	if (data->dialog_title)
 		gtk_window_set_title (GTK_WINDOW (dialog), data->dialog_title);
 
-	zenity_util_set_window_icon (dialog,
+	xenity_util_set_window_icon (dialog,
 		data->window_icon,
-		ZENITY_IMAGE_FULLPATH ("zenity-calendar.png"));
+		XENITY_IMAGE_FULLPATH ("xenity-calendar.png"));
 
 	if (data->width > -1 || data->height > -1)
 		gtk_window_set_default_size (
@@ -74,13 +74,13 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data) {
 	if (data->modal)
 		gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
 
-	text = gtk_builder_get_object (builder, "zenity_calendar_text");
+	text = gtk_builder_get_object (builder, "xenity_calendar_text");
 
 	if (cal_data->dialog_text)
 		gtk_label_set_markup (
 			GTK_LABEL (text), g_strcompress (cal_data->dialog_text));
 
-	calendar = GTK_WIDGET (gtk_builder_get_object (builder, "zenity_calendar"));
+	calendar = GTK_WIDGET (gtk_builder_get_object (builder, "xenity_calendar"));
 
 	if (cal_data->month > 0 || cal_data->year > 0)
 		gtk_calendar_select_month (
@@ -90,15 +90,15 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data) {
 
 	g_signal_connect (calendar,
 		"day-selected-double-click",
-		G_CALLBACK (zenity_calendar_double_click),
+		G_CALLBACK (xenity_calendar_double_click),
 		data);
 
 	gtk_label_set_mnemonic_widget (GTK_LABEL (text), calendar);
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -113,13 +113,13 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data) {
 
 	if (data->ok_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_calendar_ok_button"));
+			gtk_builder_get_object (builder, "xenity_calendar_ok_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->ok_label);
 	}
 
 	if (data->cancel_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_calendar_cancel_button"));
+			gtk_builder_get_object (builder, "xenity_calendar_cancel_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->cancel_label);
 	}
 
@@ -128,7 +128,7 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data) {
 	gtk_main ();
 }
 static void
-zenity_calendar_dialog_output (void) {
+xenity_calendar_dialog_output (void) {
 	guint day, month, year;
 	gchar time_string[128];
 	GDate *date = NULL;
@@ -143,38 +143,38 @@ zenity_calendar_dialog_output (void) {
 }
 
 static void
-zenity_calendar_dialog_response (
+xenity_calendar_dialog_response (
 	GtkWidget *widget, int response, gpointer data) {
-	ZenityData *zen_data;
+	XenityData *zen_data;
 
 	zen_data = data;
 
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_calendar_dialog_output ();
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_OK);
+			xenity_calendar_dialog_output ();
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_OK);
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zenity_calendar_dialog_output ();
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+		case XENITY_TIMEOUT:
+			xenity_calendar_dialog_output ();
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_TIMEOUT);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 	gtk_main_quit ();
 }
 
 static void
-zenity_calendar_double_click (GtkCalendar *cal, gpointer data) {
-	zenity_calendar_dialog_response (NULL, GTK_RESPONSE_OK, data);
+xenity_calendar_double_click (GtkCalendar *cal, gpointer data) {
+	xenity_calendar_dialog_response (NULL, GTK_RESPONSE_OK, data);
 }

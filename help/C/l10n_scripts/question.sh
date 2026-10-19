@@ -1,4 +1,4 @@
 #!/bin/bash
 
-                  zenity --question \
+                  xenity --question \
                   --text="Are you sure you wish to proceed?"

@@ -24,50 +24,50 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 
 static GtkWidget *scale;
 
-static void zenity_scale_value_changed (GtkWidget *widget, gpointer data);
-static void zenity_scale_dialog_response (
+static void xenity_scale_value_changed (GtkWidget *widget, gpointer data);
+static void xenity_scale_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 
 void
-zenity_scale (ZenityData *data, ZenityScaleData *scale_data) {
+xenity_scale (XenityData *data, XenityScaleData *scale_data) {
 	GtkBuilder *builder;
 	GtkWidget *dialog;
 	GtkWidget *button;
 	GObject *text;
 
 	builder =
-		zenity_util_load_ui_file ("zenity_scale_dialog", "adjustment1", NULL);
+		xenity_util_load_ui_file ("xenity_scale_dialog", "adjustment1", NULL);
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	dialog =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_scale_dialog"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_scale_dialog"));
 	scale =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_scale_hscale"));
-	text = gtk_builder_get_object (builder, "zenity_scale_text");
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_scale_hscale"));
+	text = gtk_builder_get_object (builder, "xenity_scale_text");
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_scale_dialog_response),
+		G_CALLBACK (xenity_scale_dialog_response),
 		data);
 
 	if (scale_data->min_value >= scale_data->max_value) {
 		g_printerr (_ ("Maximum value must be greater than minimum value.\n"));
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	if (scale_data->value < scale_data->min_value ||
 		scale_data->value > scale_data->max_value) {
 		g_printerr (_ ("Value out of range.\n"));
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
@@ -76,8 +76,8 @@ zenity_scale (ZenityData *data, ZenityScaleData *scale_data) {
 	if (data->dialog_title)
 		gtk_window_set_title (GTK_WINDOW (dialog), data->dialog_title);
 
-	zenity_util_set_window_icon (
-		dialog, data->window_icon, ZENITY_IMAGE_FULLPATH ("zenity-scale.png"));
+	xenity_util_set_window_icon (
+		dialog, data->window_icon, XENITY_IMAGE_FULLPATH ("xenity-scale.png"));
 
 	if (data->width > -1 || data->height > -1)
 		gtk_window_set_default_size (
@@ -97,13 +97,13 @@ zenity_scale (ZenityData *data, ZenityScaleData *scale_data) {
 
 	if (data->ok_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_scale_ok_button"));
+			gtk_builder_get_object (builder, "xenity_scale_ok_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->ok_label);
 	}
 
 	if (data->cancel_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_scale_cancel_button"));
+			gtk_builder_get_object (builder, "xenity_scale_cancel_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->cancel_label);
 	}
 
@@ -120,17 +120,17 @@ zenity_scale (ZenityData *data, ZenityScaleData *scale_data) {
 	if (scale_data->print_partial)
 		g_signal_connect (G_OBJECT (scale),
 			"value-changed",
-			G_CALLBACK (zenity_scale_value_changed),
+			G_CALLBACK (xenity_scale_value_changed),
 			data);
 
 	if (scale_data->hide_value)
 		gtk_scale_set_draw_value (GTK_SCALE (scale), FALSE);
 
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -140,26 +140,26 @@ zenity_scale (ZenityData *data, ZenityScaleData *scale_data) {
 }
 
 static void
-zenity_scale_value_changed (GtkWidget *widget, gpointer data) {
+xenity_scale_value_changed (GtkWidget *widget, gpointer data) {
 	g_print ("%.0f\n", gtk_range_get_value (GTK_RANGE (widget)));
 }
 
 static void
-zenity_scale_dialog_response (GtkWidget *widget, int response, gpointer data) {
-	ZenityData *zen_data = data;
+xenity_scale_dialog_response (GtkWidget *widget, int response, gpointer data) {
+	XenityData *zen_data = data;
 
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			g_print ("%.0f\n", gtk_range_get_value (GTK_RANGE (scale)));
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+		case XENITY_TIMEOUT:
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_TIMEOUT);
 			g_print ("%.0f\n", gtk_range_get_value (GTK_RANGE (scale)));
 			break;
 
@@ -167,7 +167,7 @@ zenity_scale_dialog_response (GtkWidget *widget, int response, gpointer data) {
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 	gtk_main_quit ();

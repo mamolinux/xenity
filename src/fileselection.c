@@ -24,16 +24,16 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <string.h>
 
-static ZenityData *zen_data;
+static XenityData *zen_data;
 
-static void zenity_fileselection_dialog_response (
+static void xenity_fileselection_dialog_response (
 	gpointer obj, int response, gpointer data);
 
 void
-zenity_fileselection (ZenityData *data, ZenityFileData *file_data) {
+xenity_fileselection (XenityData *data, XenityFileData *file_data) {
 	gchar *dir;
 	gchar *basename;
 	GtkFileChooserAction action = GTK_FILE_CHOOSER_ACTION_OPEN;
@@ -83,8 +83,8 @@ zenity_fileselection (ZenityData *data, ZenityFileData *file_data) {
 	if (data->modal)
 		gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
 
-	zenity_util_set_window_icon (
-		dialog, data->window_icon, ZENITY_IMAGE_FULLPATH ("zenity-file.png"));
+	xenity_util_set_window_icon (
+		dialog, data->window_icon, XENITY_IMAGE_FULLPATH ("xenity-file.png"));
 
 	if (data->extra_label) {
 		gint i = 0;
@@ -101,7 +101,7 @@ zenity_fileselection (ZenityData *data, ZenityFileData *file_data) {
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_fileselection_dialog_response),
+		G_CALLBACK (xenity_fileselection_dialog_response),
 		file_data);
 
 	if (file_data->uri) {
@@ -177,12 +177,12 @@ zenity_fileselection (ZenityData *data, ZenityFileData *file_data) {
 #if GTK_CHECK_VERSION(3, 20, 0)
 	gtk_native_dialog_show (GTK_NATIVE_DIALOG (dialog));
 #else
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 #endif
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -190,8 +190,8 @@ zenity_fileselection (ZenityData *data, ZenityFileData *file_data) {
 }
 
 static void
-zenity_fileselection_dialog_output (
-	GtkFileChooser *chooser, ZenityFileData *file_data) {
+xenity_fileselection_dialog_output (
+	GtkFileChooser *chooser, XenityFileData *file_data) {
 	GSList *selections, *iter;
 	selections = gtk_file_chooser_get_filenames (chooser);
 	for (iter = selections; iter != NULL; iter = iter->next) {
@@ -206,32 +206,32 @@ zenity_fileselection_dialog_output (
 }
 
 static void
-zenity_fileselection_dialog_response (
+xenity_fileselection_dialog_response (
 	gpointer obj, int response, gpointer data) {
-	ZenityFileData *file_data = data;
+	XenityFileData *file_data = data;
 
 	GtkFileChooser *chooser = GTK_FILE_CHOOSER (obj);
 
 	switch (response) {
 		case GTK_RESPONSE_ACCEPT:
-			zenity_fileselection_dialog_output (chooser, file_data);
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_fileselection_dialog_output (chooser, file_data);
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zenity_fileselection_dialog_output (chooser, file_data);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+		case XENITY_TIMEOUT:
+			xenity_fileselection_dialog_output (chooser, file_data);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_TIMEOUT);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 	gtk_main_quit ();

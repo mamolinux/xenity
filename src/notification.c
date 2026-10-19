@@ -33,7 +33,7 @@
 #include <libnotify/notify.h>
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 
 #define MAX_HINTS 16
 
@@ -41,7 +41,7 @@ static char *icon_file;
 static GHashTable *notification_hints;
 
 static NotifyNotification *
-zenity_notification_new (gchar *message, gchar *icon_file) {
+xenity_notification_new (gchar *message, gchar *icon_file) {
 	NotifyNotification *notif;
 	gchar **text;
 
@@ -61,18 +61,18 @@ zenity_notification_new (gchar *message, gchar *icon_file) {
 static void
 on_notification_default_action (
 	NotifyNotification *n, const char *action, void *user_data) {
-	ZenityData *zen_data;
+	XenityData *zen_data;
 
-	zen_data = (ZenityData *) user_data;
+	zen_data = (XenityData *) user_data;
 	notify_notification_close (n, NULL);
 
-	zen_data->exit_code = zenity_util_return_exit_code (ZENITY_OK);
+	zen_data->exit_code = xenity_util_return_exit_code (XENITY_OK);
 
 	gtk_main_quit ();
 }
 
 static GHashTable *
-zenity_notification_parse_hints_array (gchar **hints) {
+xenity_notification_parse_hints_array (gchar **hints) {
 	GHashTable *result;
 	gchar **pair;
 	int i;
@@ -93,18 +93,18 @@ zenity_notification_parse_hints_array (gchar **hints) {
 }
 
 static GHashTable *
-zenity_notification_parse_hints (gchar *hints) {
+xenity_notification_parse_hints (gchar *hints) {
 	GHashTable *result;
 	gchar **hint_array;
 
 	hint_array = g_strsplit (g_strcompress (hints), "\n", MAX_HINTS);
-	result = zenity_notification_parse_hints_array (hint_array);
+	result = xenity_notification_parse_hints_array (hint_array);
 	g_strfreev (hint_array);
 	return result;
 }
 
 static void
-zenity_notification_set_hint (
+xenity_notification_set_hint (
 	gpointer key, gpointer value, gpointer user_data) {
 	NotifyNotification *notification;
 	gchar *hint_name;
@@ -171,17 +171,17 @@ zenity_notification_set_hint (
 }
 
 static void
-zenity_notification_set_hints (
+xenity_notification_set_hints (
 	NotifyNotification *notification, GHashTable *hints) {
 	if (hints == NULL) {
 		return;
 	}
 
-	g_hash_table_foreach (hints, zenity_notification_set_hint, notification);
+	g_hash_table_foreach (hints, xenity_notification_set_hint, notification);
 }
 
 static gboolean
-zenity_notification_handle_stdin (
+xenity_notification_handle_stdin (
 	GIOChannel *channel, GIOCondition condition, gpointer user_data) {
 	if ((condition & G_IO_IN) != 0) {
 		GString *string;
@@ -204,7 +204,7 @@ zenity_notification_handle_stdin (
 
 			if (status != G_IO_STATUS_NORMAL) {
 				if (error) {
-					g_warning ("zenity_notification_handle_stdin () : %s",
+					g_warning ("xenity_notification_handle_stdin () : %s",
 						error->message);
 					g_error_free (error);
 					error = NULL;
@@ -212,7 +212,7 @@ zenity_notification_handle_stdin (
 				continue;
 			}
 
-			zenity_util_strip_newline (string->str);
+			xenity_util_strip_newline (string->str);
 			colon = strchr (string->str, ':');
 			if (colon == NULL) {
 				g_printerr (_ ("Could not parse command from stdin\n"));
@@ -232,7 +232,7 @@ zenity_notification_handle_stdin (
 				if (notification_hints != NULL) {
 					g_hash_table_unref (notification_hints);
 				}
-				notification_hints = zenity_notification_parse_hints (value);
+				notification_hints = xenity_notification_parse_hints (value);
 			} else if (!g_ascii_strcasecmp (command, "message")) {
 				/* display a notification bubble */
 				if (!g_utf8_validate (value, -1, NULL)) {
@@ -241,11 +241,11 @@ zenity_notification_handle_stdin (
 					NotifyNotification *notif;
 					error = NULL;
 
-					notif = zenity_notification_new (value, icon_file);
+					notif = xenity_notification_new (value, icon_file);
 					if (notif == NULL)
 						continue;
 
-					zenity_notification_set_hints (notif, notification_hints);
+					xenity_notification_set_hints (notif, notification_hints);
 
 					notify_notification_show (notif, &error);
 					if (error) {
@@ -262,11 +262,11 @@ zenity_notification_handle_stdin (
 					g_warning ("Invalid UTF-8 in input!");
 				} else {
 					NotifyNotification *notif;
-					notif = zenity_notification_new (value, icon_file);
+					notif = xenity_notification_new (value, icon_file);
 					if (notif == NULL)
 						continue;
 
-					zenity_notification_set_hints (notif, notification_hints);
+					xenity_notification_set_hints (notif, notification_hints);
 
 					notify_notification_show (notif, &error);
 					if (error) {
@@ -296,37 +296,37 @@ zenity_notification_handle_stdin (
 }
 
 static void
-zenity_notification_listen_on_stdin (ZenityData *data) {
+xenity_notification_listen_on_stdin (XenityData *data) {
 	GIOChannel *channel;
 
 	channel = g_io_channel_unix_new (0);
 	g_io_channel_set_encoding (channel, NULL, NULL);
 	g_io_channel_set_flags (channel, G_IO_FLAG_NONBLOCK, NULL);
 	g_io_add_watch (
-		channel, G_IO_IN | G_IO_HUP, zenity_notification_handle_stdin, data);
+		channel, G_IO_IN | G_IO_HUP, xenity_notification_handle_stdin, data);
 }
 
 void
-zenity_notification (
-	ZenityData *data, ZenityNotificationData *notification_data) {
+xenity_notification (
+	XenityData *data, XenityNotificationData *notification_data) {
 	GError *error;
 	NotifyNotification *notification;
 	GHashTable *notification_hints;
 
 	/* create the notification widget */
 	if (!notify_is_initted ()) {
-		notify_init (_ ("Zenity notification"));
+		notify_init (_ ("Xenity notification"));
 	}
 
 	if (notification_data->listen) {
-		zenity_notification_listen_on_stdin (data);
+		xenity_notification_listen_on_stdin (data);
 		gtk_main ();
 	} else {
 		if (notification_data->notification_text == NULL) {
 			exit (1);
 		}
 
-		notification = zenity_notification_new (
+		notification = xenity_notification_new (
 			notification_data->notification_text, data->window_icon);
 
 		if (notification == NULL) {
@@ -343,9 +343,9 @@ zenity_notification (
 
 		/* set the notification hints for the displayed notification */
 		if (notification_data->notification_hints != NULL) {
-			notification_hints = zenity_notification_parse_hints_array (
+			notification_hints = xenity_notification_parse_hints_array (
 				notification_data->notification_hints);
-			zenity_notification_set_hints (notification, notification_hints);
+			xenity_notification_set_hints (notification, notification_hints);
 			g_hash_table_unref (notification_hints);
 		}
 
@@ -362,7 +362,7 @@ zenity_notification (
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			NULL);
 		gtk_main ();
 	}

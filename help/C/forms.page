@@ -56,7 +56,7 @@
 <code>
 #!/bin/sh
 
-zenity --forms --title="Add Friend" \
+xenity --forms --title="Add Friend" \
 	--text="Enter information about your friend." \
 	--separator="," \
 	--add-entry="First Name" \
@@ -78,7 +78,7 @@ esac
 
     <figure>
       <title>Forms Dialog Example</title>
-      <desc><app>Zenity</app> forms dialog example</desc>
-      <media type="image" mime="image/png" src="figures/zenity-forms-screenshot.png"/>
+      <desc><app>Xenity</app> forms dialog example</desc>
+      <media type="image" mime="image/png" src="figures/xenity-forms-screenshot.png"/>
     </figure>
 </page>

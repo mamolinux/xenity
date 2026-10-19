@@ -1,20 +1,20 @@
 #!@PERL@
 
-# gdialog -> zenity conversion wrapper
+# gdialog -> xenity conversion wrapper
 #
 # by Mike Newman <mikegtn@gnome.org>
 #
 # This is all, of course, horrible - but it should translate
-# most commond gdialog types to zenity equivalents. It will mostly drop
+# most commond gdialog types to xenity equivalents. It will mostly drop
 # the pointless and unused (even by gdialog!) size arguments
 # but hopefully will translate all the others.
 #
 # For testing purposes, I've used a couple of the nautilus scripts
 # available at http://g-scripts.sourceforge.net - what is sometimes
-# unclear is what is a gdialog/zenity translation problem, and what is
+# unclear is what is a gdialog/xenity translation problem, and what is
 # a problem with the original script
 
-my @command = ("zenity");	# the command line we build up to execute
+my @command = ("xenity");	# the command line we build up to execute
 my $element = "";		# current bit of command line
 my $argn = 0;			# counter for walking args
 my $args = $#ARGV + 1;		# total number of command line arguments
@@ -45,7 +45,7 @@ unless (defined $ENV{'DISPLAY'} && length($ENV{'DISPLAY'})) {
 
 			# Some GNU/Linux distributions divert binaries when
 			# other packages are installed. If this exists, chances
-			# are it's the real gdialog and not the Zenity wrapper.
+			# are it's the real gdialog and not the Xenity wrapper.
 			# gdialog has full support for the Console medium and
 			# as such is the preference over using the "regular"
 			# dialog interface.
@@ -73,7 +73,7 @@ unless (defined $ENV{'DISPLAY'} && length($ENV{'DISPLAY'})) {
                 print STDERR "missing DISPLAY and a console dialog could".
                              " not be found.\n";
 
-		# exit code 254 is used because 255, 1, 2, 3 are used by Zenity
+		# exit code 254 is used because 255, 1, 2, 3 are used by Xenity
 		# and cDialog. This error, is a very _bad_ error so it's semi-
 		# non-standard at 254.
 
@@ -112,11 +112,11 @@ ARG: while ($argn < $args) {
 # Informational stuff
 
 	if ($element eq "--help" || $element eq "--about") {
-	print ( "gdialog is a compatibility wrapper around zenity, " .
+	print ( "gdialog is a compatibility wrapper around xenity, " .
 		"provided to hopefully\nallow older scripts to run. " .
 		"If you are reading this message, you should\n" .
-		"probably be using zenity directly\n\n" .
-		"type: 'zenity --help' or 'man zenity' for more information\n");
+		"probably be using xenity directly\n\n" .
+		"type: 'xenity --help' or 'man xenity' for more information\n");
 	exit (1);
 	}
 
@@ -126,7 +126,7 @@ ARG: while ($argn < $args) {
 	if ($element eq "--title") {
 	
 		# --title argument is almost analogous in gdialog and
-		# zenity - so pass it almost entirely as is
+		# xenity - so pass it almost entirely as is
 		
 		$argn++;
 		get_arg;
@@ -153,7 +153,7 @@ ARG: while ($argn < $args) {
 	
 		# This bit is common to almost all of the dialogs
 		# the arg following the dialog type in gdialog is usually
-		# equivalent to zenity's --text arg.
+		# equivalent to xenity's --text arg.
 		
 		$argn++;
 		get_arg;
@@ -197,7 +197,7 @@ ARG: while ($argn < $args) {
 		push @command, "--text-info";
 		
 		# the arg immediately following the dialog type in
-		# gdialog is the filename, so pass this to zenity
+		# gdialog is the filename, so pass this to xenity
 		
 		$argn++;
 		get_arg;
@@ -222,8 +222,8 @@ ARG: while ($argn < $args) {
 		$argn++;
 		get_arg;
 		
-		# Conveniently, zenity and gdialog use the same names
-		# for list types, so pass this to zenity intact along with
+		# Conveniently, xenity and gdialog use the same names
+		# for list types, so pass this to xenity intact along with
 		# an untitled column for the check or radio buttons
 		# and the 'text' arg as a second column header
 		
@@ -243,7 +243,7 @@ ARG: while ($argn < $args) {
 		# Loop over the remainder of the commandline
 		# discarding the 'status' args of each item
 		# and using the 'item' for display in our second column
-		# also pass a fake NULL argument since zenity can't set
+		# also pass a fake NULL argument since xenity can't set
 		# the status of a row like gdialog can
 		
 		while ($argn < $args) {
@@ -262,7 +262,7 @@ ARG: while ($argn < $args) {
 		$argn++;
 		get_arg;
 		
-		# a gdialog --menu is just a two column zenity --list
+		# a gdialog --menu is just a two column xenity --list
 		# Leave the first column blank (not provided)
 		# Use the 'text' arg as a second column header
 		# FIXME: or should it be the dialog text, or both?
@@ -277,7 +277,7 @@ ARG: while ($argn < $args) {
 		
 		get_arg;
 		# Height and width in characters to be displayed, so adjust
-		# cdialog uses 6 height for non-list, zenity uses ~24 pixels
+		# cdialog uses 6 height for non-list, xenity uses ~24 pixels
 		# per list entry (default font), and 103 pixels for non-list
 		# This appears to be almost exact
 		$element = $element*24 - 35;
@@ -285,7 +285,7 @@ ARG: while ($argn < $args) {
 		
 		$argn += 1;
 		get_arg;
-		# cdialog uses 6 width for non-list, zenity uses ~7 pixels
+		# cdialog uses 6 width for non-list, xenity uses ~7 pixels
 		# per character (default font), and 22 pixels for non-list
 		# This is not exact, but close enough
 		$element = $element*7 - 20;
@@ -330,13 +330,13 @@ open(ORG_STDOUT, ">&STDOUT");
 open(ORG_STDERR, ">&STDERR");
 
 # redirect STDERR to /dev/null (GTK messages ie: 
-#  (zenity:637): Gtk-WARNING **: Unable to locate theme engine in module_path: "mist",)
+#  (xenity:637): Gtk-WARNING **: Unable to locate theme engine in module_path: "mist",)
 open(STDERR, ">/dev/null");
 
 # redirect STDOUT to STDERR (gdialog direct output to STDERR by default)
 open(STDOUT, ">&ORG_STDERR");
 
-# execute the constructed zenity command line
+# execute the constructed xenity command line
 
 # perl doc: The return value of system() is the exit status of the
 #program as returned by the wait() call. To get the actual exit value

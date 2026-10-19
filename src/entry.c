@@ -24,16 +24,16 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 
-static void zenity_entry_dialog_response (
+static void xenity_entry_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 
 static GtkWidget *entry;
 static gint n_entries = 0;
 
 static void
-zenity_entry_fill_entries (GSList **entries, const gchar **args) {
+xenity_entry_fill_entries (GSList **entries, const gchar **args) {
 	gint i = 0;
 
 	while (args[i] != NULL) {
@@ -43,12 +43,12 @@ zenity_entry_fill_entries (GSList **entries, const gchar **args) {
 }
 
 static void
-zenity_entry_combo_activate_default (GtkEntry *entry, gpointer window) {
+xenity_entry_combo_activate_default (GtkEntry *entry, gpointer window) {
 	gtk_window_activate_default (GTK_WINDOW (window));
 }
 
 void
-zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
+xenity_entry (XenityData *data, XenityEntryData *entry_data) {
 	GtkBuilder *builder = NULL;
 	GtkWidget *dialog;
 	GtkWidget *button;
@@ -57,28 +57,28 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
 	GSList *tmp;
 	GObject *vbox;
 
-	builder = zenity_util_load_ui_file ("zenity_entry_dialog", NULL);
+	builder = xenity_util_load_ui_file ("xenity_entry_dialog", NULL);
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	gtk_builder_connect_signals (builder, NULL);
 
 	dialog =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_entry_dialog"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_entry_dialog"));
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_entry_dialog_response),
+		G_CALLBACK (xenity_entry_dialog_response),
 		data);
 
 	if (data->dialog_title)
 		gtk_window_set_title (GTK_WINDOW (dialog), data->dialog_title);
 
-	zenity_util_set_window_icon (
-		dialog, data->window_icon, ZENITY_IMAGE_FULLPATH ("zenity-entry.png"));
+	xenity_util_set_window_icon (
+		dialog, data->window_icon, XENITY_IMAGE_FULLPATH ("xenity-entry.png"));
 
 	if (data->width > -1 || data->height > -1)
 		gtk_window_set_default_size (
@@ -98,17 +98,17 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
 
 	if (data->ok_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_entry_ok_button"));
+			gtk_builder_get_object (builder, "xenity_entry_ok_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->ok_label);
 	}
 
 	if (data->cancel_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_entry_cancel_button"));
+			gtk_builder_get_object (builder, "xenity_entry_cancel_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->cancel_label);
 	}
 
-	text = gtk_builder_get_object (builder, "zenity_entry_text");
+	text = gtk_builder_get_object (builder, "xenity_entry_text");
 
 	if (entry_data->dialog_text)
 		gtk_label_set_text_with_mnemonic (
@@ -116,7 +116,7 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
 
 	vbox = gtk_builder_get_object (builder, "vbox4");
 
-	zenity_entry_fill_entries (&entries, entry_data->data);
+	xenity_entry_fill_entries (&entries, entry_data->data);
 
 	/* The argv strings we have left will NOT include the first entry_text,
 	 * which is defined at entry_data->entry_text. So we need to increment
@@ -141,7 +141,7 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
 
 		g_signal_connect (gtk_bin_get_child (GTK_BIN (entry)),
 			"activate",
-			G_CALLBACK (zenity_entry_combo_activate_default),
+			G_CALLBACK (xenity_entry_combo_activate_default),
 			GTK_WINDOW (dialog));
 	} else {
 		entry = gtk_entry_new ();
@@ -163,11 +163,11 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
 
 	g_object_unref (builder);
 
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -175,7 +175,7 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data) {
 }
 
 static void
-zenity_entry_dialog_output (void) {
+xenity_entry_dialog_output (void) {
 	const gchar *text;
 	if (n_entries > 1)
 		text = gtk_combo_box_text_get_active_text (GTK_COMBO_BOX_TEXT (entry));
@@ -187,29 +187,29 @@ zenity_entry_dialog_output (void) {
 }
 
 static void
-zenity_entry_dialog_response (GtkWidget *widget, int response, gpointer data) {
-	ZenityData *zen_data = data;
+xenity_entry_dialog_response (GtkWidget *widget, int response, gpointer data) {
+	XenityData *zen_data = data;
 
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_entry_dialog_output ();
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_entry_dialog_output ();
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zenity_entry_dialog_output ();
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+		case XENITY_TIMEOUT:
+			xenity_entry_dialog_output ();
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_TIMEOUT);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 	gtk_main_quit ();

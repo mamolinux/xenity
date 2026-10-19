@@ -8,7 +8,7 @@
   </info>
   <title>List Dialog</title>
     <p>
-	Use the <cmd>--list</cmd> option to create a list dialog. <app>Zenity</app> returns the entries in the first column of text of selected rows to standard output.
+	Use the <cmd>--list</cmd> option to create a list dialog. <app>Xenity</app> returns the entries in the first column of text of selected rows to standard output.
     </p>
 
     <p>
@@ -70,7 +70,7 @@
 <code>
 #!/bin/sh
 
-zenity --list \
+xenity --list \
   --title="Choose the Bugs You Wish to View" \
   --column="Bug Number" --column="Severity" --column="Description" \
     992383 Normal "GtkTreeView crashes on multiple selections" \
@@ -81,7 +81,7 @@ zenity --list \
 
     <figure>
       <title>List Dialog Example</title>
-      <desc><app>Zenity</app> list dialog example</desc>
-      <media type="image" mime="image/png" src="figures/zenity-list-screenshot.png"/>
+      <desc><app>Xenity</app> list dialog example</desc>
+      <media type="image" mime="image/png" src="figures/xenity-list-screenshot.png"/>
     </figure>
 </page>

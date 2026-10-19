@@ -18,14 +18,14 @@
 <code>
 #!/bin/bash
 
-zenity --error \
+xenity --error \
 --text="Could not find /var/log/syslog."
 </code>
 
 
       <figure>
         <title>Error Dialog Example</title>
-        <desc><app>Zenity</app> error dialog example</desc>
-        <media type="image" mime="image/png" src="figures/zenity-error-screenshot.png"/>
+        <desc><app>Xenity</app> error dialog example</desc>
+        <media type="image" mime="image/png" src="figures/xenity-error-screenshot.png"/>
       </figure>
 </page>

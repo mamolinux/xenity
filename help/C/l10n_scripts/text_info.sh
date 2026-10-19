@@ -1,11 +1,11 @@
 #!/bin/sh
 
-FILE=`zenity --file-selection \
+FILE=`xenity --file-selection \
   --title="Select a File"`
 
 case $? in
          0)
-                zenity --text-info \
+                xenity --text-info \
                   --title=$FILE \
                   --filename=$FILE \
                   --editable 2>/tmp/tmp.txt;;

@@ -60,7 +60,7 @@
 <code>
 #!/bin/sh
 
-VALUE=`zenity --scale --text="Select window transparency." --value=50`
+VALUE=`xenity --scale --text="Select window transparency." --value=50`
 
 case $? in
          0)
@@ -74,8 +74,8 @@ esac
 
   <figure>
     <title>Scale Dialog Example</title>
-    <desc><app>Zenity</app> scale dialog example</desc>
-    <media type="image" mime="image/png" src="figures/zenity-scale-screenshot.png"/>
+    <desc><app>Xenity</app> scale dialog example</desc>
+    <media type="image" mime="image/png" src="figures/xenity-scale-screenshot.png"/>
   </figure>
 
 </page>

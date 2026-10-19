@@ -24,13 +24,13 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 
-static void zenity_msg_dialog_response (
+static void xenity_msg_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 static void
-zenity_msg_construct_question_dialog (
-	GtkWidget *dialog, ZenityMsgData *msg_data, ZenityData *data) {
+xenity_msg_construct_question_dialog (
+	GtkWidget *dialog, XenityMsgData *msg_data, XenityData *data) {
 
 	GtkWidget *cancel_button, *ok_button;
 
@@ -52,7 +52,7 @@ zenity_msg_construct_question_dialog (
 }
 
 static void
-zenity_label_widget_clipboard_selection (GtkWidget *widget) {
+xenity_label_widget_clipboard_selection (GtkWidget *widget) {
 	/* Workaround hotfix for suspected toolkit issue:
 	   since focus change of the dialog's focussed widget (text)
 	   somehow currently chooses to destroy
@@ -76,7 +76,7 @@ zenity_label_widget_clipboard_selection (GtkWidget *widget) {
 }
 
 void
-zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
+xenity_msg (XenityData *data, XenityMsgData *msg_data) {
 	GtkBuilder *builder;
 	GtkWidget *dialog;
 	GtkWidget *ok_button;
@@ -84,44 +84,44 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
 	GObject *image;
 
 	switch (msg_data->mode) {
-		case ZENITY_MSG_WARNING:
-			builder = zenity_util_load_ui_file ("zenity_warning_dialog", NULL);
+		case XENITY_MSG_WARNING:
+			builder = xenity_util_load_ui_file ("xenity_warning_dialog", NULL);
 			dialog = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_warning_dialog"));
-			text = gtk_builder_get_object (builder, "zenity_warning_text");
-			image = gtk_builder_get_object (builder, "zenity_warning_image");
+				gtk_builder_get_object (builder, "xenity_warning_dialog"));
+			text = gtk_builder_get_object (builder, "xenity_warning_text");
+			image = gtk_builder_get_object (builder, "xenity_warning_image");
 			ok_button = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_warning_ok_button"));
+				gtk_builder_get_object (builder, "xenity_warning_ok_button"));
 			break;
 
-		case ZENITY_MSG_QUESTION:
-		case ZENITY_MSG_SWITCH:
-			builder = zenity_util_load_ui_file ("zenity_question_dialog", NULL);
+		case XENITY_MSG_QUESTION:
+		case XENITY_MSG_SWITCH:
+			builder = xenity_util_load_ui_file ("xenity_question_dialog", NULL);
 			dialog = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_question_dialog"));
-			text = gtk_builder_get_object (builder, "zenity_question_text");
-			image = gtk_builder_get_object (builder, "zenity_question_image");
+				gtk_builder_get_object (builder, "xenity_question_dialog"));
+			text = gtk_builder_get_object (builder, "xenity_question_text");
+			image = gtk_builder_get_object (builder, "xenity_question_image");
 			ok_button = NULL;
 			break;
 
-		case ZENITY_MSG_ERROR:
-			builder = zenity_util_load_ui_file ("zenity_error_dialog", NULL);
+		case XENITY_MSG_ERROR:
+			builder = xenity_util_load_ui_file ("xenity_error_dialog", NULL);
 			dialog = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_error_dialog"));
-			text = gtk_builder_get_object (builder, "zenity_error_text");
-			image = gtk_builder_get_object (builder, "zenity_error_image");
+				gtk_builder_get_object (builder, "xenity_error_dialog"));
+			text = gtk_builder_get_object (builder, "xenity_error_text");
+			image = gtk_builder_get_object (builder, "xenity_error_image");
 			ok_button = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_error_ok_button"));
+				gtk_builder_get_object (builder, "xenity_error_ok_button"));
 			break;
 
-		case ZENITY_MSG_INFO:
-			builder = zenity_util_load_ui_file ("zenity_info_dialog", NULL);
+		case XENITY_MSG_INFO:
+			builder = xenity_util_load_ui_file ("xenity_info_dialog", NULL);
 			dialog = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_info_dialog"));
-			text = gtk_builder_get_object (builder, "zenity_info_text");
-			image = gtk_builder_get_object (builder, "zenity_info_image");
+				gtk_builder_get_object (builder, "xenity_info_dialog"));
+			text = gtk_builder_get_object (builder, "xenity_info_text");
+			image = gtk_builder_get_object (builder, "xenity_info_image");
 			ok_button = GTK_WIDGET (
-				gtk_builder_get_object (builder, "zenity_info_ok_button"));
+				gtk_builder_get_object (builder, "xenity_info_ok_button"));
 			break;
 
 		default:
@@ -144,13 +144,13 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
 	}
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_msg_dialog_response),
+		G_CALLBACK (xenity_msg_dialog_response),
 		data);
 
 	gtk_builder_connect_signals (builder, NULL);
@@ -165,29 +165,29 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
 	}
 
 	switch (msg_data->mode) {
-		case ZENITY_MSG_WARNING:
-			zenity_util_set_window_icon_from_icon_name (
+		case XENITY_MSG_WARNING:
+			xenity_util_set_window_icon_from_icon_name (
 				dialog, data->window_icon, "dialog-warning");
 			break;
 
-		case ZENITY_MSG_QUESTION:
-			zenity_util_set_window_icon_from_icon_name (
+		case XENITY_MSG_QUESTION:
+			xenity_util_set_window_icon_from_icon_name (
 				dialog, data->window_icon, "dialog-question");
-			zenity_msg_construct_question_dialog (dialog, msg_data, data);
+			xenity_msg_construct_question_dialog (dialog, msg_data, data);
 			break;
 
-		case ZENITY_MSG_SWITCH:
-			zenity_util_set_window_icon_from_icon_name (
+		case XENITY_MSG_SWITCH:
+			xenity_util_set_window_icon_from_icon_name (
 				dialog, data->window_icon, "dialog-question");
 			break;
 
-		case ZENITY_MSG_ERROR:
-			zenity_util_set_window_icon_from_icon_name (
+		case XENITY_MSG_ERROR:
+			xenity_util_set_window_icon_from_icon_name (
 				dialog, data->window_icon, "dialog-error");
 			break;
 
-		case ZENITY_MSG_INFO:
-			zenity_util_set_window_icon_from_icon_name (
+		case XENITY_MSG_INFO:
+			xenity_util_set_window_icon_from_icon_name (
 				dialog, data->window_icon, "dialog-information");
 			break;
 
@@ -233,7 +233,7 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
 		else
 			gtk_label_set_markup (
 				GTK_LABEL (text), g_strcompress (msg_data->dialog_text));
-		zenity_label_widget_clipboard_selection (GTK_WIDGET (text));
+		xenity_label_widget_clipboard_selection (GTK_WIDGET (text));
 	}
 
 	if (msg_data->ellipsize)
@@ -246,11 +246,11 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
 	if (msg_data->no_wrap)
 		gtk_label_set_line_wrap (GTK_LABEL (text), FALSE);
 
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			NULL);
 	}
 
@@ -260,23 +260,23 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data) {
 }
 
 static void
-zenity_msg_dialog_response (GtkWidget *widget, int response, gpointer data) {
-	ZenityData *zen_data = data;
+xenity_msg_dialog_response (GtkWidget *widget, int response, gpointer data) {
+	XenityData *zen_data = data;
 
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 	gtk_main_quit ();

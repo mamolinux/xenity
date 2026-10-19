@@ -27,29 +27,29 @@
   <code>
   #!/bin/sh
 
-  zenity --notification\
+  xenity --notification\
     --window-icon="info" \
     --text="There are system updates necessary!"
   </code>
 
   <figure>
     <title>Notification Icon Example</title>
-    <desc><app>Zenity</app> notification icon example</desc>
-    <media type="image" mime="image/png" src="figures/zenity-notification-screenshot.png"/>
+    <desc><app>Xenity</app> notification icon example</desc>
+    <media type="image" mime="image/png" src="figures/xenity-notification-screenshot.png"/>
   </figure>
 
   <p>The following example script shows how to create a notification icon along with <cmd>--listen</cmd>:</p>
   <code>
   #!/bin/sh
-  cat &#60;&#60;EOH| zenity --notification --listen
+  cat &#60;&#60;EOH| xenity --notification --listen
   message: this is the message text
   EOH
   </code>
 
   <figure>
     <title>Notification Icon with <cmd>--listen</cmd> Example</title>
-    <desc><app>Zenity</app> notification with <cmd>--listen</cmd> example</desc>
-    <media type="image" mime="image/png" src="figures/zenity-notification-listen-screenshot.png"/>
+    <desc><app>Xenity</app> notification with <cmd>--listen</cmd> example</desc>
+    <media type="image" mime="image/png" src="figures/xenity-notification-listen-screenshot.png"/>
   </figure>
 
 </page>

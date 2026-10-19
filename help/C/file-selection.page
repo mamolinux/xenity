@@ -8,7 +8,7 @@
   </info>
   <title>File Selection Dialog</title>
     <p>
-	Use the <cmd>--file-selection</cmd> option to create a file selection dialog. <app>Zenity</app> returns the selected files or directories to standard 
+	Use the <cmd>--file-selection</cmd> option to create a file selection dialog. <app>Xenity</app> returns the selected files or directories to standard 
         output. The default mode of the file selection dialog is open.
     </p>
     <p>
@@ -51,7 +51,7 @@
 <code>
 #!/bin/sh
 
-FILE=`zenity --file-selection --title="Select a File"`
+FILE=`xenity --file-selection --title="Select a File"`
 
 case $? in
          0)
@@ -65,7 +65,7 @@ esac
 
     <figure>
       <title>File Selection Dialog Example</title>
-      <desc><app>Zenity</app> file selection dialog example</desc>
-      <media type="image" mime="image/png" src="figures/zenity-fileselection-screenshot.png"/>
+      <desc><app>Xenity</app> file selection dialog example</desc>
+      <media type="image" mime="image/png" src="figures/xenity-fileselection-screenshot.png"/>
     </figure>
 </page>

@@ -1,5 +1,5 @@
-#ifndef ZENITY_H
-#define ZENITY_H
+#ifndef XENITY_H
+#define XENITY_H
 
 #include <gtk/gtk.h>
 
@@ -25,14 +25,14 @@ typedef struct {
 	gint timeout_delay;
 	gboolean modal;
 	guintptr attach;
-} ZenityData;
+} XenityData;
 
 typedef enum {
-	ZENITY_OK,
-	ZENITY_CANCEL,
-	ZENITY_ESC,
-	ZENITY_ERROR,
-	ZENITY_EXTRA,
+	XENITY_OK,
+	XENITY_CANCEL,
+	XENITY_ESC,
+	XENITY_ERROR,
+	XENITY_EXTRA,
 	/* Previously, this was not specified to any value, which could cause it to
 	 * clash with the custom response ID that happened to match it. We could set
 	 * this to a negative value tha doesn't clash with one of GtkDialog's
@@ -40,8 +40,8 @@ typedef enum {
 	 * API at this stage -- but technically negative values are reserved for the
 	 * library and positive values for applications, according to gtkdialog.c
 	 */
-	ZENITY_TIMEOUT = INT_MAX
-} ZenityExitCode;
+	XENITY_TIMEOUT = INT_MAX
+} XenityExitCode;
 
 typedef struct {
 	gchar *dialog_text;
@@ -49,14 +49,14 @@ typedef struct {
 	gint month;
 	gint year;
 	gchar *date_format;
-} ZenityCalendarData;
+} XenityCalendarData;
 
 typedef enum {
-	ZENITY_MSG_WARNING,
-	ZENITY_MSG_QUESTION,
-	ZENITY_MSG_SWITCH,
-	ZENITY_MSG_ERROR,
-	ZENITY_MSG_INFO
+	XENITY_MSG_WARNING,
+	XENITY_MSG_QUESTION,
+	XENITY_MSG_SWITCH,
+	XENITY_MSG_ERROR,
+	XENITY_MSG_INFO
 } MsgMode;
 
 typedef struct {
@@ -67,7 +67,7 @@ typedef struct {
 	gboolean no_markup;
 	gboolean default_cancel;
 	gboolean ellipsize;
-} ZenityMsgData;
+} XenityMsgData;
 
 typedef struct {
 	gchar *dialog_text;
@@ -77,7 +77,7 @@ typedef struct {
 	gint step;
 	gboolean print_partial;
 	gboolean hide_value;
-} ZenityScaleData;
+} XenityScaleData;
 
 typedef struct {
 	gchar *uri;
@@ -87,14 +87,14 @@ typedef struct {
 	gboolean confirm_overwrite;
 	gchar *separator;
 	gchar **filter;
-} ZenityFileData;
+} XenityFileData;
 
 typedef struct {
 	gchar *dialog_text;
 	gchar *entry_text;
 	gboolean hide_text;
 	const gchar **data;
-} ZenityEntryData;
+} XenityEntryData;
 
 typedef struct {
 	gchar *dialog_text;
@@ -105,7 +105,7 @@ typedef struct {
 	gdouble percentage;
 	gboolean no_cancel;
 	gboolean time_remaining;
-} ZenityProgressData;
+} XenityProgressData;
 
 typedef struct {
 	gchar *uri;
@@ -120,7 +120,7 @@ typedef struct {
 	gboolean no_interaction;
 	gchar *url;
 #endif
-} ZenityTextData;
+} XenityTextData;
 
 typedef struct {
 	gchar *dialog_text;
@@ -136,20 +136,20 @@ typedef struct {
 	gchar *print_column;
 	gchar *hide_column;
 	const gchar **data;
-} ZenityTreeData;
+} XenityTreeData;
 
 #ifdef HAVE_LIBNOTIFY
 typedef struct {
 	gchar *notification_text;
 	gboolean listen;
 	gchar **notification_hints;
-} ZenityNotificationData;
+} XenityNotificationData;
 #endif
 
 typedef struct {
 	gchar *color;
 	gboolean show_palette;
-} ZenityColorData;
+} XenityColorData;
 
 typedef struct {
 	GSList *list;
@@ -162,49 +162,49 @@ typedef struct {
 	gchar *date_format;
 	//  gchar *hide_column;
 	gboolean show_header;
-} ZenityFormsData;
+} XenityFormsData;
 
 typedef enum {
-	ZENITY_FORMS_ENTRY,
-	ZENITY_FORMS_PASSWORD,
-	ZENITY_FORMS_CALENDAR,
-	ZENITY_FORMS_LIST,
-	ZENITY_FORMS_COMBO
-} ZenityFormsType;
+	XENITY_FORMS_ENTRY,
+	XENITY_FORMS_PASSWORD,
+	XENITY_FORMS_CALENDAR,
+	XENITY_FORMS_LIST,
+	XENITY_FORMS_COMBO
+} XenityFormsType;
 
 typedef struct {
 	gchar *option_value;
-	ZenityFormsType type;
+	XenityFormsType type;
 	GtkWidget *forms_widget;
-} ZenityFormsValue;
+} XenityFormsValue;
 
 typedef struct {
 	gboolean username;
 	gchar *password;
 	GtkWidget *entry_username;
 	GtkWidget *entry_password;
-} ZenityPasswordData;
+} XenityPasswordData;
 
-void zenity_calendar (ZenityData *data, ZenityCalendarData *calendar_data);
-void zenity_msg (ZenityData *data, ZenityMsgData *msg_data);
-void zenity_fileselection (ZenityData *data, ZenityFileData *file_data);
-void zenity_entry (ZenityData *data, ZenityEntryData *entry_data);
-void zenity_progress (ZenityData *data, ZenityProgressData *progress_data);
-void zenity_text (ZenityData *data, ZenityTextData *text_data);
-void zenity_tree (ZenityData *data, ZenityTreeData *tree_data);
+void xenity_calendar (XenityData *data, XenityCalendarData *calendar_data);
+void xenity_msg (XenityData *data, XenityMsgData *msg_data);
+void xenity_fileselection (XenityData *data, XenityFileData *file_data);
+void xenity_entry (XenityData *data, XenityEntryData *entry_data);
+void xenity_progress (XenityData *data, XenityProgressData *progress_data);
+void xenity_text (XenityData *data, XenityTextData *text_data);
+void xenity_tree (XenityData *data, XenityTreeData *tree_data);
 #ifdef HAVE_LIBNOTIFY
-void zenity_notification (
-	ZenityData *data, ZenityNotificationData *notification_data);
+void xenity_notification (
+	XenityData *data, XenityNotificationData *notification_data);
 #endif
 
-void zenity_colorselection (
-	ZenityData *data, ZenityColorData *notification_data);
-void zenity_scale (ZenityData *data, ZenityScaleData *scale_data);
-void zenity_about (ZenityData *data);
+void xenity_colorselection (
+	XenityData *data, XenityColorData *notification_data);
+void xenity_scale (XenityData *data, XenityScaleData *scale_data);
+void xenity_about (XenityData *data);
 
-void zenity_password_dialog (
-	ZenityData *data, ZenityPasswordData *password_data);
-void zenity_forms_dialog (ZenityData *data, ZenityFormsData *forms_data);
+void xenity_password_dialog (
+	XenityData *data, XenityPasswordData *password_data);
+void xenity_forms_dialog (XenityData *data, XenityFormsData *forms_data);
 G_END_DECLS
 
-#endif /* ZENITY_H */
+#endif /* XENITY_H */

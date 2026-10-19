@@ -18,14 +18,14 @@
 <code>
 #!/bin/bash
 
-zenity --info \
+xenity --info \
 --text="Merge complete. Updated 3 of 10 files."
 </code>
 
 
       <figure>
         <title>Information Dialog Example</title>
-        <desc><app>Zenity</app> information dialog example</desc>
-        <media type="image" mime="image/png" src="figures/zenity-information-screenshot.png"/>
+        <desc><app>Xenity</app> information dialog example</desc>
+        <media type="image" mime="image/png" src="figures/xenity-information-screenshot.png"/>
       </figure>
 </page>

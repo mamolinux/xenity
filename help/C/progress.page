@@ -12,7 +12,7 @@
     </p>
 
     <p>
-      <app>Zenity</app> reads data from standard input line by line. If a line is prefixed with #, the text is updated with the text on that line. If a line contains only a number, the percentage is updated with that number.
+      <app>Xenity</app> reads data from standard input line by line. If a line is prefixed with #, the text is updated with the text on that line. If a line contains only a number, the percentage is updated with that number.
     </p>
 	
     <p>
@@ -60,13 +60,13 @@ echo "75" ; sleep 1
 echo "# Rebooting system" ; sleep 1
 echo "100" ; sleep 1
 ) |
-zenity --progress \
+xenity --progress \
   --title="Update System Logs" \
   --text="Scanning mail logs..." \
   --percentage=0
 
 if [ "$?" = -1 ] ; then
-        zenity --error \
+        xenity --error \
           --text="Update canceled."
 fi
 </code>
@@ -74,7 +74,7 @@ fi
 
     <figure>
       <title>Progress Dialog Example</title>
-      <desc><app>Zenity</app> progress dialog example</desc>
-      <media type="image" mime="image/png" src="figures/zenity-progress-screenshot.png"/>
+      <desc><app>Xenity</app> progress dialog example</desc>
+      <media type="image" mime="image/png" src="figures/xenity-progress-screenshot.png"/>
     </figure>
 </page>

@@ -23,16 +23,16 @@
 
 #include "config.h"
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <string.h>
 
-static ZenityData *zen_data;
+static XenityData *zen_data;
 static GSList *selected;
-static void zenity_forms_dialog_response (
+static void xenity_forms_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 
 static void
-zenity_forms_dialog_get_selected (GtkTreeModel *model, GtkTreePath *path_buf,
+xenity_forms_dialog_get_selected (GtkTreeModel *model, GtkTreePath *path_buf,
 	GtkTreeIter *iter, GtkTreeView *tree_view) {
 	gint n_columns = 0;
 	gint i = 0;
@@ -49,8 +49,8 @@ zenity_forms_dialog_get_selected (GtkTreeModel *model, GtkTreePath *path_buf,
 }
 
 static GtkWidget *
-zenity_forms_create_and_fill_combo (
-	ZenityFormsData *forms_data, int combo_number) {
+xenity_forms_create_and_fill_combo (
+	XenityFormsData *forms_data, int combo_number) {
 	GtkListStore *list_store;
 	GtkWidget *combo_box;
 	GtkCellRenderer *renderer;
@@ -90,8 +90,8 @@ zenity_forms_create_and_fill_combo (
 }
 
 static GtkWidget *
-zenity_forms_create_and_fill_list (
-	ZenityFormsData *forms_data, int list_number, gchar *header) {
+xenity_forms_create_and_fill_list (
+	XenityFormsData *forms_data, int list_number, gchar *header) {
 	GtkListStore *list_store;
 	GtkWidget *tree_view;
 	GtkWidget *scrolled_window;
@@ -187,7 +187,7 @@ zenity_forms_create_and_fill_list (
 }
 
 void
-zenity_forms_dialog (ZenityData *data, ZenityFormsData *forms_data) {
+xenity_forms_dialog (XenityData *data, XenityFormsData *forms_data) {
 	GtkBuilder *builder = NULL;
 	GtkWidget *dialog;
 	GtkWidget *grid;
@@ -202,21 +202,21 @@ zenity_forms_dialog (ZenityData *data, ZenityFormsData *forms_data) {
 
 	zen_data = data;
 
-	builder = zenity_util_load_ui_file ("zenity_forms_dialog", NULL);
+	builder = xenity_util_load_ui_file ("xenity_forms_dialog", NULL);
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	gtk_builder_connect_signals (builder, NULL);
 
 	dialog =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_forms_dialog"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_forms_dialog"));
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_forms_dialog_response),
+		G_CALLBACK (xenity_forms_dialog_response),
 		forms_data);
 
 	if (data->dialog_title)
@@ -237,62 +237,62 @@ zenity_forms_dialog (ZenityData *data, ZenityFormsData *forms_data) {
 
 	if (data->ok_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_forms_ok_button"));
+			gtk_builder_get_object (builder, "xenity_forms_ok_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->ok_label);
 	}
 
 	if (data->cancel_label) {
 		button = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_forms_cancel_button"));
+			gtk_builder_get_object (builder, "xenity_forms_cancel_button"));
 		gtk_button_set_label (GTK_BUTTON (button), data->cancel_label);
 	}
 
-	text = GTK_WIDGET (gtk_builder_get_object (builder, "zenity_forms_text"));
+	text = GTK_WIDGET (gtk_builder_get_object (builder, "xenity_forms_text"));
 
 	if (forms_data->dialog_text)
 		gtk_label_set_markup (
 			GTK_LABEL (text), g_strcompress (forms_data->dialog_text));
 
-	grid = GTK_WIDGET (gtk_builder_get_object (builder, "zenity_forms_grid"));
+	grid = GTK_WIDGET (gtk_builder_get_object (builder, "xenity_forms_grid"));
 
 	for (tmp = forms_data->list; tmp; tmp = tmp->next) {
-		ZenityFormsValue *zenity_value = (ZenityFormsValue *) tmp->data;
+		XenityFormsValue *xenity_value = (XenityFormsValue *) tmp->data;
 		GtkWidget *label;
 
-		label = gtk_label_new (zenity_value->option_value);
+		label = gtk_label_new (xenity_value->option_value);
 		gtk_widget_set_halign (label, GTK_ALIGN_START);
 		gtk_grid_attach (GTK_GRID (grid), label, 0, i, 1, 1);
 
-		switch (zenity_value->type) {
-			case ZENITY_FORMS_ENTRY:
-				zenity_value->forms_widget = gtk_entry_new ();
+		switch (xenity_value->type) {
+			case XENITY_FORMS_ENTRY:
+				xenity_value->forms_widget = gtk_entry_new ();
 				break;
-			case ZENITY_FORMS_PASSWORD:
-				zenity_value->forms_widget = gtk_entry_new ();
+			case XENITY_FORMS_PASSWORD:
+				xenity_value->forms_widget = gtk_entry_new ();
 				gtk_entry_set_visibility (
-					GTK_ENTRY (zenity_value->forms_widget), FALSE);
+					GTK_ENTRY (xenity_value->forms_widget), FALSE);
 				break;
-			case ZENITY_FORMS_CALENDAR:
-				zenity_value->forms_widget = gtk_calendar_new ();
+			case XENITY_FORMS_CALENDAR:
+				xenity_value->forms_widget = gtk_calendar_new ();
 				break;
-			case ZENITY_FORMS_LIST:
-				zenity_value->forms_widget = zenity_forms_create_and_fill_list (
-					forms_data, list_count, zenity_value->option_value);
+			case XENITY_FORMS_LIST:
+				xenity_value->forms_widget = xenity_forms_create_and_fill_list (
+					forms_data, list_count, xenity_value->option_value);
 				list_count++;
 				break;
-			case ZENITY_FORMS_COMBO:
-				zenity_value->forms_widget =
-					zenity_forms_create_and_fill_combo (
+			case XENITY_FORMS_COMBO:
+				xenity_value->forms_widget =
+					xenity_forms_create_and_fill_combo (
 						forms_data, combo_count);
 				combo_count++;
 				break;
 			default:
-				zenity_value->forms_widget = gtk_entry_new ();
+				xenity_value->forms_widget = gtk_entry_new ();
 				break;
 		}
 
 		gtk_grid_attach_next_to (GTK_GRID (grid),
-			GTK_WIDGET (zenity_value->forms_widget),
+			GTK_WIDGET (xenity_value->forms_widget),
 			label,
 			GTK_POS_RIGHT,
 			1,
@@ -307,7 +307,7 @@ zenity_forms_dialog (ZenityData *data, ZenityFormsData *forms_data) {
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -315,7 +315,7 @@ zenity_forms_dialog (ZenityData *data, ZenityFormsData *forms_data) {
 }
 
 static void
-zenity_forms_dialog_output (ZenityFormsData *forms_data) {
+xenity_forms_dialog_output (XenityFormsData *forms_data) {
 	GSList *tmp, *tmp2;
 	guint day, year, month;
 	GDate *date = NULL;
@@ -326,22 +326,22 @@ zenity_forms_dialog_output (ZenityFormsData *forms_data) {
 	GtkTreeIter iter;
 
 	for (tmp = forms_data->list; tmp; tmp = tmp->next) {
-		ZenityFormsValue *zenity_value = (ZenityFormsValue *) tmp->data;
-		switch (zenity_value->type) {
-			case ZENITY_FORMS_PASSWORD:
-			case ZENITY_FORMS_ENTRY:
+		XenityFormsValue *xenity_value = (XenityFormsValue *) tmp->data;
+		switch (xenity_value->type) {
+			case XENITY_FORMS_PASSWORD:
+			case XENITY_FORMS_ENTRY:
 				g_print ("%s",
 					gtk_entry_get_text (
-						GTK_ENTRY (zenity_value->forms_widget)));
+						GTK_ENTRY (xenity_value->forms_widget)));
 				break;
-			case ZENITY_FORMS_LIST:
+			case XENITY_FORMS_LIST:
 				selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (
-					gtk_bin_get_child (GTK_BIN (zenity_value->forms_widget))));
+					gtk_bin_get_child (GTK_BIN (xenity_value->forms_widget))));
 				gtk_tree_selection_selected_foreach (selection,
 					(GtkTreeSelectionForeachFunc)
-						zenity_forms_dialog_get_selected,
+						xenity_forms_dialog_get_selected,
 					GTK_TREE_VIEW (gtk_bin_get_child (
-						GTK_BIN (zenity_value->forms_widget))));
+						GTK_BIN (xenity_value->forms_widget))));
 
 				for (tmp2 = selected; tmp2; tmp2 = tmp2->next) {
 					if (tmp->next != NULL) {
@@ -354,9 +354,9 @@ zenity_forms_dialog_output (ZenityFormsData *forms_data) {
 				selected = NULL;
 
 				break;
-			case ZENITY_FORMS_CALENDAR:
+			case XENITY_FORMS_CALENDAR:
 				gtk_calendar_get_date (
-					GTK_CALENDAR (zenity_value->forms_widget),
+					GTK_CALENDAR (xenity_value->forms_widget),
 					&day,
 					&month,
 					&year);
@@ -365,11 +365,11 @@ zenity_forms_dialog_output (ZenityFormsData *forms_data) {
 					time_string, 127, forms_data->date_format, date);
 				g_print ("%s", time_string);
 				break;
-			case ZENITY_FORMS_COMBO:
+			case XENITY_FORMS_COMBO:
 				if (gtk_combo_box_get_active_iter (
-						GTK_COMBO_BOX (zenity_value->forms_widget), &iter)) {
+						GTK_COMBO_BOX (xenity_value->forms_widget), &iter)) {
 					list_store = GTK_LIST_STORE (gtk_combo_box_get_model (
-						GTK_COMBO_BOX (zenity_value->forms_widget)));
+						GTK_COMBO_BOX (xenity_value->forms_widget)));
 					gtk_tree_model_get (GTK_TREE_MODEL (list_store),
 						&iter,
 						0,
@@ -390,29 +390,29 @@ zenity_forms_dialog_output (ZenityFormsData *forms_data) {
 }
 
 static void
-zenity_forms_dialog_response (GtkWidget *widget, int response, gpointer data) {
-	ZenityFormsData *forms_data = (ZenityFormsData *) data;
+xenity_forms_dialog_response (GtkWidget *widget, int response, gpointer data) {
+	XenityFormsData *forms_data = (XenityFormsData *) data;
 
 	switch (response) {
 		case GTK_RESPONSE_OK:
-			zenity_forms_dialog_output (forms_data);
-			zenity_util_exit_code_with_data (ZENITY_OK, zen_data);
+			xenity_forms_dialog_output (forms_data);
+			xenity_util_exit_code_with_data (XENITY_OK, zen_data);
 			break;
 
 		case GTK_RESPONSE_CANCEL:
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_CANCEL);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zenity_forms_dialog_output (forms_data);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+		case XENITY_TIMEOUT:
+			xenity_forms_dialog_output (forms_data);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_TIMEOUT);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_ESC);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_ESC);
 			break;
 	}
 

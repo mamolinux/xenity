@@ -59,7 +59,7 @@
 # You must place file "COPYING" in same folder of this script.
 FILE=`dirname $0`/COPYING
 
-zenity --text-info \
+xenity --text-info \
        --title="License" \
        --filename=$FILE \
        --checkbox="I read and accept the terms."
@@ -80,7 +80,7 @@ esac
 
     <figure>
       <title>Text Information Dialog Example</title>
-      <desc><app>Zenity</app> text information dialog example</desc>
-      <media type="image" mime="image/png" src="figures/zenity-text-screenshot.png"/>
+      <desc><app>Xenity</app> text information dialog example</desc>
+      <media type="image" mime="image/png" src="figures/xenity-text-screenshot.png"/>
     </figure>
 </page>

@@ -2,11 +2,10 @@
 #
 # Modifications should be made to debian/control.in instead.
 # This file is regenerated automatically in the clean target.
-Source: zenity
+Source: xenity
 Section: gnome
 Priority: optional
-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
-Uploaders: Jeremy Bicha <jbicha@ubuntu.com>, Laurent Bigonville <bigon@debian.org>, Michael Biebl <biebl@debian.org>, Sebastien Bacher <seb128@debian.org>
+Maintainer: Clement Lefebvre <root@linuxmint.com>
 Build-Depends: debhelper-compat (= 13),
                dh-sequence-gnome,
                itstool,
@@ -17,32 +16,30 @@ Build-Depends: debhelper-compat (= 13),
                meson (>= 0.53.0)
 Rules-Requires-Root: no
 Standards-Version: 4.6.2
-Vcs-Browser: https://salsa.debian.org/gnome-team/zenity
-Vcs-Git: https://salsa.debian.org/gnome-team/zenity.git
 Homepage: https://wiki.gnome.org/Projects/Zenity
 
-Package: zenity
+Package: xenity
 Architecture: any
 Multi-Arch: foreign
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         zenity-common (>= ${source:Version})
+         xenity-common (>= ${source:Version})
 Description: Display graphical dialog boxes from shell scripts
- Zenity allows you to display GTK+ dialogs from shell scripts; it is a
+ Xenity allows you to display GTK+ dialogs from shell scripts; it is a
  rewrite of the `gdialog' command from GNOME 1.
  .
- Zenity includes a gdialog wrapper script so that it can be used with
+ Xenity includes a gdialog wrapper script so that it can be used with
  legacy scripts.
 
-Package: zenity-common
+Package: xenity-common
 Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: Display graphical dialog boxes from shell scripts (common files)
- Zenity allows you to display GTK+ dialogs from shell scripts; it is a
+ Xenity allows you to display GTK+ dialogs from shell scripts; it is a
  rewrite of the `gdialog' command from GNOME 1.
  .
- Zenity includes a gdialog wrapper script so that it can be used with
+ Xenity includes a gdialog wrapper script so that it can be used with
  legacy scripts.
  .
  This package contains architecture independent files.

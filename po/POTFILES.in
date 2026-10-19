@@ -16,4 +16,4 @@ src/scale.c
 src/text.c
 src/tree.c
 src/util.c
-src/zenity.ui
+src/xenity.ui

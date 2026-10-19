@@ -24,22 +24,22 @@
 #include "config.h"
 
 #include "util.h"
-#include "zenity.h"
+#include "xenity.h"
 #include <gio/gio.h>
 
 #ifdef HAVE_WEBKITGTK
 #include <webkit2/webkit2.h>
 #endif
 
-static ZenityTextData *zen_text_data;
+static XenityTextData *zen_text_data;
 
-static void zenity_text_dialog_response (
+static void xenity_text_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
-static void zenity_text_toggle_button (GtkToggleButton *button, gpointer data);
+static void xenity_text_toggle_button (GtkToggleButton *button, gpointer data);
 
 #ifdef HAVE_WEBKITGTK
 static void
-zenity_configure_webkit (WebKitWebView *web_view) {
+xenity_configure_webkit (WebKitWebView *web_view) {
 	WebKitSettings *settings;
 	settings = webkit_web_view_get_settings (web_view);
 	g_object_set (G_OBJECT (settings), "auto-load-images", TRUE, NULL);
@@ -100,7 +100,7 @@ zenity_configure_webkit (WebKitWebView *web_view) {
 	g_object_set (G_OBJECT (settings), "enable-tabs-to-links", FALSE, NULL);
 	g_object_set (G_OBJECT (settings),
 		"user-agent",
-		"Zenity with WebKit (KHTML, like Gecko) support",
+		"Xenity with WebKit (KHTML, like Gecko) support",
 		NULL);
 	/*
 	  Stick to defaults
@@ -112,7 +112,7 @@ zenity_configure_webkit (WebKitWebView *web_view) {
 }
 
 static gboolean
-zenity_text_webview_decision_request (WebKitWebView *web_view,
+xenity_text_webview_decision_request (WebKitWebView *web_view,
 	WebKitPolicyDecision *decision, WebKitPolicyDecisionType type) {
 	if (type == WEBKIT_POLICY_DECISION_TYPE_NAVIGATION_ACTION) {
 		WebKitNavigationPolicyDecision *navigation_decision =
@@ -134,12 +134,12 @@ zenity_text_webview_decision_request (WebKitWebView *web_view,
 }
 
 static void
-zenity_text_webview_load_changed (
+xenity_text_webview_load_changed (
 	WebKitWebView *webkitwebview, WebKitLoadEvent event, gpointer user_data) {
 	if (event == WEBKIT_LOAD_FINISHED) {
 		g_signal_connect (G_OBJECT (webkitwebview),
 			"decide-policy",
-			G_CALLBACK (zenity_text_webview_decision_request),
+			G_CALLBACK (xenity_text_webview_decision_request),
 			NULL);
 	}
 }
@@ -147,7 +147,7 @@ zenity_text_webview_load_changed (
 #endif
 
 static gboolean
-zenity_text_handle_stdin (
+xenity_text_handle_stdin (
 	GIOChannel *channel, GIOCondition condition, gpointer data) {
 	static GtkTextBuffer *buffer;
 	static GtkTextView *text_view;
@@ -175,7 +175,7 @@ zenity_text_handle_stdin (
 
 		if (status != G_IO_STATUS_NORMAL) {
 			if (error) {
-				g_warning ("zenity_text_handle_stdin () : %s", error->message);
+				g_warning ("xenity_text_handle_stdin () : %s", error->message);
 				g_error_free (error);
 				error = NULL;
 			}
@@ -218,18 +218,18 @@ zenity_text_handle_stdin (
 }
 
 static void
-zenity_text_fill_entries_from_stdin (GtkTextView *text_view) {
+xenity_text_fill_entries_from_stdin (GtkTextView *text_view) {
 	GIOChannel *channel;
 
 	channel = g_io_channel_unix_new (0);
 	g_io_channel_set_encoding (channel, "UTF-8", NULL);
 	g_io_channel_set_flags (channel, G_IO_FLAG_NONBLOCK, NULL);
 	g_io_add_watch (
-		channel, G_IO_IN | G_IO_HUP, zenity_text_handle_stdin, text_view);
+		channel, G_IO_IN | G_IO_HUP, xenity_text_handle_stdin, text_view);
 }
 
 void
-zenity_text (ZenityData *data, ZenityTextData *text_data) {
+xenity_text (XenityData *data, XenityTextData *text_data) {
 	GtkBuilder *builder;
 	GtkWidget *dialog;
 	GtkWidget *ok_button;
@@ -247,40 +247,40 @@ zenity_text (ZenityData *data, ZenityTextData *text_data) {
 #endif
 	zen_text_data = text_data;
 	builder =
-		zenity_util_load_ui_file ("zenity_text_dialog", "textbuffer1", NULL);
+		xenity_util_load_ui_file ("xenity_text_dialog", "textbuffer1", NULL);
 
 	if (builder == NULL) {
-		data->exit_code = zenity_util_return_exit_code (ZENITY_ERROR);
+		data->exit_code = xenity_util_return_exit_code (XENITY_ERROR);
 		return;
 	}
 
 	gtk_builder_connect_signals (builder, NULL);
 
 	dialog =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_text_dialog"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_text_dialog"));
 
 	ok_button = GTK_WIDGET (
-		gtk_builder_get_object (builder, "zenity_text_close_button"));
+		gtk_builder_get_object (builder, "xenity_text_close_button"));
 	cancel_button = GTK_WIDGET (
-		gtk_builder_get_object (builder, "zenity_text_cancel_button"));
+		gtk_builder_get_object (builder, "xenity_text_cancel_button"));
 	checkbox =
-		GTK_WIDGET (gtk_builder_get_object (builder, "zenity_text_checkbox"));
+		GTK_WIDGET (gtk_builder_get_object (builder, "xenity_text_checkbox"));
 
 	g_signal_connect (G_OBJECT (dialog),
 		"response",
-		G_CALLBACK (zenity_text_dialog_response),
+		G_CALLBACK (xenity_text_dialog_response),
 		data);
 
 	if (data->dialog_title)
 		gtk_window_set_title (GTK_WINDOW (dialog), data->dialog_title);
 
-	zenity_util_set_window_icon (
-		dialog, data->window_icon, ZENITY_IMAGE_FULLPATH ("zenity-text.png"));
+	xenity_util_set_window_icon (
+		dialog, data->window_icon, XENITY_IMAGE_FULLPATH ("xenity-text.png"));
 
 	gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_CLOSE);
 
 	text_buffer = gtk_text_buffer_new (NULL);
-	text_view = gtk_builder_get_object (builder, "zenity_text_view");
+	text_view = gtk_builder_get_object (builder, "xenity_text_view");
 	gtk_text_view_set_buffer (GTK_TEXT_VIEW (text_view), text_buffer);
 	gtk_text_view_set_editable (GTK_TEXT_VIEW (text_view), text_data->editable);
 
@@ -296,9 +296,9 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 G_GNUC_END_IGNORE_DEPRECATIONS
 
 	if (text_data->uri)
-		zenity_util_fill_file_buffer (text_buffer, text_data->uri);
+		xenity_util_fill_file_buffer (text_buffer, text_data->uri);
 	else
-		zenity_text_fill_entries_from_stdin (GTK_TEXT_VIEW (text_view));
+		xenity_text_fill_entries_from_stdin (GTK_TEXT_VIEW (text_view));
 
 	if (text_data->editable)
 		zen_text_data->buffer = text_buffer;
@@ -327,7 +327,7 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 
 		g_signal_connect (G_OBJECT (checkbox),
 			"toggled",
-			G_CALLBACK (zenity_text_toggle_button),
+			G_CALLBACK (xenity_text_toggle_button),
 			ok_button);
 	}
 
@@ -346,9 +346,9 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 				"is-ephemeral", TRUE,
 				NULL);
 		scrolled_window = GTK_WIDGET (
-			gtk_builder_get_object (builder, "zenity_text_scrolled_window"));
+			gtk_builder_get_object (builder, "xenity_text_scrolled_window"));
 
-		zenity_configure_webkit (WEBKIT_WEB_VIEW (web_kit));
+		xenity_configure_webkit (WEBKIT_WEB_VIEW (web_kit));
 
 		if (text_data->url) {
 			if (!(g_str_has_prefix (text_data->url, "http://") ||
@@ -382,7 +382,7 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 
 		g_signal_connect (G_OBJECT (web_kit),
 			"load-changed",
-			G_CALLBACK (zenity_text_webview_load_changed),
+			G_CALLBACK (xenity_text_webview_load_changed),
 			NULL);
 
 		gtk_widget_destroy (GTK_WIDGET (text_view));
@@ -391,13 +391,13 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	}
 #endif
 
-	zenity_util_show_dialog (dialog, data->attach);
+	xenity_util_show_dialog (dialog, data->attach);
 
 	g_object_unref (builder);
 
 	if (data->timeout_delay > 0) {
 		g_timeout_add_seconds (data->timeout_delay,
-			(GSourceFunc) zenity_util_timeout_handle,
+			(GSourceFunc) xenity_util_timeout_handle,
 			dialog);
 	}
 
@@ -405,14 +405,14 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void
-zenity_text_toggle_button (GtkToggleButton *button, gpointer data) {
+xenity_text_toggle_button (GtkToggleButton *button, gpointer data) {
 	GtkWidget *ok_button = (GtkWidget *) data;
 	gtk_widget_set_sensitive (
 		GTK_WIDGET (ok_button), gtk_toggle_button_get_active (button));
 }
 
 static void
-zenity_text_dialog_output (ZenityData *zen_data) {
+xenity_text_dialog_output (XenityData *zen_data) {
 	if (zen_text_data->editable) {
 		GtkTextIter start, end;
 		gchar *text;
@@ -425,25 +425,25 @@ zenity_text_dialog_output (ZenityData *zen_data) {
 }
 
 static void
-zenity_text_dialog_response (GtkWidget *widget, int response, gpointer data) {
-	ZenityData *zen_data = data;
+xenity_text_dialog_response (GtkWidget *widget, int response, gpointer data) {
+	XenityData *zen_data = data;
 
 	switch (response) {
 		case GTK_RESPONSE_CLOSE:
-			zenity_text_dialog_output (zen_data);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_OK);
+			xenity_text_dialog_output (zen_data);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_OK);
 			break;
 
-		case ZENITY_TIMEOUT:
-			zenity_text_dialog_output (zen_data);
-			zen_data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+		case XENITY_TIMEOUT:
+			xenity_text_dialog_output (zen_data);
+			zen_data->exit_code = xenity_util_return_exit_code (XENITY_TIMEOUT);
 			break;
 
 		default:
 			if (zen_data->extra_label &&
 				response < g_strv_length (zen_data->extra_label))
 				printf ("%s\n", zen_data->extra_label[response]);
-			zenity_util_exit_code_with_data (ZENITY_ESC, zen_data);
+			xenity_util_exit_code_with_data (XENITY_ESC, zen_data);
 			break;
 	}
 	gtk_main_quit ();

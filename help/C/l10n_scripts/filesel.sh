@@ -1,6 +1,6 @@
 #!/bin/sh
 
-FILE=`zenity --file-selection --title="Select a File"`
+FILE=`xenity --file-selection --title="Select a File"`
 
 case $? in
          0)
