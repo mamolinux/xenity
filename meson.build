@@ -18,7 +18,6 @@ xenity_localedir = join_paths(xenity_prefix, get_option('localedir'))
 xenity_root_dir = include_directories('.')
 xenity_po_dir = join_paths(meson.project_source_root(), 'po')
 
-gnome = import('gnome')
 i18n = import('i18n')
 
 cc = meson.get_compiler('c')
@@ -92,7 +91,3 @@ summary({'libnotify': get_option('libnotify'),
 subdir('src')
 subdir('data')
 subdir('po')
-
-gnome.post_install(
-  gtk_update_icon_cache: true,
-)

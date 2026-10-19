@@ -98,7 +98,7 @@ xenity_about (XenityData *data) {
 		"translator-credits",
 		translators,
 		"website",
-		"http://live.gnome.org/Zenity",
+		"https://github.com/xapp-project/xenity",
 		"logo",
 		logo,
 		"wrap-license",

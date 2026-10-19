@@ -1,6 +1,6 @@
 ---
-Bug-Database: https://gitlab.gnome.org/GNOME/zenity/-/issues
-Bug-Submit: https://gitlab.gnome.org/GNOME/zenity/-/issues/new
+Bug-Database: https://github.com/xapp-project/xenity/issues
+Bug-Submit: https://github.com/xapp-project/xenity/issues/new
 Name: Xenity
-Repository-Browse: https://gitlab.gnome.org/GNOME/zenity
-Repository: https://gitlab.gnome.org/GNOME/zenity.git
+Repository-Browse: https://github.com/xapp-project/xenity
+Repository: https://github.com/xapp-project/xenity.git
