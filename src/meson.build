@@ -1,6 +1,5 @@
 # for i in `ls *.c`; do echo "  '${i}',"; done
 xenity_sources = [
-  'about.c',
   'calendar.c',
   'color.c',
   'entry.c',

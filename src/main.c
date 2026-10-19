@@ -92,9 +92,6 @@ main (gint argc, gchar **argv) {
 		case MODE_PASSWORD:
 			xenity_password_dialog (results->data, results->password_data);
 			break;
-		case MODE_ABOUT:
-			xenity_about (results->data);
-			break;
 		case MODE_FORMS:
 			xenity_forms_dialog (results->data, results->forms_data);
 			break;

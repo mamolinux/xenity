@@ -145,7 +145,6 @@ static gchar **xenity_forms_column_values;
 static gchar **xenity_forms_combo_values;
 
 /* Miscelaneus Options */
-static gboolean xenity_misc_about;
 static gboolean xenity_misc_version;
 
 static gboolean xenity_forms_callback (const gchar *option_name,
@@ -985,14 +984,7 @@ static GOptionEntry color_selection_options[] = {
 		NULL},
 	{NULL}};
 
-static GOptionEntry miscellaneous_options[] = {{"about",
-												   '\0',
-												   0,
-												   G_OPTION_ARG_NONE,
-												   &xenity_misc_about,
-												   N_ ("About xenity"),
-												   NULL},
-	{"version",
+static GOptionEntry miscellaneous_options[] = {{"version",
 		'\0',
 		0,
 		G_OPTION_ARG_NONE,
@@ -1330,7 +1322,6 @@ xenity_forms_pre_callback (GOptionContext *context, GOptionGroup *group,
 static gboolean
 xenity_misc_pre_callback (GOptionContext *context, GOptionGroup *group,
 	gpointer data, GError **error) {
-	xenity_misc_about = FALSE;
 	xenity_misc_version = FALSE;
 
 	return TRUE;
@@ -1849,7 +1840,6 @@ xenity_password_post_callback (GOptionContext *context, GOptionGroup *group,
 static gboolean
 xenity_misc_post_callback (GOptionContext *context, GOptionGroup *group,
 	gpointer data, GError **error) {
-	xenity_option_set_dialog_mode (xenity_misc_about, MODE_ABOUT);
 	xenity_option_set_dialog_mode (xenity_misc_version, MODE_VERSION);
 
 	return TRUE;
@@ -2121,7 +2111,7 @@ xenity_option_parse (gint argc, gchar **argv) {
 	   have their post condition tested. This test is done here. */
 
 	if (xenity_general_dialog_text)
-		if (results->mode == MODE_ABOUT || results->mode == MODE_VERSION)
+		if (results->mode == MODE_VERSION)
 			xenity_option_error (xenity_option_get_name (calendar_options,
 									 &xenity_general_dialog_text),
 				ERROR_SUPPORT);

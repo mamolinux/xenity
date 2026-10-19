@@ -195,7 +195,6 @@ void xenity_notification (
 void xenity_colorselection (
 	XenityData *data, XenityColorData *notification_data);
 void xenity_scale (XenityData *data, XenityScaleData *scale_data);
-void xenity_about (XenityData *data);
 
 void xenity_password_dialog (
 	XenityData *data, XenityPasswordData *password_data);

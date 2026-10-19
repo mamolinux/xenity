@@ -48,7 +48,6 @@ typedef enum {
 	MODE_COLOR,
 	MODE_PASSWORD,
 	MODE_FORMS,
-	MODE_ABOUT,
 	MODE_VERSION,
 	MODE_LAST
 } XenityDialogMode;

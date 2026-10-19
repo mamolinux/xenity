@@ -1,6 +1,5 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-src/about.c
 src/calendar.c
 src/color.c
 src/entry.c
