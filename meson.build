@@ -1,8 +1,4 @@
-project('xenity', 'c',
-  version: '3.44.5',
-  meson_version: '>=0.57.0',
-  license: 'LGPL-2.1-or-later'
-)
+project('xenity', 'c', version : '3.44.6', meson_version : '>=0.57.0', license : 'LGPL-2.1-or-later')
 
 version_arr = meson.project_version().split('.')
 xenity_version_major = version_arr[0].to_int()
