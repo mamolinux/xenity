@@ -92,7 +92,6 @@ summary({'libnotify': get_option('libnotify'),
 subdir('src')
 subdir('data')
 subdir('po')
-subdir('help')
 
 gnome.post_install(
   gtk_update_icon_cache: true,

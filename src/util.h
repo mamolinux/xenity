@@ -23,7 +23,6 @@ void xenity_util_set_window_icon_from_icon_name (
 	GtkWidget *widget, const gchar *filename, const gchar *default_icon_name);
 void xenity_util_set_window_icon_from_file (
 	GtkWidget *widget, const gchar *filename);
-void xenity_util_show_help (GError **error);
 gint xenity_util_return_exit_code (XenityExitCode value);
 void xenity_util_exit_code_with_data (XenityExitCode value, XenityData *data);
 void xenity_util_show_dialog (GtkWidget *widget, guintptr parent);

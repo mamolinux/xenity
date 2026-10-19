@@ -242,17 +242,6 @@ xenity_util_set_window_icon_from_icon_name (
 		gtk_window_set_icon_name (GTK_WINDOW (widget), default_icon_name);
 }
 
-void
-xenity_util_show_help (GError **error) {
-	gchar *tmp;
-	tmp = g_find_program_in_path ("yelp");
-
-	if (tmp) {
-		g_free (tmp);
-		g_spawn_command_line_async ("yelp help:xenity", error);
-	}
-}
-
 gint
 xenity_util_return_exit_code (XenityExitCode value) {
 
