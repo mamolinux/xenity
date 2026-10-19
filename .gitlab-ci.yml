@@ -3,7 +3,7 @@ variables:
                 gtk3-devel yelp-tools
 
   UBUNTU_DEPENDENCIES: meson git gcc gettext libtool libnotify-dev libgtk-3-dev
-                libwebkit2gtk-4.1-dev yelp-tools
+                yelp-tools
 
 # Fedora does a plain vanilla build in its specfile with no meson options
 # https://src.fedoraproject.org/rpms/zenity/blob/rawhide/f/zenity.spec
@@ -16,7 +16,7 @@ build_fedora:
     - meson --buildtype=debug build
     - ninja -v -C build
 
-# Ubuntu image here is mostly to test whether the webkitgtk build works
+# Ubuntu image here is mostly to test the libnotify build
 
 build_ubuntu:
   image: ubuntu:rolling
@@ -24,5 +24,5 @@ build_ubuntu:
     - apt-get update
     - apt-get install -q -y --no-install-recommends $UBUNTU_DEPENDENCIES
   script:
-    - meson --buildtype=debug -Dlibnotify=true -Dwebkitgtk=true build
+    - meson --buildtype=debug -Dlibnotify=true build
     - ninja -v -C build

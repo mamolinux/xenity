@@ -113,11 +113,6 @@ static gchar *xenity_text_font;
 static gchar *xenity_text_checkbox;
 static gboolean xenity_text_auto_scroll;
 
-#ifdef HAVE_WEBKITGTK
-static gboolean xenity_text_enable_html;
-static gboolean xenity_text_no_interaction;
-static gchar *xenity_text_url;
-#endif
 
 /* Warning Dialog Options */
 static gboolean xenity_warning_active;
@@ -735,31 +730,6 @@ static GOptionEntry text_options[] = {
 		&xenity_text_checkbox,
 		N_ ("Enable an I read and agree checkbox"),
 		N_ ("TEXT")},
-#ifdef HAVE_WEBKITGTK
-	{"html",
-		'\0',
-		G_OPTION_FLAG_NOALIAS,
-		G_OPTION_ARG_NONE,
-		&xenity_text_enable_html,
-		N_ ("Enable HTML support"),
-		NULL},
-	{"no-interaction",
-		'\0',
-		G_OPTION_FLAG_NOALIAS,
-		G_OPTION_ARG_NONE,
-		&xenity_text_no_interaction,
-		N_ ("Do not enable user interaction with the WebView. Only works if "
-			"you use --html option"),
-		NULL},
-	{"url",
-		'\0',
-		G_OPTION_FLAG_NOALIAS,
-		G_OPTION_ARG_STRING,
-		&xenity_text_url,
-		N_ ("Set an URL instead of a file. Only works if you use --html "
-			"option"),
-		N_ ("URL")},
-#endif
 	{"auto-scroll",
 		'\0',
 		G_OPTION_FLAG_NOALIAS,
@@ -1303,11 +1273,6 @@ xenity_text_pre_callback (GOptionContext *context, GOptionGroup *group,
 	xenity_text_font = NULL;
 	xenity_text_checkbox = NULL;
 	xenity_text_auto_scroll = FALSE;
-#ifdef HAVE_WEBKITGTK
-	xenity_text_enable_html = FALSE;
-	xenity_text_no_interaction = FALSE;
-	xenity_text_url = NULL;
-#endif
 	return TRUE;
 }
 
@@ -1718,22 +1683,11 @@ xenity_text_post_callback (GOptionContext *context, GOptionGroup *group,
 		results->text_data->font = xenity_text_font;
 		results->text_data->checkbox = xenity_text_checkbox;
 		results->text_data->auto_scroll = xenity_text_auto_scroll;
-#ifdef HAVE_WEBKITGTK
-		results->text_data->html = xenity_text_enable_html;
-		results->text_data->no_interaction = xenity_text_no_interaction;
-		results->text_data->url = xenity_text_url;
-#endif
 	} else {
 		if (xenity_text_font)
 			xenity_option_error (
 				xenity_option_get_name (text_options, &xenity_text_font),
 				ERROR_SUPPORT);
-#ifdef HAVE_WEBKITGTK
-		if (xenity_text_enable_html)
-			xenity_option_error (
-				xenity_option_get_name (text_options, &xenity_text_enable_html),
-				ERROR_SUPPORT);
-#endif
 	}
 	return TRUE;
 }

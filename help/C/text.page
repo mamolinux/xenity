@@ -37,16 +37,6 @@
 	<p>Enable a checkbox for use like a 'I read and accept the terms.'</p>
       </item>
 
-      <item>
-        <title><cmd>--html</cmd></title>
-        <p>Enable html support.</p>
-      </item>
-
-      <item>
-        <title><cmd>--url</cmd>=<var>URL</var></title>
-	<p>Sets an url instead of a file. Only works if you use --html option.</p>
-      </item>
-
     </terms>
 
     <p>

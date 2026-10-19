@@ -175,7 +175,7 @@
             <property name="border_width">5</property>
             <property name="orientation">vertical</property>
             <child>
-              <object class="GtkScrolledWindow" id="xenity_text_scrolled_window">
+              <object class="GtkScrolledWindow">
                 <property name="visible">True</property>
                 <property name="can_focus">True</property>
                 <property name="shadow_type">etched-in</property>

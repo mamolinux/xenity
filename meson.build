@@ -70,15 +70,6 @@ if get_option('libnotify')
   endif
 endif
 
-webkitgtk = dependency('webkit2gtk-4.1', required: false)
-if get_option('webkitgtk')
-  if webkitgtk.found()
-    xenity_conf.set('HAVE_WEBKITGTK', true)
-  else
-    error(opt_missing_str.format('webkitgtk'))
-  endif
-endif
-
 # link Xlib if we have it. This will likely be removed after gtk4 migration.
 x11 = dependency('x11', required: false)
 
@@ -96,7 +87,6 @@ summary({'prefix': xenity_prefix,
         }, section: 'Directories')
 
 summary({'libnotify': get_option('libnotify'),
-         'webkitgtk': get_option('webkitgtk'),
         }, section: 'Configuration')
 
 subdir('src')

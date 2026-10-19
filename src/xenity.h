@@ -115,11 +115,6 @@ typedef struct {
 	gchar *font;
 	GtkTextBuffer *buffer;
 	gchar *checkbox;
-#ifdef HAVE_WEBKITGTK
-	gboolean html;
-	gboolean no_interaction;
-	gchar *url;
-#endif
 } XenityTextData;
 
 typedef struct {

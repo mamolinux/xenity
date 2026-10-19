@@ -27,9 +27,6 @@
 #include "xenity.h"
 #include <gio/gio.h>
 
-#ifdef HAVE_WEBKITGTK
-#include <webkit2/webkit2.h>
-#endif
 
 static XenityTextData *zen_text_data;
 
@@ -37,114 +34,6 @@ static void xenity_text_dialog_response (
 	GtkWidget *widget, int response, gpointer data);
 static void xenity_text_toggle_button (GtkToggleButton *button, gpointer data);
 
-#ifdef HAVE_WEBKITGTK
-static void
-xenity_configure_webkit (WebKitWebView *web_view) {
-	WebKitSettings *settings;
-	settings = webkit_web_view_get_settings (web_view);
-	g_object_set (G_OBJECT (settings), "auto-load-images", TRUE, NULL);
-	/*
-	  Stick to the defaults
-	  "cursive-font-family"      gchar*                : Read / Write /
-	  Construct
-	  "default-encoding"         gchar*                : Read / Write /
-	  Construct
-	  "default-font-family"      gchar*                : Read / Write /
-	  Construct
-	  "default-font-size"        gint                  : Read / Write /
-	  Construct
-	  "default-monospace-font-size" gint               : Read / Write /
-	  Construct
-	  "editing-behavior"         WebKitEditingBehavior : Read / Write /
-	  Construct
-	*/
-	g_object_set (G_OBJECT (settings), "enable-caret-browsing", FALSE, NULL);
-	g_object_set (G_OBJECT (settings), "enable-developer-extras", FALSE, NULL);
-	g_object_set (G_OBJECT (settings), "enable-fullscreen", FALSE, NULL);
-	g_object_set (G_OBJECT (settings), "enable-html5-database", FALSE, NULL);
-	g_object_set (
-		G_OBJECT (settings), "enable-html5-local-storage", FALSE, NULL);
-	g_object_set (G_OBJECT (settings), "enable-java", FALSE, NULL);
-	g_object_set (G_OBJECT (settings), "enable-javascript", FALSE, NULL);
-	g_object_set (G_OBJECT (settings),
-		"enable-offline-web-application-cache",
-		FALSE,
-		NULL);
-	g_object_set (G_OBJECT (settings), "enable-page-cache", FALSE, NULL);
-	/*
-	  Stick to defaults
-	  "enforce-96-dpi"           gboolean              : Read / Write /
-	  Construct
-	  "fantasy-font-family"      gchar*                : Read / Write /
-	  Construct
-	*/
-	/*
-	  Stick to defaults
-	  "minimum-font-size"        gint                  : Read / Write /
-	  Construct
-	  "minimum-logical-font-size" gint                 : Read / Write /
-	  Construct
-	  "monospace-font-family"    gchar*                : Read / Write /
-	  Construct
-	  "print-backgrounds"        gboolean              : Read / Write /
-	  Construct
-	  "resizable-text-areas"     gboolean              : Read / Write /
-	  Construct
-	  "sans-serif-font-family"   gchar*                : Read / Write /
-	  Construct
-	  "serif-font-family"        gchar*                : Read / Write /
-	  Construct
-	  "spell-checking-languages" gchar*                : Read / Write /
-	  Construct
-	*/
-	g_object_set (G_OBJECT (settings), "enable-tabs-to-links", FALSE, NULL);
-	g_object_set (G_OBJECT (settings),
-		"user-agent",
-		"Xenity with WebKit (KHTML, like Gecko) support",
-		NULL);
-	/*
-	  Stick to defaults
-	  "user-stylesheet-uri"      gchar*                : Read / Write /
-	  Construct
-	  "zoom-step"                gfloat                : Read / Write /
-	  Construct
-	*/
-}
-
-static gboolean
-xenity_text_webview_decision_request (WebKitWebView *web_view,
-	WebKitPolicyDecision *decision, WebKitPolicyDecisionType type) {
-	if (type == WEBKIT_POLICY_DECISION_TYPE_NAVIGATION_ACTION) {
-		WebKitNavigationPolicyDecision *navigation_decision =
-			WEBKIT_NAVIGATION_POLICY_DECISION (decision);
-		WebKitNavigationAction *navigation_action =
-			webkit_navigation_policy_decision_get_navigation_action (
-				navigation_decision);
-		webkit_policy_decision_ignore (decision);
-		if (!zen_text_data->no_interaction &&
-			webkit_navigation_action_get_navigation_type (navigation_action) ==
-				WEBKIT_NAVIGATION_TYPE_LINK_CLICKED) {
-			WebKitURIRequest *request =
-				webkit_navigation_action_get_request (navigation_action);
-			g_app_info_launch_default_for_uri (
-				webkit_uri_request_get_uri (request), NULL, NULL);
-		}
-	}
-	return TRUE;
-}
-
-static void
-xenity_text_webview_load_changed (
-	WebKitWebView *webkitwebview, WebKitLoadEvent event, gpointer user_data) {
-	if (event == WEBKIT_LOAD_FINISHED) {
-		g_signal_connect (G_OBJECT (webkitwebview),
-			"decide-policy",
-			G_CALLBACK (xenity_text_webview_decision_request),
-			NULL);
-	}
-}
-
-#endif
 
 static gboolean
 xenity_text_handle_stdin (
@@ -239,12 +128,6 @@ xenity_text (XenityData *data, XenityTextData *text_data) {
 	GObject *text_view;
 	GtkTextBuffer *text_buffer;
 
-#ifdef HAVE_WEBKITGTK
-	GtkWidget *web_kit;
-	GtkWidget *scrolled_window;
-	GtkTextIter start_iter, end_iter;
-	gchar *content;
-#endif
 	zen_text_data = text_data;
 	builder =
 		xenity_util_load_ui_file ("xenity_text_dialog", "textbuffer1", NULL);
@@ -340,56 +223,6 @@ G_GNUC_END_IGNORE_DEPRECATIONS
 	if (data->modal)
 		gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
 
-#ifdef HAVE_WEBKITGTK
-	if (text_data->html) {
-		web_kit = g_object_new (WEBKIT_TYPE_WEB_VIEW,
-				"is-ephemeral", TRUE,
-				NULL);
-		scrolled_window = GTK_WIDGET (
-			gtk_builder_get_object (builder, "xenity_text_scrolled_window"));
-
-		xenity_configure_webkit (WEBKIT_WEB_VIEW (web_kit));
-
-		if (text_data->url) {
-			if (!(g_str_has_prefix (text_data->url, "http://") ||
-					g_str_has_prefix (text_data->url, "https://")))
-				text_data->url = g_strdup_printf ("http://%s", text_data->url);
-
-			webkit_web_view_load_uri (
-				WEBKIT_WEB_VIEW (web_kit), text_data->url);
-		} else {
-			gchar *cwd;
-			gchar *dirname;
-			gchar *dirname_uri;
-			dirname = text_data->uri ? g_path_get_dirname (text_data->uri)
-									 : g_strdup ("/");
-			cwd = g_get_current_dir ();
-			dirname_uri = g_strconcat ("file://", cwd, "/", dirname, "/", NULL);
-			g_free (cwd);
-			g_free (dirname);
-			gtk_text_buffer_get_start_iter (text_buffer, &start_iter);
-			gtk_text_buffer_get_end_iter (text_buffer, &end_iter);
-			content = gtk_text_buffer_get_text (
-				text_buffer, &start_iter, &end_iter, TRUE);
-			webkit_web_view_load_html (
-				WEBKIT_WEB_VIEW (web_kit), content, dirname_uri);
-			g_free (dirname_uri);
-			g_free (content);
-		}
-
-		// We don't want user to click on links and navigate to another page.
-		// So, when the page finishes loading, we take handle of the requests.
-
-		g_signal_connect (G_OBJECT (web_kit),
-			"load-changed",
-			G_CALLBACK (xenity_text_webview_load_changed),
-			NULL);
-
-		gtk_widget_destroy (GTK_WIDGET (text_view));
-		gtk_container_add (GTK_CONTAINER (scrolled_window), web_kit);
-		gtk_widget_show (GTK_WIDGET (web_kit));
-	}
-#endif
 
 	xenity_util_show_dialog (dialog, data->attach);
 

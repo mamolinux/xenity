@@ -21,7 +21,6 @@ xenity_sources = [
 xenity_deps = [
   gtk_dep,
   libnotify,
-  webkitgtk,
   x11
 ]
 
